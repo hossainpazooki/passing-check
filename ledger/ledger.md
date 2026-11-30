@@ -433,3 +433,99 @@ scored with every control passing, is not one; the number of such warnings in th
 outcome.
 
 **Status.** `[STRETCH]` Designed, not run.
+
+### 0006 — 2026-11-30 — Run A, the repair pass read in long: the outcome of 0005
+
+prior-entries-sha256: 26a7d260f1623dec688194d838a28cf11bc78ba8bcd9b35d53610fa5f4c4b192
+
+**What ran.** The code at `93409e332209`, the commit that carries 0005, on one NVIDIA H100 80GB HBM3 under
+torch 2.14.1+cu130, transformers 5.17.0 and numpy 2.5.5: `long` scored 35 of 35 handoffs under REPAIR-5,
+REPAIR-10, REPAIR-20 and SELECT-RANDOM-10. Timed first: the first handoff took 1063 seconds, which projects
+6.17 hours for the cell against limits of 8 and 11, so the pass continued as started. By the card's status log
+the stages that read handoffs took 3.96 hours. Every reading here is from `run_a --summarize --main --ruler`
+over the pulled output (`SHA256SUMS` `9c95b09781ac24ae`) and 0004's, recomputed on a second machine under
+numpy 2.5.2, except the first-layer maximum, the timed-first figures, the count of allocator warnings and the
+hours taken, which are read from the run's report and logs as written on the card. The status log, which gives
+the hours, is not under the pull's checksum list. The recomputed summary equals the card's own apart from the
+numpy version it records. The card's summary is in this repository under `summaries/run-a-repair/` with the
+pull's `SHA256SUMS`, which also lists the raw output, and is identified by the digest in it: `out-long-repair`
+`38b347be98880ea0`. The raw output is not in this repository. The run log holds 25 allocator warnings; every
+handoff was scored with its controls passing, so none is a stop under 0005. `native` was not run under this
+entry; for it 0005 stands as registered, not run.
+
+**Controls.** None failed. On the first handoff: the fresh repeat 0 with an identical decode, the prefix copy
+1.5e-4, and the repair of every matched token with logit error 0 and an identical decode. Over the 35 handoffs
+the first-layer key is at most 2.4e-11. The summarizer's checks of 0005 passed on every handoff.
+SELECT-RANDOM-10's stored set equals the draw made again on the second machine on 35 of 35 handoffs.
+
+**Readings against FRESH.** Median [p10, p90] over handoffs of the mean key deviation over M (key), the mean
+KL per token (KL), the KL at the first scored token (first), the mean KL over the tokens after it (rest),
+top-token agreement (top), the common share (share) and the named-set overlap (overlap); then handoffs whose
+first predicted token is FRESH's, whose decode changed, whose decode is kept, whose named set changed, and
+whose decode ended within 384 tokens.
+- REPAIR-5: key 0.094 [0.039, 0.19]; KL 0.094 [0.044, 0.28]; first 0.038 [0.00054, 0.52]; rest 0.093 [0.044,
+  0.28]; top 0.93 [0.88, 0.96]; share 0.44 [0.33, 0.59]; overlap 0.60 [0.38, 1.00]; 33/35, 35/35, 0/35, 31/35,
+  32/35.
+- REPAIR-10: key 0.084 [0.034, 0.17]; KL 0.079 [0.031, 0.26]; first 0.054 [0.00040, 0.42]; rest 0.079 [0.030,
+  0.26]; top 0.94 [0.89, 0.96]; share 0.46 [0.31, 0.66]; overlap 0.60 [0.40, 1.00]; 31/35, 35/35, 0/35, 31/35,
+  32/35.
+- REPAIR-20: key 0.068 [0.027, 0.14]; KL 0.059 [0.022, 0.24]; first 0.010 [0.00015, 0.13]; rest 0.059 [0.022,
+  0.25]; top 0.95 [0.89, 0.97]; share 0.46 [0.32, 0.64]; overlap 0.60 [0.33, 1.00]; 34/35, 35/35, 0/35, 30/35,
+  33/35.
+- SELECT-RANDOM-10: key 0.11 [0.049, 0.20]; KL 0.26 [0.15, 0.41]; first 2.60 [0.054, 11.35]; rest 0.23 [0.14,
+  0.38]; top 0.90 [0.85, 0.93]; share 0.26 [0.16, 0.37]; overlap 0.46 [0.18, 0.71]; 15/35, 35/35, 0/35, 34/35,
+  16/35.
+- FRESH's decode was degenerate on 0 of 35 handoffs, so the names readings are reported; it ended within 384
+  tokens on 33 of 35. Left in the summary file, per arm: the key deviation's p90 and maximum, the agreement
+  over the first 32 tokens, the position of the first differing token, and grounding.
+- Beside them, from the two earlier passes' output on the same handoffs, with the first token's count and the
+  decode kept (their top-token agreement, overlap and other counts are in 0004), REUSE: key 0.11 [0.051,
+  0.21]; KL 0.30 [0.17, 0.44]; first 2.91 [0.071, 11.89]; rest 0.25 [0.17, 0.41]; share 0.28 [0.15, 0.38];
+  14/35, 0/35.
+- Noise at 0.1: key 0.0011 [0.00051, 0.0021]; KL 0.0026 [0.0016, 0.0046]; first 0.0024 [2.9e-05, 0.11]; rest
+  0.0026 [0.0016, 0.0034]; share 0.71 [0.35, 0.94]; 32/35, 2/35.
+- Noise at 0.3: key 0.010 [0.0045, 0.019]; KL 0.086 [0.035, 0.26]; first 0.15 [0.0012, 2.60]; rest 0.080
+  [0.031, 0.22]; share 0.41 [0.28, 0.60]; 26/35, 0/35.
+- Noise at 0.6: key 0.041 [0.018, 0.074]; KL 1.94 [0.83, 2.88]; first 10.14 [3.57, 16.45]; rest 1.92 [0.79,
+  2.83]; share 0.14 [0.049, 0.27]; 1/35, 0/35.
+- RANDOM: key 0.11 [0.051, 0.21]; KL 11.11 [9.54, 13.28]; first 7.42 [1.84, 14.11]; rest 11.13 [9.56, 13.30];
+  share 0.052 [0.026, 0.076]; 3/35, 0/35.
+- REPAIR-10 and SELECT-RANDOM-10 side by side, as 0005 states them, with no paired statistic: a median KL of
+  0.079 and 0.26; FRESH's first token on 31 and 15 of 35 handoffs.
+
+**Placement on 0003's ruler.** Handoffs under each label, in the order below 0.1, 0.1 to 0.3, 0.3 to 0.6, 0.6
+to 1, at or above 1, not ordered. REPAIR-5: mean KL 0, 11, 24, 0, 0, 0; one minus the common share 3, 14, 11,
+0, 0, 7. REPAIR-10: mean KL 0, 18, 17, 0, 0, 0; one minus the common share 4, 14, 10, 0, 0, 7. REPAIR-20: mean
+KL 0, 22, 13, 0, 0, 0; one minus the common share 5, 13, 10, 0, 0, 7. SELECT-RANDOM-10: mean KL 0, 5, 30, 0,
+0, 0; one minus the common share 0, 4, 21, 3, 0, 7.
+
+**The decode.** Under REPAIR-5 it is kept on 0 of 35 handoffs: "not preserved". Under REPAIR-10 it is kept on
+0 of 35 handoffs: "not preserved". Under REPAIR-20 it is kept on 0 of 35 handoffs: "not preserved". Under
+SELECT-RANDOM-10 it is kept on 0 of 35 handoffs: "not preserved". Beside it: under noise at 0.1 it is kept on
+2 of 35, and under REUSE on 0.
+
+**Against 0005's expectation, sentence by sentence.** 0005 writes "no arm" and "every arm" and derives its
+figures for the three budgets; each sentence is read here for REPAIR-5, REPAIR-10 and REPAIR-20, and
+SELECT-RANDOM-10 is stated beside it. The KL below the noise arm at 0.1: on 0, 0 and 0 of 35 handoffs under
+the three budgets; the expectation was none, and it held; under SELECT-RANDOM-10, 0 of 35. The decode: "not
+preserved", "not preserved" and "not preserved"; the expectation was "not preserved", and it held; under
+SELECT-RANDOM-10, "not preserved". The median common share, 0.44, 0.46 and 0.46, against REUSE's 0.28 and the
+0.71 of noise at 0.1: the expectation placed it between them, and it held; under SELECT-RANDOM-10 it is 0.26,
+below REUSE's 0.28, so the sentence does not hold for it if it is read to cover the random selection. The
+proportions borrowed there would have placed 9, 14 and 24 of 35 between 0.1 and 0.3; the pass reads 11, 18 and
+22 of 35 there. The first token, for which no expectation was held: FRESH's under REUSE on 14 of 35 handoffs,
+and on 33, 31, 34 and 15 under REPAIR-5, REPAIR-10, REPAIR-20 and SELECT-RANDOM-10; the median KL at that
+token is 2.91 under REUSE and 0.038, 0.054, 0.010 and 2.60 under those arms.
+
+**Post hoc, not registered.** Four readings set down after output was read, with no claim beyond them. Chosen
+when 11 of the 35 handoffs had been read: from the summary's per-handoff rows, each arm's mean KL over REUSE's
+on the same handoff, REPAIR-5 median 0.37, above 1 on 1 of 35; REPAIR-10 median 0.31, above 1 on 1 of 35;
+REPAIR-20 median 0.24, above 1 on 1 of 35; SELECT-RANDOM-10 median 0.90, above 1 on 1 of 35. Chosen after all
+35 were read: on `20241016_composio_swekit/astropy__astropy-13236_traj#126` every ranked budget reads above
+REUSE, 0.24, 0.25 and 0.24 against 0.21, and 0.20 under SELECT-RANDOM-10. Chosen after all 35 were read:
+across REPAIR-5, REPAIR-10 and REPAIR-20 the median common share reads 0.44, 0.46 and 0.46 while the median KL
+reads 0.094, 0.079 and 0.059. Chosen after all 35 were read: beside REPAIR-5's KL of 0.094 and share of 0.44,
+the cell's noise arm at 0.3 reads 0.086 and 0.41.
+
+**Status.** `[BASELINE]` Ran in `long`; numbers here. No hypothesis was registered, so no verdict is set. 0004
+stands unchanged.
