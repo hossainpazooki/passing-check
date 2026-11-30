@@ -8,6 +8,9 @@ same size on the key deviation, all on the same prompt.
     python -m passing_check.run_a --summarize ... --output DIR2 --main DIR
     python -m passing_check.run_a --run       ... --output DIR3 --repair R       (the repair pass)
     python -m passing_check.run_a --summarize ... --output DIR3 --main DIR --ruler DIR2
+    python -m passing_check.run_a --prepare   --config C2 --cell NAME-raw --inputs DIR4 --wrapped INPUTS
+    python -m passing_check.run_a --run       --config C2 --cell NAME-raw --inputs DIR4 --output DIR5 [--reuse-only]
+    python -m passing_check.run_a --summarize --config C2 --cell NAME-raw --inputs DIR4 --output DIR5 --wrapped INPUTS --main DIR
 
 `--prepare` is CPU only: it finds the handoffs, tokenizes them, aligns sender and receiver, and writes one
 input file per handoff with a manifest of digests. `--run` reads nothing but those files. `--summarize`
@@ -25,6 +28,11 @@ The repair pass reads REUSE again with a share of its matched tokens taken out o
 the reader computes them like any unmatched token, against the cache assembled so far: the tokens whose
 keys deviate most under REUSE, or the same number drawn at random. Its summary places each arm against the
 two earlier passes' arms.
+A cell with no wrapper (`unwrapped = "NAME"` in its configuration) is the cell NAME read again with R itself as
+the prompt: it is prepared from NAME's prepared inputs, so the handoffs, S, the matched tokens and the recorded
+response are NAME's. Its prompt may end on a matched token, which is then copied like any other; the reader is
+given the first token of the recorded response, the tokens after it are scored, and nothing is decoded. Its
+summary sets REUSE's KL beside the two-arm run's on the same tokens.
 Controls, on the first handoff of the run order (the largest sender): a second FRESH pass, which must
 reproduce the first exactly, and a copy of the reader's own states for a prefix of R, their keys moved to
 position 0 and back by the same relocation REUSE uses, which must stay within `control_max_logit_error`.
@@ -54,13 +62,15 @@ from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
 from passing_check import REPO_ROOT
 from passing_check.cache import (compare_logits, construct, continuation_logits, greedy, kept_rows,
                                  key_deviation, matched, prefill, random_candidate, relocate,
-                                 relocated_candidate, repair_rows, unrelated_candidate, validate_pairs)
+                                 relocated_candidate, repair_rows, sharpness, shift_covariance, unrelated_candidate,
+                                 validate_pairs, value_deviation)
 from passing_check.names import (agreement, common_share, cut_at, distinct_words, first_difference,
                                  grounding, jaccard, named)
 from passing_check.stats import make_rng, quantile, summary
 from passing_check.traces import load_handoffs, matching_pairs
 
 ARMS = ("reuse", "random")
+HALVES = ("keys", "values")
 SELECTION_SEED = 1000003     # added to the seed of a random selection, so it is not RANDOM's noise stream
 
 
@@ -93,7 +103,48 @@ def stem_of(handoff_id):
     return handoff_id.replace("/", "__").replace("#", "_sw")
 
 
+def prepare_unwrapped(args, cfg, cell):
+    """A cell with no wrapper, made from the wrapped cell's prepared inputs: the same handoffs, S, matched tokens
+    and recorded response, and R without the template's tokens. No trace and no tokenizer is read."""
+    if args.wrapped is None:
+        raise ValueError("a cell with no wrapper is prepared from the wrapped cell's inputs: pass --wrapped")
+    source = json.loads((args.wrapped / "manifest.json").read_text(encoding="utf-8"))
+    if source["cell"] != cell["unwrapped"] or (source["model"], source["revision"]) != (cfg["model"], cfg["revision"]):
+        raise ValueError(f"--wrapped holds cell {source['cell']!r} of {source['model']}, not the cell this one unwraps")
+    head, tail = source["template_head"], source["template_tail"]
+    args.inputs.mkdir(parents=True, exist_ok=True)
+    if (args.inputs / "manifest.json").exists():
+        raise ValueError("a prepared manifest already exists here; it is never overwritten")
+    records = []
+    for row in source["records"]:
+        row = dict(row)
+        if not row["excluded"]:
+            if digest(args.wrapped / row["file"]) != row["sha256"]:
+                raise ValueError(f"wrapped input file differs from its manifest: {row['file']}")
+            with np.load(args.wrapped / row["file"], allow_pickle=False) as arrays:
+                sender, receiver, pairs, continuation = (arrays[k] for k in ("sender", "receiver", "pairs", "continuation"))
+            receiver = receiver[head:len(receiver) - tail]
+            pairs = pairs - np.asarray([0, head], dtype=pairs.dtype)
+            validate_pairs(sender, receiver, pairs)
+            path = args.inputs / row["file"]
+            np.savez_compressed(path, sender=sender, receiver=receiver, pairs=pairs, continuation=continuation)
+            row.update(wrapped_sha256=row["sha256"], sha256=digest(path), receiver_tokens=int(len(receiver)),
+                       ends_matched=bool(pairs[-1, 1] == len(receiver) - 1))
+        records.append(row)
+    manifest = {"config_sha256": digest(args.config), "cell": args.cell, "model": cfg["model"],
+                "revision": cfg["revision"], "template_head": 0, "template_tail": 0,
+                "unwrapped": {"cell": source["cell"], "manifest_sha256": digest(args.wrapped / "manifest.json"),
+                              "template_head": head, "template_tail": tail},
+                "stop_ids": source["stop_ids"], "observed": len(records),
+                "included": sum(not r["excluded"] for r in records), "records": records}
+    write(args.inputs / "manifest.json", manifest)
+    print(f"prepared {manifest['included']} of {manifest['observed']} handoffs for cell {args.cell}, "
+          f"{sum(r.get('ends_matched', False) for r in records)} ending on a matched token")
+
+
 def prepare(args, cfg, cell):
+    if "unwrapped" in cell:
+        return prepare_unwrapped(args, cfg, cell)
     tokenizer = AutoTokenizer.from_pretrained(cfg["model"], revision=cfg["revision"])
     encode = lambda text: tokenizer.encode(text, add_special_tokens=False)      # noqa: E731
     mark = "\x00RECEIVER\x00"
@@ -233,20 +284,29 @@ def bracket(value, references, scales):
 
 def read_arm(model, cache, prompt_logits, continuation, cfg):
     """Teacher-forced logits for every token of the recorded response (the first from the logits after the
-    prompt), then the cache cut back to the prompt and a greedy decode from the bare prompt."""
-    logits = torch.cat((prompt_logits[None],
-                        continuation_logits(model, cache, continuation, cfg["continuation_chunk"])))
+    prompt), then the cache cut back to the prompt and a greedy decode from the bare prompt. In a cell with no
+    wrapper there are no logits after the prompt: the first token is given, the tokens after it are scored, and
+    no decode is read (None)."""
+    scored = continuation_logits(model, cache, continuation, cfg["continuation_chunk"])
+    if prompt_logits is None:
+        return scored, None
+    logits = torch.cat((prompt_logits[None], scored))
     cache.crop(-(len(continuation) - 1))
     return logits, greedy(model, cache, prompt_logits, cfg["decode_tokens"])
 
 
 def read_candidates(model, cfg, arms, scales, receiver, pairs, continuation, fresh_states, fresh_logits,
-                    fresh_decode, reused, candidates, freq, controls, stop):
-    """The two-arm run and the reduced-size pass on one handoff: each arm is a full set of states for M."""
+                    fresh_decode, reused, candidates, freq, controls, stop, raw=False):
+    """The two-arm run and the reduced-size pass on one handoff: each arm is a full set of states for M. With
+    `raw` (a cell with no wrapper) the prompt may end on a copied token and no decode is read or stored."""
     # The unrelated-token anchor: each matched token's fresh key against another matched token's.
     shifted = unrelated_candidate(fresh_states, pairs, freq)
-    outputs = {"continuation": continuation, "fresh_decode": fresh_decode,
+    outputs = {"continuation": continuation,
                "unrelated_key": key_deviation(fresh_states, shifted, pairs, freq).mean((1, 2))}
+    if raw:
+        outputs |= {f"fresh_{name}": values for name, values in sharpness(fresh_logits).items()}
+    else:
+        outputs["fresh_decode"] = fresh_decode
     del shifted
     deviation = {arm: key_deviation(fresh_states, candidates[arm], pairs, freq) for arm in arms}
     reuse_deviation = deviation["reuse"] if "reuse" in deviation else key_deviation(fresh_states, reused, pairs, freq)
@@ -259,9 +319,11 @@ def read_candidates(model, cfg, arms, scales, receiver, pairs, continuation, fre
         controls["scaled_key_ratio"] = {arm: float(deviation[arm].mean() / reuse_deviation.mean() / s ** 2)
                                         for arm, s in zip(arms, scales)}
         ratios = list(controls["scaled_key_ratio"].values())
-    else:
+    elif "random" in deviation:
         controls["random_key_ratio"] = float(deviation["random"].mean() / deviation["reuse"].mean())
         ratios = [controls["random_key_ratio"]]
+    else:
+        ratios = []                 # REUSE read alone: there is no random arm to match
     if controls["layer0_reuse_key"] > cfg["layer0_key_limit"]:
         stop(f"REUSE's first-layer keys differ from FRESH's after position is removed: {controls}")
     if any(abs(ratio - 1) > cfg["key_match_relative"] for ratio in ratios):
@@ -271,11 +333,12 @@ def read_candidates(model, cfg, arms, scales, receiver, pairs, continuation, fre
         outputs["reuse_key"] = reuse_deviation.mean((1, 2))
     for arm in arms:
         outputs[f"{arm}_key"] = deviation[arm].mean((1, 2))
-        cache, at_end = construct(model, receiver, pairs, candidates[arm], cfg["chunk_tokens"])
+        cache, at_end = construct(model, receiver, pairs, candidates[arm], cfg["chunk_tokens"], end_logits=not raw)
         logits, decoded = read_arm(model, cache, at_end, continuation, cfg)
         compared = compare_logits(fresh_logits, logits)
-        outputs.update({f"{arm}_kl": compared["kl"], f"{arm}_top1_agrees": compared["top1_agrees"],
-                        f"{arm}_decode": decoded})
+        outputs.update({f"{arm}_kl": compared["kl"], f"{arm}_top1_agrees": compared["top1_agrees"]})
+        if not raw:
+            outputs[f"{arm}_decode"] = decoded
         del cache, logits
         gc.collect()
     return outputs
@@ -318,6 +381,61 @@ def read_repairs(model, cfg, plan, index, receiver, pairs, continuation, fresh_s
     return outputs
 
 
+def halves_plan(args):
+    """Whether the keys-and-values pass decodes under its two arms (its file's `decode`); None for another pass."""
+    if args.halves is None:
+        return None
+    if args.scaled is not None or args.repair is not None:
+        raise ValueError("--scaled, --repair and --halves are three passes; give one")
+    decode = tomllib.loads(Path(args.halves).read_text(encoding="utf-8"))["decode"]
+    if not isinstance(decode, bool):
+        raise ValueError("decode must be true or false")
+    return decode
+
+
+def read_halves(model, cfg, decode, receiver, pairs, continuation, fresh_states, fresh_logits, fresh_decode, reused,
+                freq, controls, stop):
+    """The keys-and-values pass on one handoff. KEYS: REUSE's keys for the matched tokens with FRESH's values;
+    VALUES: FRESH's keys with REUSE's values. REUSE itself is assembled again and read teacher-forced, with no
+    decode, so that its logits stand beside the two arms' and the shift under each can be set against its own."""
+    candidates = {"keys": [(k, v) for (k, _), (_, v) in zip(reused, fresh_states, strict=True)],
+                  "values": [(k, v) for (k, _), (_, v) in zip(fresh_states, reused, strict=True)],
+                  "reuse": reused}
+    key = {arm: key_deviation(fresh_states, states, pairs, freq) for arm, states in candidates.items()}
+    value = {arm: value_deviation(fresh_states, states) for arm, states in candidates.items()}
+    controls["layer0_reuse_key"] = float(key["reuse"][:, 0].max())
+    # Each arm must be the half it is named for, exactly: KEYS reads REUSE's keys and FRESH's values, VALUES the
+    # other way round.
+    controls["halves"] = {"keys_key_is_reuse": bool(np.array_equal(key["keys"], key["reuse"])),
+                          "keys_value_max": float(value["keys"].max()),
+                          "values_key_max": float(key["values"].max()),
+                          "values_value_is_reuse": bool(np.array_equal(value["values"], value["reuse"]))}
+    if controls["layer0_reuse_key"] > cfg["layer0_key_limit"]:
+        stop(f"REUSE's first-layer keys differ from FRESH's after position is removed: {controls}")
+    if controls["halves"] != {"keys_key_is_reuse": True, "keys_value_max": 0.0, "values_key_max": 0.0,
+                              "values_value_is_reuse": True}:
+        stop(f"an arm is not the half it is named for: {controls}")
+    outputs = {"continuation": continuation, "fresh_decode": fresh_decode,
+               "unrelated_key": key_deviation(fresh_states, unrelated_candidate(fresh_states, pairs, freq),
+                                              pairs, freq).mean((1, 2))}
+    outputs |= {f"fresh_{name}": values for name, values in sharpness(fresh_logits).items()}
+    logits = {}
+    for arm, states in candidates.items():
+        outputs[f"{arm}_key"], outputs[f"{arm}_value"] = key[arm].mean((1, 2)), value[arm].mean((1, 2))
+        cache, at_end = construct(model, receiver, pairs, states, cfg["chunk_tokens"])
+        if decode and arm != "reuse":
+            logits[arm], outputs[f"{arm}_decode"] = read_arm(model, cache, at_end, continuation, cfg)
+        else:
+            logits[arm] = torch.cat((at_end[None], continuation_logits(model, cache, continuation, cfg["continuation_chunk"])))
+        compared = compare_logits(fresh_logits, logits[arm])
+        outputs.update({f"{arm}_kl": compared["kl"], f"{arm}_top1_agrees": compared["top1_agrees"]})
+        del cache
+        gc.collect()
+    for arm in candidates:
+        outputs[f"cov_{arm}_reuse"] = shift_covariance(fresh_logits, logits[arm], logits["reuse"])
+    return outputs
+
+
 def run(args, cfg, cell, manifest):
     device = torch.device(args.device)
     if device.type == "cuda":
@@ -331,6 +449,15 @@ def run(args, cfg, cell, manifest):
     plan = repair_plan(args)
     if plan:
         arms = tuple(name for name, _, _ in plan)
+    raw, halves = "unwrapped" in cell, halves_plan(args)
+    if raw and (scales or plan or halves is not None):
+        raise ValueError("a cell with no wrapper reads REUSE and RANDOM only; --scaled, --repair and --halves read a wrapped cell")
+    if args.reuse_only and not raw:
+        raise ValueError("--reuse-only is the reduced form of a cell with no wrapper")
+    if raw:
+        arms = ("reuse",) if args.reuse_only else ARMS
+    if halves is not None:
+        arms = HALVES
     model = load_model(cfg, cell, device)
     freq = model.model.rotary_emb.inv_freq.detach().cpu()
     args.output.mkdir(parents=True, exist_ok=True)
@@ -343,6 +470,10 @@ def run(args, cfg, cell, manifest):
     if plan:
         identity["repair_sha256"] = digest(args.repair)
         identity["numpy"] = np.__version__      # a random selection is a draw from this numpy's stream
+    if raw:
+        identity["reuse_only"] = bool(args.reuse_only)
+    if halves is not None:
+        identity["halves_sha256"] = digest(args.halves)
     order = run_order(manifest)
     if report_path.exists():
         if not args.resume:
@@ -358,8 +489,8 @@ def run(args, cfg, cell, manifest):
                   "git_commit": git_commit(),
                   "inv_freq_sha256": hashlib.sha256(freq.numpy().tobytes()).hexdigest(),
                   "run_order": [r["handoff"] for r in order], "scores": {}, "complete": False}
-        if plan:
-            report["pass"] = "repair"
+        if plan or raw or halves is not None:
+            report["pass"] = "repair" if plan else "raw" if raw else "halves"
         write(report_path, report)
     for index, record in enumerate(order[:args.limit] if args.limit else order):
         hid = record["handoff"]
@@ -370,7 +501,13 @@ def run(args, cfg, cell, manifest):
         if device.type == "cuda":
             torch.cuda.empty_cache()
             torch.cuda.reset_peak_memory_stats(device)
-        cache, at_end = prefill(model, receiver, cfg["chunk_tokens"], last_logits=True)
+        def fresh_pass():
+            # With no wrapper the prompt's last token may be a copied one under an arm, so no arm reads the logits
+            # after the prompt; FRESH does not either.
+            if raw:
+                return prefill(model, receiver, cfg["chunk_tokens"]), None
+            return prefill(model, receiver, cfg["chunk_tokens"], last_logits=True)
+        cache, at_end = fresh_pass()
         fresh_states = matched(cache, pairs[:, 1])
         fresh_logits, fresh_decode = read_arm(model, cache, at_end, continuation, cfg)
         del cache
@@ -382,22 +519,22 @@ def run(args, cfg, cell, manifest):
             write(report_path, report)
             raise ValueError(message)
         if index == 0:
-            repeat_logits, repeat_decode = read_arm(
-                model, *prefill(model, receiver, cfg["chunk_tokens"], last_logits=True), continuation, cfg)
-            controls["fresh_repeat"] = {"max_logit_error": compare_logits(fresh_logits, repeat_logits)["max_logit_error"],
-                                        "decode_identical": bool(np.array_equal(fresh_decode, repeat_decode))}
+            repeat_logits, repeat_decode = read_arm(model, *fresh_pass(), continuation, cfg)
+            controls["fresh_repeat"] = {"max_logit_error": compare_logits(fresh_logits, repeat_logits)["max_logit_error"]}
+            if not raw:
+                controls["fresh_repeat"]["decode_identical"] = bool(np.array_equal(fresh_decode, repeat_decode))
             prefix_n = min(cfg["prefix_control_tokens"], len(receiver) - 1)
             prefix_pairs = np.column_stack((np.arange(prefix_n), np.arange(prefix_n)))
             prefix_states = matched(prefill(model, receiver[:prefix_n], cfg["chunk_tokens"]), np.arange(prefix_n))
             # Out to position 0 and back: the copy then also passes through the relocation arithmetic.
             there, zero = np.arange(prefix_n), np.zeros(prefix_n, dtype=np.int64)
             prefix_states = [(relocate(relocate(k, there, zero, freq), zero, there, freq), v) for k, v in prefix_states]
-            copied = construct(model, receiver, prefix_pairs, prefix_states, cfg["chunk_tokens"])
+            copied = construct(model, receiver, prefix_pairs, prefix_states, cfg["chunk_tokens"], end_logits=not raw)
             copy_logits, _ = read_arm(model, *copied, continuation, cfg)
             controls["prefix_copy"] = {"max_logit_error": compare_logits(fresh_logits, copy_logits)["max_logit_error"],
                                        "tokens": int(prefix_n)}
             del copied, prefix_states
-            if controls["fresh_repeat"]["max_logit_error"] != 0 or not controls["fresh_repeat"]["decode_identical"]:
+            if controls["fresh_repeat"]["max_logit_error"] != 0 or not controls["fresh_repeat"].get("decode_identical", True):
                 stop(f"the fresh repeat is not exact: {controls}")
             if controls["prefix_copy"]["max_logit_error"] > cfg["control_max_logit_error"]:
                 stop(f"the prefix copy moved the output: {controls}")
@@ -408,15 +545,20 @@ def run(args, cfg, cell, manifest):
         if plan:
             outputs = read_repairs(model, cfg, plan, index, receiver, pairs, continuation, fresh_states, fresh_logits,
                                    fresh_decode, reused, freq, controls, stop)
+        elif halves is not None:
+            outputs = read_halves(model, cfg, halves, receiver, pairs, continuation, fresh_states, fresh_logits,
+                                  fresh_decode, reused, freq, controls, stop)
         elif scales:
             # The two-arm run's own draw for this handoff, shrunk: each arm lies along RANDOM's direction.
             candidates = {arm: random_candidate(fresh_states, reused, make_rng(cfg["seed"] + index), s)
                           for arm, s in zip(arms, scales)}
         else:
-            candidates = {"reuse": reused, "random": random_candidate(fresh_states, reused, make_rng(cfg["seed"] + index))}
+            candidates = {"reuse": reused}
+            if "random" in arms:
+                candidates["random"] = random_candidate(fresh_states, reused, make_rng(cfg["seed"] + index))
         if candidates is not None:
             outputs = read_candidates(model, cfg, arms, scales, receiver, pairs, continuation, fresh_states,
-                                      fresh_logits, fresh_decode, reused, candidates, freq, controls, stop)
+                                      fresh_logits, fresh_decode, reused, candidates, freq, controls, stop, raw=raw)
         destination = args.output / record["file"]
         np.savez_compressed(destination, **outputs)
         report["scores"][hid] = {"file": destination.name, "sha256": digest(destination), "controls": controls,
@@ -587,6 +729,187 @@ def summarize_repairs(args, report, order, scored, rows, arms, table, fresh, nam
     return body
 
 
+def gap_wording(closed):
+    """The registered wording for the share of the gap to the outside figure that taking the wrapper off closes."""
+    if closed >= 0.8:
+        return "accounts for the gap"
+    return "accounts for part of the gap" if closed >= 0.2 else "does not account for the gap"
+
+
+def carry_wording(keys, values):
+    """The registered wording for the two shares of the variance of REUSE's shift, with 0.7 as the cut on each.
+    With both at least 0.7 the remainder is negative: either half alone gives most of the shift."""
+    if keys >= 0.7 and values >= 0.7:
+        return "each alone carries it"
+    if keys >= 0.7:
+        return "the keys carry it"
+    return "the values carry it" if values >= 0.7 else "split"
+
+
+def summarize_unwrapped(args, cfg, manifest, report, order, scored):
+    """A cell with no wrapper: REUSE and RANDOM on the tokens after the first of the recorded response, FRESH's
+    entropy and top-token probability, and REUSE's KL beside the wrapped cell's two-arm run on the same tokens.
+    Refused unless each handoff's sender, matched tokens and recorded response are the wrapped cell's and its
+    prompt is that cell's prompt without the template."""
+    cell = cfg["cells"][args.cell]
+    if args.wrapped is None or args.main is None:
+        raise ValueError("a cell with no wrapper is summarized against the wrapped cell: pass --wrapped (its prepared "
+                         "inputs) and --main (its two-arm run's output)")
+    source = manifest["unwrapped"]
+    if digest(args.wrapped / "manifest.json") != source["manifest_sha256"]:
+        raise ValueError("--wrapped is not the prepared input this cell was made from")
+    main_report = json.loads((args.main / "report.json").read_text(encoding="utf-8"))
+    if (tuple(main_report.get("arms", ARMS)) != ARMS or "pass" in main_report
+            or main_report["identity"]["manifest_sha256"] != source["manifest_sha256"]):
+        raise ValueError("--main must be the two-arm run's output on the wrapped cell's prepared inputs")
+    head, tail = source["template_head"], source["template_tail"]
+    arms, outside = tuple(report["arms"]), cell.get("outside_mean_kl")
+    rows = []
+    for hid in scored:
+        result, main_score = report["scores"][hid], main_report["scores"].get(hid)
+        if digest(args.output / result["file"]) != result["sha256"]:
+            raise ValueError(f"output file differs from the report: {result['file']}")
+        if main_score is None or digest(args.main / result["file"]) != main_score["sha256"]:
+            raise ValueError(f"the two-arm run's output for {hid} is missing or differs from that run's report")
+        with np.load(args.output / result["file"], allow_pickle=False) as out, \
+                np.load(args.inputs / result["file"], allow_pickle=False) as inp, \
+                np.load(args.wrapped / result["file"], allow_pickle=False) as wrapped, \
+                np.load(args.main / result["file"], allow_pickle=False) as main_out:
+            if not (np.array_equal(inp["sender"], wrapped["sender"])
+                    and np.array_equal(inp["continuation"], wrapped["continuation"])
+                    and np.array_equal(inp["pairs"] + np.asarray([0, head]), wrapped["pairs"])
+                    and np.array_equal(inp["receiver"], wrapped["receiver"][head:len(wrapped["receiver"]) - tail])
+                    and np.array_equal(out["continuation"], inp["continuation"])
+                    and np.array_equal(out["continuation"], main_out["continuation"])):
+                raise ValueError("the sender, the matched tokens, the recorded response or the prompt without its "
+                                 f"template differ from the wrapped cell's: {hid}")
+            n = len(out["continuation"]) - 1
+            row = {"handoff": hid, "matched": int(len(inp["pairs"])), "scored_tokens": n,
+                   "ends_matched": bool(inp["pairs"][-1, 1] == len(inp["receiver"]) - 1),
+                   "unrelated_key_mean": float(out["unrelated_key"].mean()),
+                   "fresh": {"entropy": float(out["fresh_entropy"].mean()), "top_prob": float(out["fresh_top_prob"].mean())},
+                   # REUSE in the wrapped cell's two-arm run over the same tokens: its first scored token left out.
+                   "wrapped_kl": float(main_out["reuse_kl"][1:].mean())}
+            for arm in arms:
+                kl, top1, key = out[f"{arm}_kl"], out[f"{arm}_top1_agrees"], out[f"{arm}_key"]
+                if kl.shape != (n,) or top1.shape != (n,) or not np.isfinite(kl).all() or np.any(kl < 0):
+                    raise ValueError(f"invalid per-token readings: {hid} {arm}")
+                row[arm] = {"key_mean": float(key.mean()), "key_p90": quantile(key.tolist(), 0.9),
+                            "key_max": float(key.max()), "mean_kl": float(kl.mean()), "top1_agreement": float(top1.mean())}
+        if "random" in arms and abs(row["random"]["key_mean"] - row["reuse"]["key_mean"]) > cfg["key_match_relative"] * row["reuse"]["key_mean"]:
+            raise ValueError(f"the random arm does not match the reused cache on the key deviation: {hid}")
+        row["ratio_to_wrapped"] = row["reuse"]["mean_kl"] / row["wrapped_kl"]
+        if outside is not None:
+            if hid not in outside:
+                raise ValueError(f"the configuration holds no outside mean KL for {hid}")
+            row["outside_kl"] = float(outside[hid])
+            row["ratio_to_outside"] = row["reuse"]["mean_kl"] / row["outside_kl"]
+        rows.append(row)
+    table = {arm: {field: summary([r[arm][field] for r in rows]) for field in
+                   ("key_mean", "key_p90", "key_max", "mean_kl", "top1_agreement")} for arm in arms}
+    against = {"wrapped_kl": summary([r["wrapped_kl"] for r in rows]),
+               "ratio": summary([r["ratio_to_wrapped"] for r in rows]),
+               "lower_than_wrapped": sum(r["reuse"]["mean_kl"] < r["wrapped_kl"] for r in rows)}
+    if "outside_median_kl" in cell:
+        there, here, published = against["wrapped_kl"]["median"], table["reuse"]["mean_kl"]["median"], cell["outside_median_kl"]
+        if there <= published:
+            raise ValueError("the wrapped cell does not read above the outside figure, so there is no gap to account for")
+        against |= {"outside_median_kl": published, "gap_closed": (there - here) / (there - published)}
+        against["wording"] = gap_wording(against["gap_closed"])
+    if outside is not None:
+        ratios = [r["ratio_to_outside"] for r in rows]
+        against["outside"] = {"ratio": summary(ratios), "min": min(ratios), "max": max(ratios),
+                              "within_10_percent": sum(abs(x - 1) <= 0.1 for x in ratios)}
+    body = {"cell": report["cell"], "pass": "raw", "arms": list(arms), "complete": report["complete"],
+            "failed": report.get("failed"), "scored": len(rows), "registered": len(order), "unwrapped": source,
+            "ends_matched": sum(r["ends_matched"] for r in rows), "checked_against_main": True,
+            "controls": report["scores"][scored[0]]["controls"],
+            "fresh": {field: summary([r["fresh"][field] for r in rows]) for field in ("entropy", "top_prob")},
+            "table": table, "against_wrapped": against, "handoffs": rows}
+    write(args.output / "summary.json", body)
+    return body
+
+
+def place_halves(row, out, main_path, cfg, hid):
+    """Add to a handoff's row what only the keys-and-values pass reads: REUSE made again and checked against the
+    two-arm run, the value deviation, each arm's KL over REUSE's, FRESH's entropy and top-token probability, and
+    the shares of the variance of REUSE's shift, over all scored tokens, the first one and the ones after it."""
+    with np.load(main_path, allow_pickle=False) as main_out:
+        there = {"key deviation": float(main_out["reuse_key"].mean()), "mean KL": float(main_out["reuse_kl"].mean())}
+    again = first_and_rest(out["reuse_kl"], out["reuse_top1_agrees"]) | {
+        "key_mean": float(out["reuse_key"].mean()), "value_mean": float(out["reuse_value"].mean())}
+    for name, here in (("key deviation", again["key_mean"]), ("mean KL", again["mean_kl"])):
+        if abs(here - there[name]) > cfg["key_match_relative"] * there[name]:
+            raise ValueError(f"REUSE's {name}, made again, differs from the two-arm run's: {hid}")
+    row["reuse_again"] = again
+    for name in ("entropy", "top_prob"):
+        values = out[f"fresh_{name}"]
+        row["fresh"] |= {name: float(values.mean()), f"first_{name}": float(values[0]), f"rest_{name}": float(values[1:].mean())}
+    for arm in HALVES:
+        row[arm] |= first_and_rest(out[f"{arm}_kl"], out[f"{arm}_top1_agrees"]) | {
+            "value_mean": float(out[f"{arm}_value"].mean()), "kl_over_reuse": float(out[f"{arm}_kl"].mean()) / again["mean_kl"]}
+    row["shares"] = {}
+    for span, tokens in (("all", slice(None)), ("first", slice(0, 1)), ("rest", slice(1, None))):
+        total = float(out["cov_reuse_reuse"][tokens].sum())
+        if not total > 0:
+            raise ValueError(f"REUSE does not shift the prediction on these tokens, so no share exists: {hid} {span}")
+        keys, values = (float(out[f"cov_{arm}_reuse"][tokens].sum()) / total for arm in HALVES)
+        row["shares"][span] = {"keys": keys, "values": values, "together": 1 - keys - values}
+    row["variance_over_twice_kl"] = float(out["cov_reuse_reuse"].sum() / (2 * out["reuse_kl"].sum()))
+
+
+def summarize_halves(args, cfg, report, order, scored, rows, degenerate, names_reported):
+    """The keys-and-values pass's summary: each arm's readings, REUSE made again beside them, the shares of the
+    variance of REUSE's shift with their registered wording, and the value deviation's ordering of REUSE's KL."""
+    decoded = "common_share" in rows[0][HALVES[0]]
+    fields = ["key_mean", "key_p90", "key_max", "value_mean", "mean_kl", "first_kl", "rest_kl", "top1_agreement", "kl_over_reuse"]
+    named_fields = ("overlap", "grounding", "names")
+    if decoded:
+        fields += ["agreement_32", "common_share", *named_fields]
+
+    def column(arm, field):
+        values = [r[arm][field] for r in rows if r[arm][field] is not None]
+        return summary(values) if values else None
+    table = {}
+    for arm in HALVES:
+        table[arm] = {field: column(arm, field) for field in fields} | {"first_token_agrees": sum(r[arm]["first_agrees"] for r in rows)}
+        if decoded:
+            table[arm] |= {"decode_changed": sum(not r[arm]["identical"] for r in rows),
+                           "ended_within_decode": sum(r[arm]["ended"] for r in rows),
+                           "named_set_changed": sum(r[arm]["set_changed"] for r in rows)}
+            if not names_reported:
+                for field in (*named_fields, "named_set_changed"):
+                    table[arm][field] = None
+                for r in rows:
+                    for field in (*named_fields, "set_changed"):
+                        r[arm][field] = None
+    fresh = {field: summary([r["fresh"][field] for r in rows]) for field in
+             ("entropy", "first_entropy", "rest_entropy", "top_prob", "first_top_prob", "rest_top_prob")}
+    fresh["ended_within_decode"] = sum(r["fresh"]["ended"] for r in rows)
+    if not names_reported:
+        for r in rows:
+            r["fresh"]["names"] = r["fresh"]["grounding"] = None
+    shares = {span: {part: summary([r["shares"][span][part] for r in rows]) for part in ("keys", "values", "together")}
+              for span in ("all", "first", "rest")}
+    for span in shares:
+        shares[span]["wording"] = carry_wording(shares[span]["keys"]["median"], shares[span]["values"]["median"])
+    value, kl = [r["reuse_again"]["value_mean"] for r in rows], [r["reuse_again"]["mean_kl"] for r in rows]
+    rho, interval = spearman(value, kl), bootstrap(spearman, (value, kl), make_rng(cfg["seed"]), cfg["bootstrap_reps"])
+    body = {"cell": report["cell"], "pass": "halves", "arms": list(HALVES), "decoded": decoded,
+            "complete": report["complete"], "failed": report.get("failed"), "scored": len(rows),
+            "registered": len(order), "names_reported": names_reported, "fresh_degenerate": degenerate,
+            "checked_against_main": True, "controls": report["scores"][scored[0]]["controls"], "fresh": fresh,
+            "reuse_again": {field: summary([r["reuse_again"][field] for r in rows]) for field in
+                            ("key_mean", "value_mean", "mean_kl", "first_kl", "rest_kl")}
+            | {"first_token_agrees": sum(r["reuse_again"]["first_agrees"] for r in rows)},
+            "table": table, "shares": shares,
+            "variance_over_twice_kl": summary([r["variance_over_twice_kl"] for r in rows]),
+            "value_deviation_orders_kl": {"spearman": rho, "interval": interval, "reading": ordering(rho, interval)},
+            "handoffs": rows}
+    write(args.output / "summary.json", body)
+    return body
+
+
 def summarize(args, cfg, manifest):
     report = json.loads((args.output / "report.json").read_text(encoding="utf-8"))
     if report["identity"]["manifest_sha256"] != digest(args.inputs / "manifest.json"):
@@ -599,10 +922,14 @@ def summarize(args, cfg, manifest):
                          f"{report['failed']['message']}")
     if report["run_order"] != order or scored != order[:len(scored)] or not scored:
         raise ValueError("the scored handoffs must be a non-empty prefix of the prepared run order")
+    if report.get("pass") == "raw":
+        return summarize_unwrapped(args, cfg, manifest, report, order, scored)
     tokenizer = AutoTokenizer.from_pretrained(cfg["model"], revision=cfg["revision"])
     stop_ids = set(manifest["stop_ids"])
     arms = tuple(report.get("arms", ARMS))
-    repair = report.get("pass") == "repair"
+    repair, halves = report.get("pass") == "repair", report.get("pass") == "halves"
+    if halves and args.main is None:
+        raise ValueError("the keys-and-values pass is summarized against the two-arm run's output: pass --main")
     earlier = {}
     if repair:
         if args.main is None or args.ruler is None:
@@ -650,6 +977,12 @@ def summarize(args, cfg, manifest):
                 kl, top1, key = out[f"{arm}_kl"], out[f"{arm}_top1_agrees"], out[f"{arm}_key"]
                 if kl.shape != (n,) or top1.shape != (n,) or not np.isfinite(kl).all() or np.any(kl < 0):
                     raise ValueError(f"invalid per-token readings: {hid} {arm}")
+                if halves and f"{arm}_decode" not in out.files:
+                    # The pass's reduced form: teacher-forced readings only.
+                    row[arm] = {"key_mean": float(key.mean()), "key_p90": quantile(key.tolist(), 0.9),
+                                "key_max": float(key.max()), "mean_kl": float(kl.mean()),
+                                "top1_agreement": float(top1.mean())}
+                    continue
                 ids = cut_at(out[f"{arm}_decode"], stop_ids)
                 names = named(tokenizer.decode(ids, skip_special_tokens=True))
                 row[arm] = {"key_mean": float(key.mean()), "key_p90": quantile(key.tolist(), 0.9),
@@ -668,6 +1001,8 @@ def summarize(args, cfg, manifest):
                     beside |= earlier_readings(folder, earlier_report, result["file"], hid, out["fresh_decode"],
                                                fresh_ids, stop_ids, label)
                 place_repairs(row, out, arms, beside, cfg, hid, order.index(hid))
+            elif halves:
+                place_halves(row, out, args.main / result["file"], cfg, hid)
             # Checked by the run before any output was read; checked again here from the stored readings.
             elif "reuse" in arms:
                 if abs(row["random"]["key_mean"] - row["reuse"]["key_mean"]) > cfg["key_match_relative"] * row["reuse"]["key_mean"]:
@@ -697,6 +1032,8 @@ def summarize(args, cfg, manifest):
     degenerate = [r["handoff"] for r in rows if r["fresh"]["distinct_words"] < cfg["fallback_min_distinct_words"]
                   or not r["fresh"]["names"]]
     names_reported = len(degenerate) * 4 <= len(rows)
+    if halves:
+        return summarize_halves(args, cfg, report, order, scored, rows, degenerate, names_reported)
 
     def column(arm, field):
         values = [r[arm][field] for r in rows if r[arm][field] is not None]
@@ -817,10 +1154,13 @@ def main(argv=None):
     parser.add_argument("--main", type=Path, help="with --summarize of a scaled pass: the two-arm run's output")
     parser.add_argument("--repair", type=Path, help="with --run: read the repair arms this file lists")
     parser.add_argument("--ruler", type=Path, help="with --summarize of a repair pass: the scaled pass's output")
+    parser.add_argument("--halves", type=Path, help="with --run: read REUSE's keys and its values apart, as this file says")
+    parser.add_argument("--wrapped", type=Path, help="for a cell with no wrapper: the wrapped cell's prepared inputs")
+    parser.add_argument("--reuse-only", action="store_true", help="with --run in a cell with no wrapper: read REUSE alone")
     args = parser.parse_args(argv)
     cfg, cell = load_config(args.config, args.cell)
     if args.prepare:
-        if args.traces is None:
+        if args.traces is None and "unwrapped" not in cell:
             parser.error("--prepare requires --traces")
         prepare(args, cfg, cell)
         return 0
@@ -832,7 +1172,7 @@ def main(argv=None):
     else:
         body = summarize(args, cfg, manifest)
         print(json.dumps({k: body[k] for k in ("cell", "scored", "registered", "failed", "controls", "table", "ladder",
-                                               "figure", "beside", "brackets") if k in body},
+                                               "figure", "beside", "brackets", "against_wrapped", "shares") if k in body},
                          indent=2))
     return 0
 

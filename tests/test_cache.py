@@ -6,7 +6,8 @@ from transformers import Qwen3Config, Qwen3ForCausalLM
 
 from passing_check.cache import (blocks, compare_logits, construct, continuation_logits, fork, greedy,
                                  half_rotate, kept_rows, key_deviation, matched, prefill, random_candidate,
-                                 relocate, relocated_candidate, repair_rows, unrelated_candidate, validate_pairs)
+                                 relocate, relocated_candidate, repair_rows, sharpness, shift_covariance,
+                                 unrelated_candidate, validate_pairs, value_deviation)
 from passing_check.stats import make_rng
 
 
@@ -176,3 +177,48 @@ def test_a_repair_of_every_matched_token_is_the_fresh_pass_and_of_none_is_the_re
     assembled = key_deviation(fresh, matched(cache, pairs[:, 1]), pairs, freq)
     np.testing.assert_allclose(assembled[keep], under_reuse[keep], rtol=1e-12, atol=0)
     assert not torch.equal(part_end, reuse_end) and not torch.equal(part_end, fresh_end)
+
+
+def test_a_prompt_that_ends_on_a_copied_token_is_read_from_the_token_after_it(model):
+    tokens, continuation = np.array([2, 3, 4, 5, 6]), np.array([9, 10, 11, 12])
+    pairs = np.column_stack((np.arange(5), np.arange(5)))
+    original = prefill(model, tokens, 2)
+    states = matched(original, np.arange(5))
+    expected = continuation_logits(model, fork(original), continuation, 2)
+    # Every token copied, the last one among them: no logits follow a copied token, so none are returned, and
+    # the reader given the first token of the response predicts the ones after it as the fresh pass does.
+    assembled, at_end = construct(model, tokens, pairs, states, 2, end_logits=False)
+    assert at_end is None and assembled.get_seq_length() == len(tokens)
+    torch.testing.assert_close(continuation_logits(model, assembled, continuation, 2), expected, atol=1e-6, rtol=1e-6)
+    # With a computed tail the same call still returns no logits and the same cache as the default one.
+    partly, none = construct(model, tokens, pairs[:3], [(k[:, :, :3], v[:, :, :3]) for k, v in states], 2, end_logits=False)
+    assert none is None
+    torch.testing.assert_close(continuation_logits(model, partly, continuation, 2), expected, atol=1e-6, rtol=1e-6)
+
+
+def test_the_value_deviation_is_zero_for_the_fresh_values_and_one_at_the_matched_set_mean(model):
+    states = matched(prefill(model, np.array([2, 3, 4, 5, 6, 7]), 3), np.arange(6))
+    assert not value_deviation(states, states).any()
+    at_mean = [(k, v.mean(-2, keepdim=True).expand_as(v)) for k, v in states]
+    deviation = value_deviation(states, at_mean)
+    assert deviation.shape == (6, 2, 2) and deviation.dtype == np.float64
+    np.testing.assert_allclose(deviation.mean(0), 1.0, rtol=1e-9)        # per layer and head, over the matched set
+    moved_keys = [(k + 1, v) for k, v in states]
+    assert not value_deviation(states, moved_keys).any()                 # a value deviation reads no key
+
+
+def test_the_shift_covariance_splits_a_shift_that_is_a_sum_and_is_twice_the_kl_when_small():
+    generator = torch.Generator().manual_seed(5)
+    fresh = torch.randn(7, 32, generator=generator)
+    u, v = (torch.randn(7, 32, generator=generator) * 0.5 for _ in range(2))
+    both = fresh + u + v
+    whole = shift_covariance(fresh, both, both)
+    parts = shift_covariance(fresh, fresh + u, both) + shift_covariance(fresh, fresh + v, both)
+    np.testing.assert_allclose(parts, whole, rtol=1e-6)                  # the two halves' shares sum to one (float32 sums)
+    assert (whole > 0).all() and not shift_covariance(fresh, fresh, both).any()
+    small = fresh + 0.01 * u
+    np.testing.assert_allclose(shift_covariance(fresh, small, small), 2 * compare_logits(fresh, small)["kl"], rtol=0.05)
+    flat = sharpness(torch.zeros(3, 32))
+    np.testing.assert_allclose(flat["entropy"], np.log(32)), np.testing.assert_allclose(flat["top_prob"], 1 / 32)
+    sharp = sharpness(torch.tensor([[50.0] + [0.0] * 31]))
+    assert sharp["entropy"][0] < 1e-6 and sharp["top_prob"][0] > 0.999999

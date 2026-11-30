@@ -362,6 +362,8 @@ def test_the_repair_pass_recomputes_its_budget_and_is_placed_against_both_earlie
         run_a.main([*summarize, "--main", str(scaled_out), "--ruler", str(main_out)])
     with pytest.raises(ValueError, match="--main must be the two-arm run's output"):
         run_a.main([*summarize, "--main", str(main_out), "--ruler", str(main_out)])
+    with pytest.raises(ValueError, match="--main must be the two-arm run's output"):
+        run_a.main([*summarize, "--main", str(scaled_out), "--ruler", str(scaled_out)])
 
     # A repair output whose stored tokens are not the ones its rule selects is refused, even when its own
     # report records the file: one token short, and a set of the right size that is not the selection.

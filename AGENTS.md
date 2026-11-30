@@ -52,5 +52,9 @@ A green suite proves the tools work, not a scientific claim. Green means the CI 
 - `config/run-a-scaled.toml`: the noise scales of Run A's reduced-size pass; the same rule.
 - `config/run-a-repair.toml`, `config/run-a-repair-ranked.toml`: the budgets of Run A's repair pass, with
   and without the random selection; the same rule.
+- `config/run-a-raw.toml`: Run A's cells with no chat wrapper, under `run-a.toml`'s settings, with the outside
+  figures their summary is set beside; the same rule.
+- `config/run-a-halves.toml`, `config/run-a-halves-teacher-forced.toml`: Run A's keys-and-values pass, with and
+  without a decode under its two arms; the same rule.
 - `ledger/ledger.md`: the record.
 - `UPSTREAM.md`: where the ledger tooling was copied from. Provenance only; nothing is imported or invoked.

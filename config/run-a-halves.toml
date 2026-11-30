@@ -1,0 +1,3 @@
+# Run A, the keys-and-values pass: REUSE's keys with FRESH's values, and FRESH's keys with REUSE's values.
+# Proposed until a ledger entry names this file by digest.
+decode = true        # a greedy decode under each of the two arms, as in the two-arm run

@@ -1,0 +1,74 @@
+# Run A read again with no chat wrapper. Every setting above the cells is config/run-a.toml's, unchanged
+# (a test holds the two files to that). Proposed; not registered until a ledger entry names this file by
+# digest.
+model = "Qwen/Qwen3-1.7B"
+revision = "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+submission_match = "composio_swekit"
+seed = 20261128
+chunk_tokens = 256
+continuation_tokens = 256        # of the recorded response, teacher-forced
+continuation_chunk = 16
+decode_tokens = 384              # greedy decode from the bare prompt
+prefix_control_tokens = 128
+control_max_logit_error = 0.005   # the prefix copy; it read 1.8e-4 on a CPU, and a wrong assembly moves logits by order 1
+key_match_relative = 0.001       # RANDOM's mean key deviation must be within this share of REUSE's
+ladder_fractions = [1.0, 0.3, 0.1, 0.03, 0.01]   # tolerances, as shares of the unrelated-token anchor
+bootstrap_reps = 2000
+layer0_key_limit = 1e-6          # REUSE's first-layer key deviation, position removed, must stay under this
+fallback_min_distinct_words = 20 # a FRESH decode with fewer distinct words, or no name, counts as degenerate
+stop_tokens = ["<|im_end|>", "<|endoftext|>"]   # a decode is read up to the first of these
+auc_min_class = 5                # the AUC is reported only if each class holds this many handoffs
+
+[cells.native-raw]
+unwrapped = "native"        # prepared from that cell's prepared inputs: R without the template's tokens
+context_cap = 32768
+
+[cells.long-raw]
+unwrapped = "long"
+context_cap = 81920
+# From outside this record: linear-ceiling's ledger, entries 0049 and 0069 at a82ff6e, reports this median KL
+# under REUSE on the same 35 handoffs, reader and scored tokens, with no wrapper.
+outside_median_kl = 0.1424
+[cells.long-raw.rope]
+rope_type = "yarn"
+factor = 2.5
+original_max_position_embeddings = 32768
+# Per handoff, the mean of that record's REUSE KL over the same scored tokens (8,908 in all): computed from the
+# per-token files of its repair run, identical by sha256 to those of the public dataset its README lists for
+# entries 0061, 0067 and 0069 (compared 2026-11-30).
+[cells.long-raw.outside_mean_kl]
+"20241016_composio_swekit/astropy__astropy-12907_traj#97" = 0.08022722036995916
+"20241016_composio_swekit/astropy__astropy-13236_traj#126" = 0.1337208711122915
+"20241016_composio_swekit/astropy__astropy-13398_traj#133" = 0.15427395933749496
+"20241016_composio_swekit/astropy__astropy-13453_traj#109" = 0.11115085680974768
+"20241016_composio_swekit/astropy__astropy-13579_traj#123" = 0.08179865607357308
+"20241016_composio_swekit/astropy__astropy-13977_traj#118" = 0.17091991925473182
+"20241016_composio_swekit/astropy__astropy-14365_traj#153" = 0.20485318436609756
+"20241016_composio_swekit/astropy__astropy-14369_traj#108" = 0.10492816825235718
+"20241016_composio_swekit/astropy__astropy-14539_traj#114" = 0.13283891068392828
+"20241016_composio_swekit/astropy__astropy-14598_traj#103" = 0.16758028127712463
+"20241016_composio_swekit/astropy__astropy-7336_traj#119" = 0.0711414980248356
+"20241016_composio_swekit/astropy__astropy-7671_traj#85" = 0.19386946752721956
+"20241016_composio_swekit/astropy__astropy-8707_traj#108" = 0.12882874898544558
+"20241016_composio_swekit/astropy__astropy-8872_traj#117" = 0.08857753542000923
+"20241016_composio_swekit/django__django-10097_traj#111" = 0.11208482413450892
+"20241016_composio_swekit/django__django-10914_traj#128" = 0.14243569180784374
+"20241016_composio_swekit/django__django-10973_traj#87" = 0.1256768053538277
+"20241016_composio_swekit/django__django-11087_traj#152" = 0.1716924614419551
+"20241025_composio_swekit/astropy__astropy-12907_traj#104" = 0.07912871422731156
+"20241025_composio_swekit/astropy__astropy-13236_traj#106" = 0.14210396808546238
+"20241025_composio_swekit/astropy__astropy-13398_traj#116" = 0.13561898221896507
+"20241025_composio_swekit/astropy__astropy-13453_traj#102" = 0.1568468936504894
+"20241025_composio_swekit/astropy__astropy-13579_traj#98" = 0.1423843668652506
+"20241025_composio_swekit/astropy__astropy-13977_traj#83" = 0.15171237061955234
+"20241025_composio_swekit/astropy__astropy-14369_traj#132" = 0.18042857492339248
+"20241025_composio_swekit/astropy__astropy-14598_traj#94" = 0.1660814583670178
+"20241025_composio_swekit/astropy__astropy-8707_traj#152" = 0.11726177833063336
+"20241025_composio_swekit/astropy__astropy-8872_traj#74" = 0.1462064466280492
+"20241025_composio_swekit/django__django-10097_traj#137" = 0.17309205035989475
+"20241025_composio_swekit/django__django-10554_traj#112" = 0.18115941424687526
+"20241025_composio_swekit/django__django-10880_traj#103" = 0.15418435970195235
+"20241025_composio_swekit/django__django-10914_traj#104" = 0.21509302583862186
+"20241025_composio_swekit/django__django-10973_traj#78" = 0.1899597210456524
+"20241025_composio_swekit/django__django-11087_traj#97" = 0.05649407054313361
+"20241025_composio_swekit/django__django-11095_traj#81" = 0.14567042242389522

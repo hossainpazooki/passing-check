@@ -145,10 +145,27 @@ def key_deviation(fresh, candidate, pairs, inv_freq):
     return torch.stack(layers, 1).numpy()
 
 
+def value_deviation(fresh, candidate):
+    """Per matched token, layer and head: the squared distance between the candidate's value and the fresh
+    value, as a multiple of that layer-head's mean squared distance of a fresh matched value from the
+    matched-set mean. Shape [n, L, H], float64. A value carries no position, so nothing is removed."""
+    layers = []
+    for reference, other in zip(fresh, candidate, strict=True):
+        ref, old = reference[1].double(), other[1].double()
+        denominator = ((ref - ref.mean(-2, keepdim=True)) ** 2).sum((-2, -1))
+        if torch.any(denominator <= 0):
+            raise ValueError("degenerate matched reference variance")
+        squares = ((old - ref) ** 2).sum(-1)
+        layers.append((squares / (denominator[..., None] / ref.shape[-2]))[0].T)
+    return torch.stack(layers, 1).numpy()
+
+
 @torch.inference_mode()
-def construct(model, receiver, pairs, candidate, chunk):
+def construct(model, receiver, pairs, candidate, chunk, end_logits=True):
     # Copy the candidate states for each matched run, then compute each gap against the assembled cache.
     # Returns (cache, the logits after the last prompt token). The prompt must end with computed tokens.
+    # With end_logits off the prompt may end on a copied token: no logits follow a copied token, so the
+    # second value is None and the reader is given the next token before anything is scored.
     cache = DynamicCache(config=model.config)
     position = 0
     for rows in blocks(pairs):
@@ -159,6 +176,8 @@ def construct(model, receiver, pairs, candidate, chunk):
         for layer, (keys, values) in enumerate(candidate):
             cache.update(keys[:, :, rows].to(model.device), values[:, :, rows].to(model.device), layer)
         position = destination + len(rows)
+    if not end_logits:
+        return prefill(model, receiver[position:], chunk, cache), None
     return prefill(model, receiver[position:], chunk, cache, last_logits=True)
 
 
@@ -197,6 +216,22 @@ def greedy(model, cache, prompt_logits, n_tokens):
         cache = out.past_key_values
         out_ids.append(int(out.logits[0, -1].argmax()))
     return np.asarray(out_ids, dtype=np.int64)
+
+
+def sharpness(logits):
+    """Per scored token, the entropy in nats of the distribution the logits give and the probability of its
+    top token."""
+    p = logits.double().log_softmax(-1)
+    return {"entropy": (-(p.exp() * p).sum(-1)).clamp_min(0).numpy(), "top_prob": p.max(-1).values.exp().numpy()}
+
+
+def shift_covariance(fresh, first, second):
+    """Per scored token, the covariance under FRESH's distribution p of d_first and d_second, where d_x is
+    log q_x - log p for the distribution q_x an arm's logits give. With the same arm twice it is the variance
+    of that arm's shift, which is twice its KL only when the shift is small. Float64."""
+    p = fresh.double().log_softmax(-1)
+    d_first, d_second, weight = first.double().log_softmax(-1) - p, second.double().log_softmax(-1) - p, p.exp()
+    return ((weight * d_first * d_second).sum(-1) - (weight * d_first).sum(-1) * (weight * d_second).sum(-1)).numpy()
 
 
 def compare_logits(fresh, candidate):
