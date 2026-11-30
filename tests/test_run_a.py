@@ -270,3 +270,172 @@ def test_the_reduced_size_pass_reads_scale_squared_on_the_keys_and_the_same_fres
         np.savez_compressed(other / path.name, **changed)
     with pytest.raises(ValueError, match="fresh decode differs"):
         run_a.main(["--summarize", *base, "--output", str(scaled_out), "--main", str(other)])
+
+
+def test_the_repair_pass_recomputes_its_budget_and_is_placed_against_both_earlier_passes(setup):
+    tmp_path, traces, base = setup
+    main_out, scaled_out, repair_out = (tmp_path / name for name in ("out", "out-scaled", "out-repair"))
+    scaled, repair = tmp_path / "scaled.toml", tmp_path / "repair.toml"
+    scaled.write_text("scales = [0.3, 0.1]\n", encoding="utf-8")
+    repair.write_text("budgets_percent = [10, 50]\nrandom_budgets_percent = [50]\n", encoding="utf-8")
+    cpu = ["--device", "cpu"]
+    run_a.main(["--prepare", "--traces", str(traces), *base])
+    run_a.main(["--run", *base, "--output", str(main_out), *cpu])
+    run_a.main(["--summarize", *base, "--output", str(main_out)])
+    run_a.main(["--run", *base, "--output", str(scaled_out), *cpu, "--scaled", str(scaled)])
+    with pytest.raises(ValueError, match="two passes"):
+        run_a.main(["--run", *base, "--output", str(repair_out), *cpu, "--scaled", str(scaled), "--repair", str(repair)])
+    assert not repair_out.exists()
+    assert run_a.main(["--run", *base, "--output", str(repair_out), *cpu, "--repair", str(repair)]) == 0
+    summarize = ["--summarize", *base, "--output", str(repair_out)]
+    with pytest.raises(ValueError, match="--main and --ruler"):
+        run_a.main([*summarize, "--main", str(main_out)])
+    assert run_a.main([*summarize, "--main", str(main_out), "--ruler", str(scaled_out)]) == 0
+    report = json.loads((repair_out / "report.json").read_text())
+    summary = json.loads((repair_out / "summary.json").read_text())
+    arms = ["repair_10", "repair_50", "select_random_50"]
+    assert summary["pass"] == report["pass"] == "repair" and summary["arms"] == report["arms"] == arms
+    assert "repair_sha256" in report["identity"] and summary["scored"] == summary["registered"] == 3
+    # With every matched token taken out the arm is the fresh pass again, on the first handoff.
+    assert summary["controls"]["all_recomputed"] == {"max_logit_error": 0.0, "decode_identical": True, "key_max": 0.0}
+    assert summary["controls"]["fresh_repeat"] == {"max_logit_error": 0.0, "decode_identical": True}
+    assert list(summary["beside"]) == ["reuse", "random_0.1", "random_0.3", "random"]
+    labels = {"below 0.1", "0.1 to 0.3", "0.3 to 1", "at or above 1", "not ordered"}
+    main_rows = {r["handoff"]: r for r in json.loads((main_out / "summary.json").read_text())["handoffs"]}
+    differs = False
+    for row in summary["handoffs"]:
+        n, main_row = row["matched"], main_rows[row["handoff"]]
+        assert row["repair_10"]["recomputed"] == -(-n // 10)
+        assert row["repair_50"]["recomputed"] == row["select_random_50"]["recomputed"] == -(-n // 2)
+        assert row["reuse_key_mean"] == pytest.approx(main_row["reuse"]["key_mean"], rel=1e-9)
+        assert row["beside"]["reuse"]["mean_kl"] == pytest.approx(main_row["reuse"]["mean_kl"])
+        assert row["beside"]["random"]["common_share"] == pytest.approx(main_row["random"]["common_share"])
+        assert row["repair_50"]["key_mean"] < row["reuse_key_mean"]     # the most deviating half no longer reused
+        for arm in arms:
+            tokens = row["scored_tokens"]
+            assert row[arm]["mean_kl"] * tokens == pytest.approx(row[arm]["first_kl"] + row[arm]["rest_kl"] * (tokens - 1))
+            assert isinstance(row[arm]["first_agrees"], bool) and set(row[arm]["bracket"].values()) <= labels
+            assert row[arm]["overlap"] is None                          # a random model names nothing
+        with np.load(repair_out / report["scores"][row["handoff"]]["file"]) as arrays:
+            score, ranked = arrays["reuse_key"], arrays["repair_50_recomputed"]
+            assert len(score) == n and sorted(ranked) == sorted(np.argsort(-score, kind="stable")[:len(ranked)])
+            differs |= sorted(ranked) != sorted(arrays["select_random_50_recomputed"])
+    assert differs
+    for arm in arms:
+        cell = summary["table"][arm]
+        assert all(sum(summary["brackets"][arm][r].values()) == 3 for r in ("mean_kl", "one_minus_common_share"))
+        assert cell["decode"] == run_a.preserved(cell["decode_kept"], 3) and cell["decode_kept"] + cell["decode_changed"] == 3
+        assert 0 <= cell["first_token_agrees"] <= 3 and cell["rest_kl"]["n"] == 3
+    assert summary["beside"]["reuse"]["decode_kept"] == 3 - json.loads(
+        (main_out / "summary.json").read_text())["table"]["reuse"]["decode_changed"]
+    # The registered wording for a count of kept decodes.
+    for kept, of, wording in ((32, 35, "preserved"), (31, 35, "partly preserved"), (18, 35, "partly preserved"),
+                              (17, 35, "not preserved"), (23, 25, "preserved"), (22, 25, "partly preserved"),
+                              (13, 25, "partly preserved"), (12, 25, "not preserved"), (0, 3, "not preserved")):
+        assert run_a.preserved(kept, of) == wording
+    # A repair pass cannot be resumed as another pass.
+    with pytest.raises(ValueError, match="resume refused"):
+        run_a.main(["--run", "--resume", *base, "--output", str(repair_out), *cpu])
+
+    def copy_of(folder, name, change):
+        other = tmp_path / name
+        other.mkdir()
+        other_report = json.loads((folder / "report.json").read_text())
+        for path in folder.glob("*.npz"):
+            with np.load(path) as arrays:
+                np.savez_compressed(other / path.name, **change({k: arrays[k] for k in arrays.files}))
+        return other, other_report
+    # An earlier pass's file that is not the one its report records is refused.
+    other, other_report = copy_of(scaled_out, "ruler-changed", lambda a: a | {"random_0.1_kl": a["random_0.1_kl"] * 2})
+    (other / "report.json").write_text(json.dumps(other_report))
+    with pytest.raises(ValueError, match="differs from that pass's report"):
+        run_a.main([*summarize, "--main", str(main_out), "--ruler", str(other)])
+    # And a two-arm run whose REUSE is not this pass's REUSE, even when its report records the file.
+    other, other_report = copy_of(main_out, "main-other-reuse", lambda a: a | {"reuse_key": a["reuse_key"] * 2})
+    for score in other_report["scores"].values():
+        score["sha256"] = run_a.digest(other / score["file"])
+    (other / "report.json").write_text(json.dumps(other_report))
+    with pytest.raises(ValueError, match="REUSE's key deviation differs"):
+        run_a.main([*summarize, "--main", str(other), "--ruler", str(scaled_out)])
+    # The two earlier passes given the wrong way round are refused in a sentence.
+    with pytest.raises(ValueError, match="--main must be the two-arm run's output"):
+        run_a.main([*summarize, "--main", str(scaled_out), "--ruler", str(main_out)])
+    with pytest.raises(ValueError, match="--main must be the two-arm run's output"):
+        run_a.main([*summarize, "--main", str(main_out), "--ruler", str(main_out)])
+
+    # A repair output whose stored tokens are not the ones its rule selects is refused, even when its own
+    # report records the file: one token short, and a set of the right size that is not the selection.
+    def repair_copy(name, change):
+        other, other_report = copy_of(repair_out, name, change)
+        for score in other_report["scores"].values():
+            score["sha256"] = run_a.digest(other / score["file"])
+        (other / "report.json").write_text(json.dumps(other_report))
+        return ["--summarize", *base, "--output", str(other), "--main", str(main_out), "--ruler", str(scaled_out)]
+
+    def wrong_set(arm):
+        def change(a):
+            n, k = len(a["reuse_key"]), len(a[f"{arm}_recomputed"])
+            other = np.arange(n - k, n)
+            if np.array_equal(other, np.sort(a[f"{arm}_recomputed"])):
+                other = np.arange(k)
+            return a | {f"{arm}_recomputed": other}
+        return change
+    assert run_a.main(repair_copy("repair-untouched", lambda a: a)) == 0
+    with pytest.raises(ValueError, match="did not recompute its budget"):
+        run_a.main(repair_copy("repair-one-short", lambda a: a | {"repair_50_recomputed": a["repair_50_recomputed"][:-1]}))
+    with pytest.raises(ValueError, match="did not recompute the tokens its rule selects"):
+        run_a.main(repair_copy("repair-wrong-set-ranked", wrong_set("repair_50")))
+    # A random selection is a draw from one numpy's stream, so a set that is not the draw made again is
+    # recorded and not refused; a set that repeats a token or leaves the matched tokens is refused.
+    assert summary["table"]["select_random_50"]["drawn_as_seeded"] == 3 and "drawn_as_seeded" not in summary["table"]["repair_50"]
+    assert summary["numpy"] == {"run": np.__version__, "summary": np.__version__} == {
+        "run": report["identity"]["numpy"], "summary": np.__version__}
+    drawn = repair_copy("repair-wrong-set-drawn", wrong_set("select_random_50"))
+    assert run_a.main(drawn) == 0
+    other = json.loads((tmp_path / "repair-wrong-set-drawn" / "summary.json").read_text())
+    assert other["table"]["select_random_50"]["drawn_as_seeded"] == 0
+    assert not any(row["select_random_50"]["drawn_as_seeded"] for row in other["handoffs"])
+
+    def spoiled(value):
+        def change(a):
+            taken = a["select_random_50_recomputed"].copy()
+            taken[0] = taken[1] if value == "repeat" else len(a["reuse_key"])
+            return a | {"select_random_50_recomputed": taken}
+        return change
+    for value in ("repeat", "outside"):
+        with pytest.raises(ValueError, match="repeats a token or leaves the matched tokens"):
+            run_a.main(repair_copy(f"repair-drawn-{value}", spoiled(value)))
+    # The budgets file: whole percents, at least one ranked, a random selection only at a ranked budget.
+    for body in ("budgets_percent = []\nrandom_budgets_percent = []\n",
+                 "budgets_percent = [10]\nrandom_budgets_percent = [20]\n",
+                 "budgets_percent = [0.5]\nrandom_budgets_percent = []\n",
+                 "budgets_percent = [10, 10]\nrandom_budgets_percent = []\n",
+                 "budgets_percent = [100]\nrandom_budgets_percent = []\n"):
+        repair.write_text(body, encoding="utf-8")
+        with pytest.raises(ValueError, match="budget"):
+            run_a.main(["--run", *base, "--output", str(tmp_path / "never"), *cpu, "--repair", str(repair)])
+    assert not (tmp_path / "never").exists()
+
+
+def test_a_repair_of_every_token_that_still_reuses_one_stops_the_pass(setup, monkeypatch):
+    tmp_path, traces, base = setup
+    repair, out = tmp_path / "repair.toml", tmp_path / "out-repair"
+    repair.write_text("budgets_percent = [50]\nrandom_budgets_percent = []\n", encoding="utf-8")
+    run_a.main(["--prepare", "--traces", str(traces), *base])
+    real = run_a.repair_rows
+
+    def one_left(score, percent, rng=None):
+        keep = real(score, percent, rng)
+        if percent == 100:
+            keep[int(np.argmax(score))] = True      # planted: the most deviating token stays reused
+        return keep
+    monkeypatch.setattr(run_a, "repair_rows", one_left)
+    with pytest.raises(ValueError, match="not the fresh pass"):
+        run_a.main(["--run", *base, "--output", str(out), "--device", "cpu", "--repair", str(repair)])
+    failed = json.loads((out / "report.json").read_text())
+    assert not failed["scores"] and "not the fresh pass" in failed["failed"]["message"]
+    control = failed["failed"]["controls"]["all_recomputed"]
+    assert control["max_logit_error"] > 0 and control["key_max"] > 0
+    monkeypatch.setattr(run_a, "repair_rows", real)
+    with pytest.raises(ValueError, match="a control failed"):
+        run_a.main(["--run", "--resume", *base, "--output", str(out), "--device", "cpu", "--repair", str(repair)])

@@ -1,0 +1,5 @@
+# Run A, the repair pass: REUSE read again with a share of its matched tokens recomputed against the cache
+# assembled so far. A budget is a whole percent of a handoff's matched tokens, rounded up to a whole token.
+# Proposed until a ledger entry names this file by digest.
+budgets_percent = [5, 10, 20]       # the tokens whose keys deviate most under REUSE
+random_budgets_percent = [10]       # the same number of tokens drawn uniformly; [] reads no random selection

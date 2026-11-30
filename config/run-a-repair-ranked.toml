@@ -1,0 +1,4 @@
+# Run A, the repair pass without the random selection: config/run-a-repair.toml with no random budget.
+# Proposed until a ledger entry names this file by digest.
+budgets_percent = [5, 10, 20]       # the tokens whose keys deviate most under REUSE
+random_budgets_percent = []         # no random selection is read

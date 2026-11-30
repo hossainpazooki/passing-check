@@ -99,6 +99,25 @@ def random_candidate(fresh, reused, rng, scale=1.0):
     return result
 
 
+def repair_rows(score, percent, rng=None):
+    """Which matched rows a repair leaves reused: all but ceil(n * percent / 100) of them, a whole percent so
+    that the count is exact. Without `rng` the rows taken out are those with the largest score, a tie going to
+    the earlier row; with it they are a uniform draw without replacement. A boolean mask over the rows."""
+    if isinstance(percent, bool) or not isinstance(percent, int) or not 0 < percent <= 100:
+        raise ValueError("a repair budget is a whole percent from 1 to 100")
+    score = np.asarray(score, dtype=np.float64)
+    count = -(-len(score) * percent // 100)
+    taken = np.argsort(-score, kind="stable")[:count] if rng is None else rng.choice(len(score), count, replace=False)
+    keep = np.ones(len(score), dtype=bool)
+    keep[taken] = False
+    return keep
+
+
+def kept_rows(candidate, keep):
+    rows = torch.from_numpy(np.flatnonzero(keep))
+    return [(k.index_select(-2, rows), v.index_select(-2, rows)) for k, v in candidate]
+
+
 def unrelated_candidate(fresh, pairs, inv_freq):
     """Each matched token given ANOTHER matched token's fresh key (the one half the matched set away), moved
     from that token's position to this one's, so that removing this token's position leaves the other key's

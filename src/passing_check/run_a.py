@@ -6,6 +6,8 @@ same size on the key deviation, all on the same prompt.
     python -m passing_check.run_a --summarize --config C --cell NAME --inputs DIR --output DIR
     python -m passing_check.run_a --run       ... --output DIR2 --scaled S       (the reduced-size pass)
     python -m passing_check.run_a --summarize ... --output DIR2 --main DIR
+    python -m passing_check.run_a --run       ... --output DIR3 --repair R       (the repair pass)
+    python -m passing_check.run_a --summarize ... --output DIR3 --main DIR --ruler DIR2
 
 `--prepare` is CPU only: it finds the handoffs, tokenizes them, aligns sender and receiver, and writes one
 input file per handoff with a manifest of digests. `--run` reads nothing but those files. `--summarize`
@@ -19,6 +21,10 @@ Arms, per handoff, all against FRESH (the reader's own prefill of the receiver p
 The reduced-size pass reads RANDOM again with its noise shrunk by each scale in S (the same draw, so the
 same direction), against the same FRESH: what a small perturbation does to the same readings. It needs no
 output of the two-arm run and changes none; its summary checks its fresh decode against that run's.
+The repair pass reads REUSE again with a share of its matched tokens taken out of the matched set, so that
+the reader computes them like any unmatched token, against the cache assembled so far: the tokens whose
+keys deviate most under REUSE, or the same number drawn at random. Its summary places each arm against the
+two earlier passes' arms.
 Controls, on the first handoff of the run order (the largest sender): a second FRESH pass, which must
 reproduce the first exactly, and a copy of the reader's own states for a prefix of R, their keys moved to
 position 0 and back by the same relocation REUSE uses, which must stay within `control_max_logit_error`.
@@ -46,15 +52,16 @@ import transformers
 from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
 
 from passing_check import REPO_ROOT
-from passing_check.cache import (compare_logits, construct, continuation_logits, greedy, key_deviation,
-                                 matched, prefill, random_candidate, relocate, relocated_candidate,
-                                 unrelated_candidate, validate_pairs)
+from passing_check.cache import (compare_logits, construct, continuation_logits, greedy, kept_rows,
+                                 key_deviation, matched, prefill, random_candidate, relocate,
+                                 relocated_candidate, repair_rows, unrelated_candidate, validate_pairs)
 from passing_check.names import (agreement, common_share, cut_at, distinct_words, first_difference,
                                  grounding, jaccard, named)
 from passing_check.stats import make_rng, quantile, summary
 from passing_check.traces import load_handoffs, matching_pairs
 
 ARMS = ("reuse", "random")
+SELECTION_SEED = 1000003     # added to the seed of a random selection, so it is not RANDOM's noise stream
 
 
 def digest(path):
@@ -179,6 +186,37 @@ def scaled_scales(args):
     return scales
 
 
+def repair_plan(args):
+    """The arms of the repair pass as (name, percent of the matched set, drawn at random); () otherwise."""
+    if args.repair is None:
+        return ()
+    if args.scaled is not None:
+        raise ValueError("--scaled and --repair are two passes; give one")
+    body = tomllib.loads(Path(args.repair).read_text(encoding="utf-8"))
+    ranked, drawn = tuple(body["budgets_percent"]), tuple(body["random_budgets_percent"])
+    for values in (ranked, drawn):
+        if (any(isinstance(v, bool) or not isinstance(v, int) or not 0 < v < 100 for v in values)
+                or len(set(values)) != len(values)):
+            raise ValueError("budgets must be distinct whole percents strictly between 0 and 100")
+    if not ranked or not set(drawn) <= set(ranked):
+        raise ValueError("at least one ranked budget is needed, and a random selection only at a ranked budget")
+    return (tuple((f"repair_{p}", p, False) for p in ranked)
+            + tuple((f"select_random_{p}", p, True) for p in drawn))
+
+
+def preserved(kept, of):
+    """The registered wording for the number of handoffs whose decode is identical to FRESH's."""
+    if 10 * kept >= 9 * of:
+        return "preserved"
+    return "not preserved" if 2 * kept <= of else "partly preserved"
+
+
+def first_and_rest(kl, top1):
+    """The first scored token, which is predicted from the prompt alone, apart from the tokens after it."""
+    return {"mean_kl": float(kl.mean()), "first_kl": float(kl[0]), "rest_kl": float(kl[1:].mean()),
+            "first_agrees": bool(top1[0])}
+
+
 def bracket(value, references, scales):
     """Where REUSE's value falls against the same handoff's noise arms, given smallest noise first:
     "below 0.1", "0.1 to 0.3", "0.3 to 1" or "at or above 1" for scales (0.1, 0.3, 1). "not ordered" when
@@ -202,6 +240,84 @@ def read_arm(model, cache, prompt_logits, continuation, cfg):
     return logits, greedy(model, cache, prompt_logits, cfg["decode_tokens"])
 
 
+def read_candidates(model, cfg, arms, scales, receiver, pairs, continuation, fresh_states, fresh_logits,
+                    fresh_decode, reused, candidates, freq, controls, stop):
+    """The two-arm run and the reduced-size pass on one handoff: each arm is a full set of states for M."""
+    # The unrelated-token anchor: each matched token's fresh key against another matched token's.
+    shifted = unrelated_candidate(fresh_states, pairs, freq)
+    outputs = {"continuation": continuation, "fresh_decode": fresh_decode,
+               "unrelated_key": key_deviation(fresh_states, shifted, pairs, freq).mean((1, 2))}
+    del shifted
+    deviation = {arm: key_deviation(fresh_states, candidates[arm], pairs, freq) for arm in arms}
+    reuse_deviation = deviation["reuse"] if "reuse" in deviation else key_deviation(fresh_states, reused, pairs, freq)
+    # Two controls on every handoff, before any output is read under an arm. A first-layer key depends on
+    # its token and its position only, so with position removed REUSE's must equal FRESH's; a wrong rotary
+    # schedule shows here. And RANDOM must read as REUSE on the key deviation, or the contrast is void.
+    controls["layer0_reuse_key"] = float(reuse_deviation[:, 0].max())
+    if scales:
+        # A scaled arm must read scale squared times REUSE on the key deviation: 1.0 here means it does.
+        controls["scaled_key_ratio"] = {arm: float(deviation[arm].mean() / reuse_deviation.mean() / s ** 2)
+                                        for arm, s in zip(arms, scales)}
+        ratios = list(controls["scaled_key_ratio"].values())
+    else:
+        controls["random_key_ratio"] = float(deviation["random"].mean() / deviation["reuse"].mean())
+        ratios = [controls["random_key_ratio"]]
+    if controls["layer0_reuse_key"] > cfg["layer0_key_limit"]:
+        stop(f"REUSE's first-layer keys differ from FRESH's after position is removed: {controls}")
+    if any(abs(ratio - 1) > cfg["key_match_relative"] for ratio in ratios):
+        stop(("the random arm does not match the reused cache on the key deviation" if not scales else
+              "a scaled arm is not its scale squared of the reused cache on the key deviation") + f": {controls}")
+    if scales:
+        outputs["reuse_key"] = reuse_deviation.mean((1, 2))
+    for arm in arms:
+        outputs[f"{arm}_key"] = deviation[arm].mean((1, 2))
+        cache, at_end = construct(model, receiver, pairs, candidates[arm], cfg["chunk_tokens"])
+        logits, decoded = read_arm(model, cache, at_end, continuation, cfg)
+        compared = compare_logits(fresh_logits, logits)
+        outputs.update({f"{arm}_kl": compared["kl"], f"{arm}_top1_agrees": compared["top1_agrees"],
+                        f"{arm}_decode": decoded})
+        del cache, logits
+        gc.collect()
+    return outputs
+
+
+def read_repairs(model, cfg, plan, index, receiver, pairs, continuation, fresh_states, fresh_logits, fresh_decode,
+                 reused, freq, controls, stop):
+    """The repair pass on one handoff. An arm takes some matched tokens out of the matched set: the reader
+    computes them in the order of the prompt against the cache assembled so far, as it computes every unmatched
+    token, and the other matched tokens keep REUSE's states."""
+    reuse_deviation = key_deviation(fresh_states, reused, pairs, freq)
+    controls["layer0_reuse_key"] = float(reuse_deviation[:, 0].max())
+    if controls["layer0_reuse_key"] > cfg["layer0_key_limit"]:
+        stop(f"REUSE's first-layer keys differ from FRESH's after position is removed: {controls}")
+    score = reuse_deviation.mean((1, 2))            # what the ranked selection ranks: it reads the fresh states
+    outputs = {"continuation": continuation, "fresh_decode": fresh_decode, "reuse_key": score,
+               "unrelated_key": key_deviation(fresh_states, unrelated_candidate(fresh_states, pairs, freq),
+                                              pairs, freq).mean((1, 2))}
+
+    def read(keep):
+        cache, at_end = construct(model, receiver, pairs[keep], kept_rows(reused, keep), cfg["chunk_tokens"])
+        # Every matched token's key as it stands in the assembled cache, the recomputed ones among them.
+        key = key_deviation(fresh_states, matched(cache, pairs[:, 1]), pairs, freq).mean((1, 2))
+        logits, decoded = read_arm(model, cache, at_end, continuation, cfg)
+        return key, compare_logits(fresh_logits, logits), decoded
+    if index == 0:
+        # With every matched token taken out nothing is reused, so the arm must be FRESH again, exactly.
+        key, compared, decoded = read(repair_rows(score, 100))
+        controls["all_recomputed"] = {"max_logit_error": compared["max_logit_error"],
+                                      "decode_identical": bool(np.array_equal(fresh_decode, decoded)),
+                                      "key_max": float(key.max())}
+        if compared["max_logit_error"] != 0 or not controls["all_recomputed"]["decode_identical"]:
+            stop(f"a repair of every matched token is not the fresh pass: {controls}")
+    for arm, percent, drawn in plan:
+        keep = repair_rows(score, percent, make_rng(cfg["seed"] + index + SELECTION_SEED) if drawn else None)
+        key, compared, decoded = read(keep)
+        outputs.update({f"{arm}_key": key, f"{arm}_kl": compared["kl"], f"{arm}_top1_agrees": compared["top1_agrees"],
+                        f"{arm}_decode": decoded, f"{arm}_recomputed": np.flatnonzero(~keep)})
+        gc.collect()
+    return outputs
+
+
 def run(args, cfg, cell, manifest):
     device = torch.device(args.device)
     if device.type == "cuda":
@@ -212,6 +328,9 @@ def run(args, cfg, cell, manifest):
         torch.use_deterministic_algorithms(True)
     scales = scaled_scales(args)
     arms = tuple(f"random_{s:g}" for s in scales) if scales else ARMS
+    plan = repair_plan(args)
+    if plan:
+        arms = tuple(name for name, _, _ in plan)
     model = load_model(cfg, cell, device)
     freq = model.model.rotary_emb.inv_freq.detach().cpu()
     args.output.mkdir(parents=True, exist_ok=True)
@@ -221,6 +340,9 @@ def run(args, cfg, cell, manifest):
                 "scaled_sha256": digest(args.scaled) if scales else None,
                 "transformers": transformers.__version__, "torch": torch.__version__, "device": str(device),
                 "gpu": torch.cuda.get_device_name(device) if device.type == "cuda" else None}
+    if plan:
+        identity["repair_sha256"] = digest(args.repair)
+        identity["numpy"] = np.__version__      # a random selection is a draw from this numpy's stream
     order = run_order(manifest)
     if report_path.exists():
         if not args.resume:
@@ -236,6 +358,8 @@ def run(args, cfg, cell, manifest):
                   "git_commit": git_commit(),
                   "inv_freq_sha256": hashlib.sha256(freq.numpy().tobytes()).hexdigest(),
                   "run_order": [r["handoff"] for r in order], "scores": {}, "complete": False}
+        if plan:
+            report["pass"] = "repair"
         write(report_path, report)
     for index, record in enumerate(order[:args.limit] if args.limit else order):
         hid = record["handoff"]
@@ -280,47 +404,19 @@ def run(args, cfg, cell, manifest):
         source = matched(prefill(model, sender, cfg["chunk_tokens"]), pairs[:, 0])
         reused = relocated_candidate(source, pairs, freq)
         del source
-        if scales:
+        outputs = candidates = None
+        if plan:
+            outputs = read_repairs(model, cfg, plan, index, receiver, pairs, continuation, fresh_states, fresh_logits,
+                                   fresh_decode, reused, freq, controls, stop)
+        elif scales:
             # The two-arm run's own draw for this handoff, shrunk: each arm lies along RANDOM's direction.
             candidates = {arm: random_candidate(fresh_states, reused, make_rng(cfg["seed"] + index), s)
                           for arm, s in zip(arms, scales)}
         else:
             candidates = {"reuse": reused, "random": random_candidate(fresh_states, reused, make_rng(cfg["seed"] + index))}
-        # The unrelated-token anchor: each matched token's fresh key against another matched token's.
-        shifted = unrelated_candidate(fresh_states, pairs, freq)
-        outputs = {"continuation": continuation, "fresh_decode": fresh_decode,
-                   "unrelated_key": key_deviation(fresh_states, shifted, pairs, freq).mean((1, 2))}
-        del shifted
-        deviation = {arm: key_deviation(fresh_states, candidates[arm], pairs, freq) for arm in arms}
-        reuse_deviation = deviation["reuse"] if "reuse" in deviation else key_deviation(fresh_states, reused, pairs, freq)
-        # Two controls on every handoff, before any output is read under an arm. A first-layer key depends on
-        # its token and its position only, so with position removed REUSE's must equal FRESH's; a wrong rotary
-        # schedule shows here. And RANDOM must read as REUSE on the key deviation, or the contrast is void.
-        controls["layer0_reuse_key"] = float(reuse_deviation[:, 0].max())
-        if scales:
-            # A scaled arm must read scale squared times REUSE on the key deviation: 1.0 here means it does.
-            controls["scaled_key_ratio"] = {arm: float(deviation[arm].mean() / reuse_deviation.mean() / s ** 2)
-                                            for arm, s in zip(arms, scales)}
-            ratios = list(controls["scaled_key_ratio"].values())
-        else:
-            controls["random_key_ratio"] = float(deviation["random"].mean() / deviation["reuse"].mean())
-            ratios = [controls["random_key_ratio"]]
-        if controls["layer0_reuse_key"] > cfg["layer0_key_limit"]:
-            stop(f"REUSE's first-layer keys differ from FRESH's after position is removed: {controls}")
-        if any(abs(ratio - 1) > cfg["key_match_relative"] for ratio in ratios):
-            stop(("the random arm does not match the reused cache on the key deviation" if not scales else
-                  "a scaled arm is not its scale squared of the reused cache on the key deviation") + f": {controls}")
-        if scales:
-            outputs["reuse_key"] = reuse_deviation.mean((1, 2))
-        for arm in arms:
-            outputs[f"{arm}_key"] = deviation[arm].mean((1, 2))
-            cache, at_end = construct(model, receiver, pairs, candidates[arm], cfg["chunk_tokens"])
-            logits, decoded = read_arm(model, cache, at_end, continuation, cfg)
-            compared = compare_logits(fresh_logits, logits)
-            outputs.update({f"{arm}_kl": compared["kl"], f"{arm}_top1_agrees": compared["top1_agrees"],
-                            f"{arm}_decode": decoded})
-            del cache, logits
-            gc.collect()
+        if candidates is not None:
+            outputs = read_candidates(model, cfg, arms, scales, receiver, pairs, continuation, fresh_states,
+                                      fresh_logits, fresh_decode, reused, candidates, freq, controls, stop)
         destination = args.output / record["file"]
         np.savez_compressed(destination, **outputs)
         report["scores"][hid] = {"file": destination.name, "sha256": digest(destination), "controls": controls,
@@ -389,6 +485,108 @@ def ordering(rho, interval):
     return "orders" if rho >= 0.5 else "orders weakly"
 
 
+def earlier_readings(folder, report, name, hid, fresh_decode, fresh_ids, stop_ids, label):
+    """One handoff's readings under an earlier pass's arms, from that pass's output: refused unless the file is
+    the one its report records and its FRESH decode is this pass's."""
+    score = report["scores"].get(hid)
+    if score is None or not (folder / name).exists() or digest(folder / name) != score["sha256"]:
+        raise ValueError(f"the output for {hid} under {label} is missing or differs from that pass's report")
+    with np.load(folder / name, allow_pickle=False) as out:
+        if not np.array_equal(out["fresh_decode"], fresh_decode):
+            raise ValueError(f"the fresh decode differs from the one under {label}: {hid}")
+        read = {}
+        for arm in report.get("arms", ARMS):
+            ids = cut_at(out[f"{arm}_decode"], stop_ids)
+            read[arm] = first_and_rest(out[f"{arm}_kl"], out[f"{arm}_top1_agrees"]) | {
+                "key_mean": float(out[f"{arm}_key"].mean()), "common_share": common_share(fresh_ids, ids),
+                "identical": fresh_ids == ids}
+    return read
+
+
+def place_repairs(row, out, arms, beside, cfg, hid, index):
+    """Add to a handoff's row what only the repair pass reads: the first scored token apart from the rest, the
+    number of tokens each arm recomputed, and where each arm falls against this handoff's own noise arms.
+    `index` is the handoff's place in the run order, which seeds a random selection."""
+    noise = sorted((a for a in beside if a.startswith("random_")), key=lambda a: float(a.removeprefix("random_")))
+    if "reuse" not in beside or "random" not in beside or not noise:
+        raise ValueError("the earlier passes must hold REUSE, RANDOM and at least one reduced-size arm")
+    reuse_key = float(out["reuse_key"].mean())
+    if abs(reuse_key - beside["reuse"]["key_mean"]) > cfg["key_match_relative"] * beside["reuse"]["key_mean"]:
+        raise ValueError(f"REUSE's key deviation differs from the two-arm run's: {hid}")
+    ruler, sizes = noise + ["random"], [float(a.removeprefix("random_")) for a in noise] + [1.0]
+    row["reuse_key_mean"] = reuse_key
+    row["beside"] = {arm: beside[arm] for arm in ["reuse", *ruler]}
+    score = out["reuse_key"]
+    if len(score) != row["matched"]:
+        raise ValueError(f"REUSE's stored key deviation does not cover the matched tokens: {hid}")
+    for arm in arms:
+        percent, taken = int(arm.rsplit("_", 1)[1]), out[f"{arm}_recomputed"]
+        count = len(taken)
+        if count != -(-row["matched"] * percent // 100):
+            raise ValueError(f"an arm did not recompute its budget of matched tokens: {hid} {arm}")
+        # Which tokens, not only how many: the selection is made again here from what the run stored.
+        drawn = arm.startswith("select_random_")
+        again = np.flatnonzero(~repair_rows(score, percent, make_rng(cfg["seed"] + index + SELECTION_SEED) if drawn else None))
+        same = bool(np.array_equal(np.sort(taken), again))
+        if drawn:
+            # A draw depends on the random stream of the numpy that made it, which the repository does not pin.
+            # So the refusal rests only on what no stream can change; whether the stored set is the draw made
+            # again here is recorded, not required.
+            if len(np.unique(taken)) != count or (count and (taken.min() < 0 or taken.max() >= row["matched"])):
+                raise ValueError(f"a random selection repeats a token or leaves the matched tokens: {hid} {arm}")
+        elif not same:
+            raise ValueError(f"an arm did not recompute the tokens its rule selects: {hid} {arm}")
+        row[arm] |= first_and_rest(out[f"{arm}_kl"], out[f"{arm}_top1_agrees"]) | {"recomputed": count}
+        if drawn:
+            row[arm]["drawn_as_seeded"] = same
+        row[arm]["bracket"] = {
+            "mean_kl": bracket(row[arm]["mean_kl"], [beside[a]["mean_kl"] for a in ruler], sizes),
+            "one_minus_common_share": bracket(1 - row[arm]["common_share"],
+                                              [1 - beside[a]["common_share"] for a in ruler], sizes)}
+
+
+def summarize_repairs(args, report, order, scored, rows, arms, table, fresh, names_reported, degenerate):
+    """The repair pass's summary: each arm's readings, the earlier passes' arms beside them, where each arm
+    falls against those, and the registered wording for its decode."""
+    if not names_reported:
+        for arm in arms:
+            for field in ("overlap", "grounding", "names", "named_set_changed"):
+                table[arm][field] = None
+            for r in rows:
+                for field in ("overlap", "grounding", "names", "set_changed"):
+                    r[arm][field] = None
+        fresh["names"] = fresh["grounding"] = None
+        for r in rows:
+            r["fresh"]["names"] = r["fresh"]["grounding"] = None
+    for arm in arms:
+        kept = sum(r[arm]["identical"] for r in rows)
+        table[arm] |= {"first_kl": summary([r[arm]["first_kl"] for r in rows]),
+                       "rest_kl": summary([r[arm]["rest_kl"] for r in rows]),
+                       "first_token_agrees": sum(r[arm]["first_agrees"] for r in rows),
+                       "recomputed": summary([r[arm]["recomputed"] for r in rows]),
+                       "decode_kept": kept, "decode": preserved(kept, len(rows))}
+        if arm.startswith("select_random_"):
+            # The number of handoffs whose stored draw is the one this numpy makes again from the seed.
+            table[arm]["drawn_as_seeded"] = sum(r[arm]["drawn_as_seeded"] for r in rows)
+    beside = {arm: {field: summary([r["beside"][arm][field] for r in rows])
+                    for field in ("key_mean", "mean_kl", "first_kl", "rest_kl", "common_share")}
+              | {"first_token_agrees": sum(r["beside"][arm]["first_agrees"] for r in rows),
+                 "decode_kept": sum(r["beside"][arm]["identical"] for r in rows)}
+              for arm in rows[0]["beside"]}
+    brackets = {arm: {reading: {label: sum(r[arm]["bracket"][reading] == label for r in rows)
+                                for label in sorted({r[arm]["bracket"][reading] for r in rows})}
+                      for reading in ("mean_kl", "one_minus_common_share")} for arm in arms}
+    body = {"cell": report["cell"], "pass": "repair", "arms": list(arms), "complete": report["complete"],
+            "failed": report.get("failed"), "scored": len(rows), "registered": len(order),
+            "names_reported": names_reported, "fresh_degenerate": degenerate, "checked_against_main": True,
+            "numpy": {"run": report["identity"].get("numpy"), "summary": np.__version__},
+            "controls": report["scores"][scored[0]]["controls"],
+            "reuse_key_mean": summary([r["reuse_key_mean"] for r in rows]),
+            "fresh": fresh, "table": table, "beside": beside, "brackets": brackets, "handoffs": rows}
+    write(args.output / "summary.json", body)
+    return body
+
+
 def summarize(args, cfg, manifest):
     report = json.loads((args.output / "report.json").read_text(encoding="utf-8"))
     if report["identity"]["manifest_sha256"] != digest(args.inputs / "manifest.json"):
@@ -404,6 +602,19 @@ def summarize(args, cfg, manifest):
     tokenizer = AutoTokenizer.from_pretrained(cfg["model"], revision=cfg["revision"])
     stop_ids = set(manifest["stop_ids"])
     arms = tuple(report.get("arms", ARMS))
+    repair = report.get("pass") == "repair"
+    earlier = {}
+    if repair:
+        if args.main is None or args.ruler is None:
+            raise ValueError("a repair pass is summarized against both earlier passes: pass --main and --ruler")
+        for label, folder in (("--main", args.main), ("--ruler", args.ruler)):
+            if not (folder / "report.json").exists():
+                raise ValueError(f"no report under {label}")
+            earlier[label] = (folder, json.loads((folder / "report.json").read_text(encoding="utf-8")))
+        main_arms, ruler_arms = (tuple(earlier[label][1].get("arms", ARMS)) for label in ("--main", "--ruler"))
+        if main_arms != ARMS or not ruler_arms or not all(a.startswith("random_") for a in ruler_arms):
+            raise ValueError("--main must be the two-arm run's output and --ruler the reduced-size pass's; "
+                             f"they hold {list(main_arms)} and {list(ruler_arms)}")
     if "reuse" not in arms and args.main is None:
         raise ValueError("a reduced-size pass is summarized against the two-arm run's output: pass --main")
     rows = []
@@ -451,8 +662,14 @@ def summarize(args, cfg, manifest):
                             "ended": len(ids) < len(out[f"{arm}_decode"]), "names": len(names),
                             "overlap": jaccard(fresh_names, names), "set_changed": names != fresh_names,
                             "grounding": grounding(names, prompt)}
+            if repair:
+                beside = {}
+                for label, (folder, earlier_report) in earlier.items():
+                    beside |= earlier_readings(folder, earlier_report, result["file"], hid, out["fresh_decode"],
+                                               fresh_ids, stop_ids, label)
+                place_repairs(row, out, arms, beside, cfg, hid, order.index(hid))
             # Checked by the run before any output was read; checked again here from the stored readings.
-            if "reuse" in arms:
+            elif "reuse" in arms:
                 if abs(row["random"]["key_mean"] - row["reuse"]["key_mean"]) > cfg["key_match_relative"] * row["reuse"]["key_mean"]:
                     raise ValueError(f"the random arm does not match the reused cache on the key deviation: {hid}")
             else:
@@ -498,6 +715,8 @@ def summarize(args, cfg, manifest):
              if any(r["fresh"]["grounding"] is not None for r in rows) else None,
              "names": summary([r["fresh"]["names"] for r in rows]),
              "ended_within_decode": sum(r["fresh"]["ended"] for r in rows)}
+    if repair:
+        return summarize_repairs(args, report, order, scored, rows, arms, table, fresh, names_reported, degenerate)
     if "reuse" not in arms:
         # The reduced-size pass: the same readings under smaller noise, and nothing that needs REUSE's outputs.
         if not names_reported:
@@ -596,6 +815,8 @@ def main(argv=None):
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--scaled", type=Path, help="with --run: read the reduced-size RANDOM arms this file lists")
     parser.add_argument("--main", type=Path, help="with --summarize of a scaled pass: the two-arm run's output")
+    parser.add_argument("--repair", type=Path, help="with --run: read the repair arms this file lists")
+    parser.add_argument("--ruler", type=Path, help="with --summarize of a repair pass: the scaled pass's output")
     args = parser.parse_args(argv)
     cfg, cell = load_config(args.config, args.cell)
     if args.prepare:
@@ -611,7 +832,7 @@ def main(argv=None):
     else:
         body = summarize(args, cfg, manifest)
         print(json.dumps({k: body[k] for k in ("cell", "scored", "registered", "failed", "controls", "table", "ladder",
-                                               "figure", "brackets") if k in body},
+                                               "figure", "beside", "brackets") if k in body},
                          indent=2))
     return 0
 

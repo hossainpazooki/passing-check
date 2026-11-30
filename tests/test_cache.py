@@ -5,8 +5,8 @@ import torch
 from transformers import Qwen3Config, Qwen3ForCausalLM
 
 from passing_check.cache import (blocks, compare_logits, construct, continuation_logits, fork, greedy,
-                                 half_rotate, key_deviation, matched, prefill, random_candidate, relocate,
-                                 relocated_candidate, unrelated_candidate, validate_pairs)
+                                 half_rotate, kept_rows, key_deviation, matched, prefill, random_candidate,
+                                 relocate, relocated_candidate, repair_rows, unrelated_candidate, validate_pairs)
 from passing_check.stats import make_rng
 
 
@@ -136,3 +136,43 @@ def test_reused_first_layer_keys_equal_the_fresh_ones_once_position_is_removed(m
     assert deviation[:, 0].max() < 1e-9 and deviation[:, 1].max() > 1e-6
     wrong = relocated_candidate(matched(prefill(model, source, 2), pairs[:, 0]), pairs, freq * 1.01)
     assert key_deviation(fresh, wrong, pairs, freq)[:, 0].max() > 1e-6     # a wrong schedule shows at layer 0
+
+
+def test_a_repair_budget_is_an_exact_count_of_the_largest_scores():
+    score = np.array([0.1, 0.9, 0.5, 0.9, 0.2, 0.3, 0.0, 0.4, 0.6, 0.7])
+    assert np.flatnonzero(~repair_rows(score, 20)).tolist() == [1, 3]
+    assert np.flatnonzero(~repair_rows(score, 10)).tolist() == [1]          # of two equal scores, the earlier row
+    assert (~repair_rows(np.arange(30.0), 10)).sum() == 3                   # 30 x 0.1 in floats would round up to 4
+    assert (~repair_rows(np.arange(31.0), 10)).sum() == 4                   # a part of a token is a whole token
+    assert not repair_rows(score, 100).any()
+    drawn = repair_rows(np.arange(200.0), 10, make_rng(5))
+    assert (~drawn).sum() == 20 and np.array_equal(drawn, repair_rows(np.arange(200.0), 10, make_rng(5)))
+    assert not np.array_equal(drawn, repair_rows(np.arange(200.0), 10))     # a draw is not the ranking
+    for bad in (0, 101, 0.1, True):
+        with pytest.raises(ValueError, match="whole percent"):
+            repair_rows(score, bad)
+
+
+def test_a_repair_of_every_matched_token_is_the_fresh_pass_and_of_none_is_the_reused_one(model):
+    source, receiver = np.array([15, 3, 4, 5, 6, 7, 8]), np.array([2, 3, 4, 9, 6, 7, 8, 10])
+    pairs = np.array([[1, 1], [2, 2], [4, 4], [5, 5], [6, 6]])
+    freq = model.model.rotary_emb.inv_freq
+    reused = relocated_candidate(matched(prefill(model, source, 2), pairs[:, 0]), pairs, freq)
+    fresh_cache, fresh_end = prefill(model, receiver, 2, last_logits=True)
+    fresh = matched(fresh_cache, pairs[:, 1])
+    under_reuse = key_deviation(fresh, reused, pairs, freq)
+    score = under_reuse.mean((1, 2))
+    _, reuse_end = construct(model, receiver, pairs, reused, 2)
+    every = repair_rows(score, 100)
+    cache, at_end = construct(model, receiver, pairs[every], kept_rows(reused, every), 2)
+    assert torch.equal(at_end, fresh_end) and not torch.equal(reuse_end, fresh_end)
+    assert not key_deviation(fresh, matched(cache, pairs[:, 1]), pairs, freq).any()
+    none = np.ones(len(pairs), dtype=bool)
+    assert torch.equal(construct(model, receiver, pairs[none], kept_rows(reused, none), 2)[1], reuse_end)
+    # One token of five taken out: the others still read as under REUSE, and the output is neither arm's.
+    keep = repair_rows(score, 20)
+    assert (~keep).sum() == 1 and not keep[int(score.argmax())]
+    cache, part_end = construct(model, receiver, pairs[keep], kept_rows(reused, keep), 2)
+    assembled = key_deviation(fresh, matched(cache, pairs[:, 1]), pairs, freq)
+    np.testing.assert_allclose(assembled[keep], under_reuse[keep], rtol=1e-12, atol=0)
+    assert not torch.equal(part_end, reuse_end) and not torch.equal(part_end, fresh_end)
