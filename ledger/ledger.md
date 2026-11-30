@@ -612,3 +612,143 @@ REPAIR-10 shares 0.66. Over the cell that noise arm's median share is 0.84.
 
 **Status.** `[BASELINE]` Ran in `native`; numbers here. No hypothesis was registered, so no verdict is set.
 0004 and 0006 stand unchanged.
+
+### 0008 — 2026-11-30 — Run A, two more passes registered: the prompt with no chat wrapper, and the keys and the values of REUSE read apart
+
+prior-entries-sha256: 63ea089f5a9e8b1b242db173ae7e01d0cad65f84bc3a4adcaf20fe35f7bd6605
+
+**Why.** Two things 0004 to 0007 leave open. First: in `long`, REUSE's median KL is 0.30 nats, and 0.25 over
+tokens 2 to 256 of the recorded response (0006's row for REUSE). Outside this record, on the same 35 handoffs
+and reader, linear-ceiling's ledger (entries 0049 and 0069 at `a82ff6e`, read 2026-11-30) reports 0.1424 over
+those tokens, under a prompt that is R with no chat wrapper. Second: REUSE replaces the matched tokens' keys
+and values together, so its readings do not say which of the two moves the output, and a check on the keys
+reads only the keys. Each is read by its own pass below; neither changes 0002 to 0007.
+
+**No wrapper: what is added.** Two cells, `long-raw` and `native-raw` (`config/run-a-raw.toml`,
+`ad24e44312ad7f2588cd92fc7faa7b14c65a5cf66df745d6dc144a761109bf49`): the handoffs, S, the matched tokens and
+the recorded response of `long` and `native`, with R itself as the prompt. They are made from those cells'
+prepared inputs by taking away the template's 3 tokens before R and 9 after it; every other setting is
+`config/run-a.toml`'s. The prompt then ends on a matched token on 32 of `long-raw`'s 35 handoffs and on 25 of
+`native-raw`'s 25. That token is copied like any other matched token, the reader is given the first token of
+the recorded response, and tokens 2 to 256 are scored, teacher-forced. Arms: REUSE and RANDOM as in 0002, each
+against FRESH. No decode and no names are read: a prompt with no wrapper opens no reply.
+
+**No wrapper: what it can show.** For `long-raw` the prepared inputs are that record's inputs: the sender, the
+receiver, the matched pairs in order and the recorded response are identical on 35 of 35 (387,508 pairs),
+compared on 2026-11-30 with the public dataset of that record's repair run, which its README lists for entries
+0061, 0067 and 0069. The assembly is that record's as well (**Code**). So the cell reads two things: whether
+this code and runtime reproduce 0.1424 with no wrapper, and, by difference from 0004's run on the same tokens,
+what the template's 12 tokens do. No outside figure exists for `native-raw`.
+
+**No wrapper: readings.** 0002's key deviation; on tokens 2 to 256, the KL per token and whether the top token
+agrees; under FRESH, per token, the entropy of its distribution and the probability of its top token. Per
+handoff, the ratio of REUSE's mean KL to its mean KL over the same tokens in the two-arm run of the wrapped
+cell, from that run's output. For `long-raw`, per handoff, the ratio of REUSE's mean KL to that record's mean
+KL on the same handoff and tokens (8,908 in all): its 35 means are in the config, computed from its per-token
+files, which are identical by sha256 to those of the public dataset named above.
+
+**No wrapper: controls; a failure stops the cell.** 0002's, each read on tokens 2 to 256: on the first handoff
+the fresh repeat exact and the prefix copy within 0.005; on every handoff REUSE's first-layer key deviation at
+most 1e-6 and RANDOM within 0.1% of REUSE on the key deviation. The summarizer refuses a cell unless each
+handoff's S, matched tokens and recorded response are those of the wrapped cell's prepared input, its prompt
+is that cell's prompt without the template, and the two-arm output it is set beside is the one that run's
+report records; it refuses `long-raw` if w is not above the outside figure. In a cell's reduced form, REUSE
+alone, the control on RANDOM is not read.
+
+**No wrapper: wording, fixed now, for `long-raw`.** With w the median over handoffs of REUSE's mean KL on
+tokens 2 to 256 in the two-arm run, r the same median here, and g = (w - r) / (w - 0.1424): the wrapper
+"accounts for the gap" if g is at least 0.8, "accounts for part of the gap" if g is at least 0.2 and under
+0.8, "does not account for the gap" if g is under 0.2. Beside it, always: r, w, the number of handoffs where
+this cell reads lower than the two-arm run, the median ratio to it, and the ratio to that record per handoff:
+its median, minimum and maximum, and the number of handoffs within 10% of 1. That last reading is descriptive
+and carries no threshold. The 0.1424 is that record's published median. For `native-raw` the readout is the
+ratio to the two-arm run only.
+
+**No wrapper: expected, stated before the run.** In `long-raw`, r is expected within 0.13 to 0.16, so the
+wrapper accounts for the gap. The reason: the inputs and the assembly are that record's, and the receivers of
+the two runs here differ only by the template's 12 tokens. If r is above 0.1645, where that wording ends,
+something other than the template differs between the two records, in the code's relocation or assembly or in
+the runtime, and that is what is reported. If r is outside 0.13 to 0.16 the expectation did not hold, and that
+is what is reported, whichever wording r falls under. None is held for `native-raw`.
+
+**Keys and values: what is added.** After a cell's two-arm run is complete, a pass reads two arms on the same
+handoffs (`config/run-a-halves.toml`, `e6b25c5ca20a16fbe8f27b3b5574de251f7457d5084b308fcc4de231e7784cb8`).
+KEYS: REUSE's keys for M, moved as in 0002, with FRESH's values for M. VALUES: FRESH's keys for M with REUSE's
+values for M. In both, every other token of R is computed against the cache so assembled, as under REUSE.
+REUSE itself is assembled again and read teacher-forced, with no decode, so that its predictions stand beside
+the two arms'.
+
+**Keys and values: readings, each against FRESH.** 0002's, with its fallback. The value deviation, defined as
+0002 defines the key deviation but with no position to remove: per matched token, the squared distance between
+an arm's value and the fresh value, over that layer and head's mean squared distance of a fresh matched value
+from the matched-set mean; averaged over layers and heads. Under FRESH, per scored token, the entropy of its
+distribution and the probability of its top token. The first scored token apart from the rest, as in 0005. Per
+handoff, a = the mean KL under KEYS over the mean KL under REUSE made again, and b = the same for VALUES;
+these are readings and carry no wording.
+
+**Keys and values: shares.** Per scored token, with p FRESH's distribution and d_X = log q_X - log p for arm
+X, c(X, Y) is the covariance under p of d_X and d_Y. Per handoff, K = the sum over scored tokens of c(KEYS,
+REUSE) over the sum of c(REUSE, REUSE), V the same for VALUES, and 1 - K - V is what the two halves do only
+together. The three sum to one by construction. They are shares of the variance of REUSE's shift under FRESH;
+that sum is twice the summed KL only for small shifts, so the sum of c(REUSE, REUSE) over twice the summed KL
+is stated beside them. The same three for the first scored token alone and for the tokens after it.
+
+**Keys and values: controls; a failure stops the pass.** 0002's two first-handoff controls. On every handoff,
+before any output is read: REUSE's first-layer key deviation at most 1e-6; KEYS reads REUSE's key deviation
+and a value deviation of exactly 0; VALUES reads a key deviation of exactly 0 and REUSE's value deviation. The
+summarizer refuses the pass unless each handoff's FRESH decode is identical to the two-arm run's, and REUSE's
+mean key deviation and its mean KL made again are each within 0.1% of that run's; it refuses the shares on a
+span of tokens where REUSE's shift has no variance.
+
+**Keys and values: wording, fixed now.** Per cell, from the medians over handoffs of K and V: "the keys carry
+it" if K is at least 0.7 and V is under 0.7; "the values carry it" if V is at least 0.7 and K is under 0.7;
+"each alone carries it" if both are at least 0.7, where the remainder is negative; "split" if both are under
+0.7. K, V, the remainder and the sum beside them are always stated. The medians are taken quantity by
+quantity, so the three medians need not sum to one. The same for the first scored token and for the tokens
+after it. Between the value deviation under REUSE and its mean KL, 0002's rank correlation with its interval
+and its wording.
+
+**Keys and values: expected, stated before the run.** None is held, in either cell. A key and a value are two
+projections of the same state, and RANDOM's reading says only that REUSE's error is far from isotropic, not in
+which half.
+
+**Readout, fixed now; descriptive.** No wrapper: per cell and arm, medians with p10 and p90 of the readings;
+FRESH's entropy and top-token probability, beside the same two under the wrapped prompt from the
+keys-and-values pass where it completed; the wording and the ratios above. Keys and values: per cell and arm,
+0002's medians with p10 and p90, the value deviation, a and b, the shares, the first-token readings and the
+wording above. No threshold on a cache and no hypothesis row. 0004, 0006 and 0007 stand unchanged.
+
+**Code.** `run_a --prepare --wrapped`, `--run [--reuse-only]` and `--summarize --wrapped --main` for a cell
+with no wrapper; `--run --halves` and `--summarize --main` for the keys-and-values pass. With no wrapper the
+assembly is the one linear-ceiling's code at `a82ff6e` performs (`tools/cache_behavior/core.py`, read
+2026-11-30): the prompt's last token is copied when it is matched and nothing is recomputed there, the first
+token of the response is fed and not scored, and the relocation, the runs of matched tokens, the chunks of 256
+and 16, the float32 reader and its position scaling are the same. For REUSE two differences remain between
+that record's run and this cell: the torch version this run is held to, Run A's 2.14.1, against 2.14.0, and
+the card. RANDOM is drawn from another seed here, the run order after the first handoff differs, and the
+prefix-copy control differs in its bound and length; none of these touches REUSE. The earlier passes keep
+their arms, controls, output fields and summaries: on a small random model and three made-up handoffs, under
+the code at the commit that carries 0007 and under this code, every array of every output file of the two-arm
+run, the reduced-size pass and the repair pass, each handoff's control readings, the run order and the three
+summaries were identical; and the six published summaries, recomputed under this code from the pulled output,
+equal the published ones in every value.
+
+**What is already known.** Nothing has run on a card under this entry. Neither pass has read the reader: the
+code has run only on the small random model above. Nothing here is a blind prediction: both records' readings
+under their own prompts, per handoff and per token, were known when the expectation was written.
+
+**Timed first, a rule fixed now.** 0005's rule, per cell: the first handoff of the run order is read alone,
+and the projected time for the cell is its wall time × (the sum of S + R tokens over the cell's included
+handoffs) / (that handoff's S + R tokens). `long-raw`: at most 5 hours projected, the cell runs as registered;
+above that and at most 7, REUSE is read alone; above that the cell does not start. `native-raw`: 3.5 and 5.
+Keys and values in `long`: at most 6.5 hours projected, as registered; above that and at most 9, it is started
+again under `config/run-a-halves-teacher-forced.toml`
+(`a56bb1f0136b134619f334e795eee8667a4deb554cbf1dcea6536577ce998c45`), the same pass with no decode under the
+two arms; above that it does not start. In `native`: 4 and 5.5. Each pair of thresholds is read on that cell's
+one projection.
+
+**Order and stop.** `long-raw`, then keys and values in `long`, then `native-raw`, then keys and values in
+`native`. A cell that does not start or does not complete is reported as not run, and the others stand.
+Otherwise as 0002, with 0005's reading of an out-of-memory error and of an allocator warning.
+
+**Status.** `[STRETCH]` Designed, not run.
