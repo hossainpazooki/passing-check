@@ -320,3 +320,116 @@ and among which equal arms count as ordered, KL: 0 in "below 0.1", 4 in "0.1 to 
   [0.049, 0.27]; overlap 0.091 [0, 0.60]; 35/35, 35/35, 21/35.
 
 **Status.** `[BASELINE]` Ran; numbers here. No hypothesis was registered, so no verdict is set.
+
+### 0005 — 2026-11-30 — Run A, a third pass registered: REUSE with its most deviating matched tokens recomputed, placed on the noise ruler
+
+prior-entries-sha256: c84662b9fb6234c3e86856caa2195d20a02ce8435926372de5ef299a2edb7aa0
+
+**Why.** Under 0002 REUSE recomputes nothing. 0004 placed it on 0003's ruler: in `long` its KL falls between
+its own noise arms at 0.3 and 0.6 on 31 of 35 handoffs and between 0.1 and 0.3 on 4. This pass reads where it
+falls after a bounded repair, and what the repair does to the decode.
+
+**What is added.** After a cell's two passes are complete, a third pass reads three arms, REPAIR-5,
+REPAIR-10 and REPAIR-20 (`config/run-a-repair.toml`, `d23d4fc9e250a5b4fb788182decf622e026989e9a3fe703731e00b38ad308271`). For a handoff with n
+matched tokens, d is REUSE's key deviation per matched token, averaged over layers and heads (0002's
+reading). REPAIR-p takes the ⌈n × p / 100⌉ matched tokens with the largest d, ties going to the earlier
+position in R, out of the matched set: the reader computes them in the order of R against the cache
+assembled so far, as it computes every unmatched token, so a recomputed token reads reused states before it
+and later tokens read the recomputed one. The other matched tokens keep REUSE's states. The ranking reads
+the fresh states, so it is an oracle: no deployment has d without the fresh pass that reuse is meant to save.
+
+Beside REPAIR-10, SELECT-RANDOM-10 recomputes the same number of matched tokens drawn uniformly without
+replacement, seeded from the sum of the config seed, the handoff's 0-based place in the run order and
+1000003. The two are stated side by side; no paired statistic is read.
+
+**Readings, each against FRESH.** 0002's, with its fallback: the key deviation over all of M (a recomputed
+token's key is read from the assembled cache and need not equal the fresh one), the predictions, the
+continuation and the names. The first scored token is predicted from the prompt alone, so it is also read
+apart: per arm, the KL at the first scored token, the mean KL over the tokens after it, and the number of
+handoffs whose first predicted token is FRESH's; the same three for REUSE and for each noise arm, from the
+two earlier passes' output. And 0003's placement: per handoff, for the mean KL and for one minus the common
+share, where each arm falls against that handoff's own noise arms at 0.1, 0.3, 0.6 and 1, with 0003's labels
+and its "not ordered" rule; per cell, the number of handoffs under each label.
+
+**The decode, wording fixed now.** Per handoff a decode is kept if, read up to its first end-of-turn token,
+it is identical to FRESH's. Per cell and arm the decode is "preserved" if it is kept on at least nine in
+ten of the cell's handoffs, "not preserved" if on at most half, "partly preserved" otherwise. This is a
+wording for a count and no threshold for accepting a cache. Beside it, always: the count kept under noise at
+0.1 in 0004, and the placement of the common share.
+
+**Controls; a failure stops the pass.** 0002's two first-handoff controls and its first-layer control,
+again. On the first handoff, a repair with every matched token taken out: its logit error against FRESH
+exactly 0 and its decode identical, since nothing is then reused. Each arm recomputes exactly its count of
+matched tokens, and the run stores which. The summarizer refuses the pass unless each handoff's FRESH decode
+is identical to both earlier passes', each earlier output file is the one its own report records, REUSE's
+mean key deviation is within 0.1% of the two-arm run's, a REPAIR arm's stored tokens are the ranking of the
+stored d, and SELECT-RANDOM-10's stored set has the registered size, lies in the matched rows and has no
+repeat. Whether that set equals the draw made again from its seed is stated with the outcome and is not
+required, since it depends on the numpy version.
+
+**Expected, stated before the run.** In `long`, noise at 0.1 of the reuse error changes the decode on 33 of
+35 handoffs, and every handoff's KL under REUSE is more than 27 times its own noise arm at 0.1. Outside
+this record, on the same 35 handoffs and reader under a prompt with no chat wrapper, linear-ceiling's ledger
+(entries 0061 and 0069 at `a82ff6e`, read 2026-11-30) reports the median KL falling from 0.1424 nats to 0.0676,
+0.0481 and 0.0340 at these budgets. If each handoff's KL here fell by those median proportions, 9, 14 and 24
+of the 35 would read between 0.1 and 0.3 at 5%, 10% and 20%, the rest between 0.3 and 0.6, and none below
+0.1. So the expectation is: no arm brings any handoff's KL below its noise arm at 0.1; the decode reads "not
+preserved" under every arm; the median common share lies between REUSE's 0.28 and the 0.71 of noise at 0.1.
+No expectation is held for the first token: that record does not score it, and nothing read here says what
+a repair does to it. It is the way the expectation on the decode could fail. Against that, in 0004's
+summaries the decode under REUSE begins with FRESH's first token on 14 of the 35 and still differs on all 14.
+If any of this is not so, that is what is reported.
+
+Added after the probe below was read, and changing nothing above: that expectation is held for `long`,
+whose 35 handoffs its figures come from. None is held for `native`.
+
+**Readout, fixed now; descriptive.** Per cell and arm, 0002's medians with p10 and p90, the first-token
+readings, the placement counts and the decode's wording. No threshold and no hypothesis row. `long` is read
+first, `native` after it; the pass is reported for the cells where it completed, and 0004 stands unchanged.
+
+**Code.** `run_a --run --repair`, and `--summarize --main --ruler`. `cache.repair_rows` chooses the tokens; a
+repair arm is the assembly REUSE already uses, on the matched tokens that are left. The two-arm run and the
+reduced-size pass keep their arms, controls, output fields and summaries: on a small random model and three
+made-up handoffs, under the code at the commit that carries 0004 and under this code, every array of every
+output file of both passes, each handoff's control readings, the run order and both summaries were identical.
+
+**What is already known.** Nothing has run on a card under this entry. A probe of this pass, with the two
+earlier passes made again beside it, read the one handoff 0002 names
+(`20241025_composio_swekit/django__django-11066_traj#36`, 3,622 matched tokens) on a CPU under transformers
+5.18.0; the run is pinned to 5.17.0. That handoff is in `native`; `long` excludes it, so it is not one of
+the 35 the expectation is about. It stays in its cell, as in 0002. Its controls passed: the fresh repeat
+exact, the prefix copy at 1.8e-4, the first-layer key at 1.5e-12, and the repair of every matched token with
+logit error 0 and an identical decode. REUSE read a mean KL of 0.24, a KL of 3.1 at the first scored token
+with a first token that is not FRESH's, and a common share of 0.36. REPAIR-5, REPAIR-10 and REPAIR-20 read
+mean KLs of 0.18, 0.17 and 0.14; at the first scored token 0.0038, 0.0031 and 0.0035, with FRESH's first
+token under each; common shares of 0.72, 0.74 and 0.56; a key deviation over M of 0.86, 0.75 and 0.57 of
+REUSE's; no decode identical, the first difference at position 41, 59 and 17. SELECT-RANDOM-10 read a mean KL
+of 0.24, 4.6 at the first scored token with a first token that is not FRESH's, and a common share of 0.43.
+That handoff's noise arms at 0.1, 0.3 and 0.6 read mean KLs of 0.0020, 0.033 and 2.1 and common shares of
+0.56, 0.58 and 0.18, so every arm's KL falls between 0.3 and 0.6 and the common share is not ordered.
+Setting these figures beside the expectation above, which was written before this probe and is not changed
+by it, is a comparison across cells and not a draw from the set the expectation is about. Against it: the
+mean KL fell to 0.77, 0.72 and 0.60 of REUSE's, far less than the proportions the expectation borrows (0.47,
+0.34 and 0.24); and the common share under all three budgets (0.7238, 0.7381 and 0.5622) is above this
+handoff's own noise arm at 0.1 (0.5584), where the expectation places `long`'s median between REUSE's and
+that arm's. With it: no arm's KL is below the
+noise arm at 0.1, and no decode is identical. The first token, for which no expectation is held, is where
+the ranked repair acted most: its KL fell by a factor of more than 800 at every budget, and it did not fall
+under the random selection.
+
+**Timed first, a rule fixed now.** In a cell, the first handoff of the run order (the largest sender) is
+read alone and its wall time t is taken, from the driver's start to its return for that handoff. The
+projected time for the cell is t × (the sum of S + R tokens over the handoffs of the cell's run order, its
+included handoffs) / (that handoff's S + R tokens), from the prepared manifest; it is expected to overstate
+(model load and the first-handoff controls fall in t), not guaranteed. At most 8 hours projected: the pass
+continues as started. Above that and at most 11 hours: it is started again under
+`config/run-a-repair-ranked.toml` (`04559d0c01706b3239f5008d59ed9059f3dd10327bf729b65be74e70a7877abc`),
+the same file with no random budget, and SELECT-RANDOM-10 is not read. Above 11 hours the pass does not
+start in that cell, and the outcome says so. Both thresholds are read on this one projection.
+
+**Order and stop.** As 0002. For this pass its "out-of-memory error" is an error that ends the driver or
+fails a handoff. A warning from the allocator that it freed memory and retried, after which the handoff is
+scored with every control passing, is not one; the number of such warnings in the log is stated with the
+outcome.
+
+**Status.** `[STRETCH]` Designed, not run.
