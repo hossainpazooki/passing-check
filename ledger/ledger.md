@@ -228,3 +228,95 @@ and 1, and the common share was not ordered. The probe's summarizer lacked the t
 above; they do not touch these figures. The scale 0.6 was added, and the three scales fixed, after seeing this.
 
 **Status.** `[STRETCH]` Designed, not run.
+
+### 0004 — 2026-11-30 — Run A read on one card in native and long: the outcome of 0002 and 0003
+
+prior-entries-sha256: 18d636d1d45e8062165ff6e13a23b119fe7b1ee3b5dd65aadd024936acb01664
+
+**What ran.** The code at `bd9dea77d90b`, the commit that carries 0003, on one NVIDIA H100 80GB HBM3 under
+torch 2.14.1+cu130 and transformers 5.17.0: `native` scored 25 of 25 handoffs, and its reduced-size pass
+scored 25 of 25; `long` scored 35 of 35 handoffs, and its reduced-size pass scored 35 of 35. Every reading
+here is from `run_a --summarize` over the pulled output (`SHA256SUMS` `c9eb594242dbfd15`), recomputed on a
+second machine, except the per-handoff control maxima, which are read from the runs' reports as written on the
+card. The card ran numpy 2.5.5 and tokenizers 0.23.3; the summaries were recomputed under numpy 2.5.2 and
+tokenizers 0.23.3. The recomputed summaries equal the card's own (4 of 4). The summary files hold every
+reading not repeated here; left there, per cell and arm, are the key deviation's p90 and maximum, the
+agreement over the first 32 tokens, the position of the first differing token, and grounding. They are in this
+repository under `summaries/run-a/` with the card's `SHA256SUMS`, which also lists the raw output, and are
+identified by the digest in it: `out-long` `74b970e0e2d6ef5b`, `out-long-scaled` `7263612bf3611aa3`,
+`out-native` `91e89222d47b49b7`, `out-native-scaled` `e3da2dfb4674cbe3`. The raw output is not in this
+repository.
+
+**Handoffs.** 64 were observed. `native` holds 25 and excludes 39 (39 with "sender, or receiver plus
+continuation, exceeds the cell's cap 32768"). `long` holds 35 and excludes 29 (25 with "sender and receiver
+both within the cell's floor 32768"; 4 with "sender, or receiver plus continuation, exceeds the cell's cap
+81920"). An excluded handoff is counted, never truncated.
+
+**Controls.** None failed. On a cell's first handoff, the fresh repeat (exactly zero required) and the prefix
+copy (limit 0.005); on every handoff, the first-layer key (limit 1e-6) and RANDOM over REUSE on the key
+deviation (within 0.1% of 1). `native`: fresh repeat 0 with an identical decode and prefix copy 0.00010; over
+its 25 handoffs, first-layer key at most 2.7e-11 and RANDOM over REUSE on the key deviation within 1.8e-09 of
+1; `long`: fresh repeat 0 with an identical decode and prefix copy 0.00015; over its 35 handoffs, first-layer
+key at most 2.4e-11 and RANDOM over REUSE on the key deviation within 1.9e-09 of 1. Reduced-size pass,
+`native`: fresh repeat 0 with an identical decode and prefix copy 0.00010 on its first handoff; over its 25
+handoffs, first-layer key at most 2.7e-11 and each arm's key deviation over its scale squared times REUSE's
+within 8.1e-08 of 1. Reduced-size pass, `long`: fresh repeat 0 with an identical decode and prefix copy
+0.00015 on its first handoff; over its 35 handoffs, first-layer key at most 2.4e-11 and each arm's key
+deviation over its scale squared times REUSE's within 8.1e-08 of 1.
+
+**Readings against FRESH.** Median [p10, p90] over handoffs of the mean key deviation (key), the mean KL per
+token (KL), top-token agreement (top), the common share (share) and the named-set overlap (overlap); then
+handoffs whose decode changed, whose named set changed, and whose decode ended within 384 tokens.
+- `native` REUSE: key 0.073 [0.041, 0.16]; KL 0.24 [0.15, 0.37]; top 0.90 [0.87, 0.94]; share 0.33 [0.26,
+  0.54]; overlap 0.60 [0.33, 0.78]; 25/25, 24/25, 19/25.
+- `native` RANDOM: key 0.073 [0.041, 0.16]; KL 9.59 [5.01, 12.51]; top 0.16 [0.098, 0.32]; share 0.039 [0.010,
+  0.055]; overlap 0 [0, 0]; 25/25, 25/25, 2/25.
+- `native`: the ratio of the two median KLs above, RANDOM over REUSE, is 40.82: the factor of ten expected in
+  0002 was met. FRESH's decode was degenerate on 0 of 25 handoffs, so the names readings are reported.
+- `native` ladder, at 1, 0.3, 0.1, 0.03, 0.01 of the anchor 2.03: handoffs passing 25, 25, 24, 8, 0 of 25;
+  among them, decode changed 25, 25, 24, 8, 0 and named set changed 24, 24, 23, 8, 0; median share of those
+  passing 0.33, 0.33, 0.33, 0.31, --; median overlap 0.60, 0.60, 0.61, 0.59, --.
+- `long` REUSE: key 0.11 [0.051, 0.21]; KL 0.30 [0.17, 0.44]; top 0.89 [0.84, 0.93]; share 0.28 [0.15, 0.38];
+  overlap 0.50 [0.27, 0.80]; 35/35, 32/35, 16/35.
+- `long` RANDOM: key 0.11 [0.051, 0.21]; KL 11.11 [9.54, 13.28]; top 0.039 [0.020, 0.11]; share 0.052 [0.026,
+  0.076]; overlap 0 [0, 0]; 35/35, 35/35, 0/35.
+- `long`: the ratio of the two median KLs above, RANDOM over REUSE, is 37.40: the factor of ten expected in
+  0002 was met. FRESH's decode was degenerate on 0 of 35 handoffs, so the names readings are reported.
+- `long` ladder, at 1, 0.3, 0.1, 0.03, 0.01 of the anchor 2.04: handoffs passing 35, 35, 31, 10, 0 of 35;
+  among them, decode changed 35, 35, 31, 10, 0 and named set changed 32, 32, 28, 10, 0; median share of those
+  passing 0.28, 0.28, 0.28, 0.26, --; median overlap 0.50, 0.50, 0.55, 0.57, --.
+
+**Ordering across handoffs under REUSE.** Rank correlation of the mean key deviation with the mean KL, with
+one minus the common share and with one minus the named-set overlap; 95% interval; 0002's wording. With 25 and
+35 handoffs these intervals are wide. Then the area under the curve of the key deviation as a predictor of
+"the named set changed".
+- `native`: -0.08 [-0.54, 0.38] "does not order"; -0.63 [-0.81, -0.35] "orders in reverse"; -0.16 [-0.58,
+  0.28] "does not order"; area under the curve undefined, 24 of 25 changed.
+- `long`: 0.25 [-0.10, 0.55] "does not order"; 0.01 [-0.33, 0.35] "does not order"; 0.07 [-0.28, 0.45] "does
+  not order"; area under the curve undefined, 32 of 35 changed.
+
+**Reduced-size pass, `native`.** The same readings and counts, in the same order, under RANDOM's noise at each
+reduced size. Handoffs by where REUSE falls against that handoff's own four noise arms, which share one draw
+and among which equal arms count as ordered, KL: 0 in "below 0.1", 0 in "0.1 to 0.3", 24 in "0.3 to 0.6", 1 in
+"0.6 to 1", 0 in "at or above 1", 0 in "not ordered"; one minus the share: 0 in "below 0.1", 0 in "0.1 to
+0.3", 14 in "0.3 to 0.6", 5 in "0.6 to 1", 0 in "at or above 1", 6 in "not ordered".
+- `native` noise at 0.1: key 0.00073 [0.00041, 0.0016]; KL 0.0011 [0.00076, 0.0027]; top 0.99 [0.98, 1.00];
+  share 0.84 [0.62, 1.00]; overlap 1.00 [0.56, 1.00]; 21/25, 7/25, 25/25.
+- `native` noise at 0.3: key 0.0066 [0.0037, 0.015]; KL 0.026 [0.013, 0.12]; top 0.97 [0.93, 0.98]; share 0.62
+  [0.44, 0.84]; overlap 0.78 [0.43, 1.00]; 25/25, 16/25, 25/25.
+- `native` noise at 0.6: key 0.026 [0.015, 0.058]; KL 1.03 [0.30, 2.23]; top 0.73 [0.62, 0.89]; share 0.29
+  [0.089, 0.46]; overlap 0.40 [0, 0.86]; 25/25, 23/25, 20/25.
+
+**Reduced-size pass, `long`.** The same readings and counts, in the same order, under RANDOM's noise at each
+reduced size. Handoffs by where REUSE falls against that handoff's own four noise arms, which share one draw
+and among which equal arms count as ordered, KL: 0 in "below 0.1", 4 in "0.1 to 0.3", 31 in "0.3 to 0.6", 0 in
+"0.6 to 1", 0 in "at or above 1", 0 in "not ordered"; one minus the share: 1 in "below 0.1", 5 in "0.1 to
+0.3", 18 in "0.3 to 0.6", 4 in "0.6 to 1", 0 in "at or above 1", 7 in "not ordered".
+- `long` noise at 0.1: key 0.0011 [0.00051, 0.0021]; KL 0.0026 [0.0016, 0.0046]; top 0.99 [0.98, 1.00]; share
+  0.71 [0.35, 0.94]; overlap 0.83 [0.44, 1.00]; 33/35, 23/35, 34/35.
+- `long` noise at 0.3: key 0.010 [0.0045, 0.019]; KL 0.086 [0.035, 0.26]; top 0.93 [0.88, 0.96]; share 0.41
+  [0.28, 0.60]; overlap 0.60 [0.29, 0.89]; 35/35, 32/35, 33/35.
+- `long` noise at 0.6: key 0.041 [0.018, 0.074]; KL 1.94 [0.83, 2.88]; top 0.59 [0.50, 0.77]; share 0.14
+  [0.049, 0.27]; overlap 0.091 [0, 0.60]; 35/35, 35/35, 21/35.
+
+**Status.** `[BASELINE]` Ran; numbers here. No hypothesis was registered, so no verdict is set.

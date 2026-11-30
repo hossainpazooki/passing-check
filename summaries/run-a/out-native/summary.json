@@ -1,0 +1,1916 @@
+{
+  "cell": "native",
+  "complete": true,
+  "failed": null,
+  "scored": 25,
+  "registered": 25,
+  "names_reported": true,
+  "fresh_degenerate": [],
+  "observed": 64,
+  "excluded": [
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-12907_traj#97",
+      "sender_model": "anthropic.claude-3-5-sonnet-20240620-v1:0",
+      "receiver_model": "o1-mini-2024-09-12",
+      "sender_tokens": 38238,
+      "receiver_tokens": 7770,
+      "continuation_tokens": 256,
+      "excluded": true,
+      "reason": "sender, or receiver plus continuation, exceeds the cell's cap 32768",
+      "file": null
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-13236_traj#126",
+      "sender_model": "anthropic.claude-3-5-sonnet-20240620-v1:0",
+      "receiver_model": "o1-mini-2024-09-12",
+      "sender_tokens": 60921,
+      "receiver_tokens": 20133,
+      "continuation_tokens": 256,
+      "excluded": true,
+      "reason": "sender, or receiver plus continuation, exceeds the cell's cap 32768",
+      "file": null
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-13398_traj#133",
+      "sender_model": "anthropic.claude-3-5-sonnet-20240620-v1:0",
+      "receiver_model": "o1-mini-2024-09-12",
+      "sender_tokens": 46599,
+      "receiver_tokens": 10446,
+      "continuation_tokens": 256,
+      "excluded": true,
+      "reason": "sender, or receiver plus continuation, exceeds the cell's cap 32768",
+      "file": null
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-13398_traj#290",
+      "sender_model": "anthropic.claude-3-5-sonnet-20240620-v1:0",
+      "receiver_model": "o1-mini-2024-09-12",
+      "sender_tokens": 185793,
+      "receiver_tokens": 21717,
+      "continuation_tokens": 256,
+      "excluded": true,
+      "reason": "sender, or receiver plus continuation, exceeds the cell's cap 32768",
+      "file": null
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-13398_traj#447",
+      "sender_model": "anthropic.claude-3-5-sonnet-20240620-v1:0",
+      "receiver_model": "o1-mini-2024-09-12",
+      "sender_tokens": 357623,
+      "receiver_tokens": 23283,
+      "continuation_tokens": 256,
+      "excluded": true,
+      "reason": "sender, or receiver plus continuation, exceeds the cell's cap 32768",
+      "file": null
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-13453_traj#109",
+      "sender_model": "anthropic.claude-3-5-sonnet-20240620-v1:0",
+      "receiver_model": "o1-mini-2024-09-12",
+      "sender_tokens": 56298,
+      "receiver_tokens": 9541,
+      "continuation_tokens": 256,
+      "excluded": true,
+      "reason": "sender, or receiver plus continuation, exceeds the cell's cap 32768",
+      "file": null
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-13579_traj#123",
+      "sender_model": "anthropic.claude-3-5-sonnet-20240620-v1:0",
+      "receiver_model": "o1-mini-2024-09-12",
+      "sender_tokens": 54188,
+      "receiver_tokens": 8934,
+      "continuation_tokens": 256,
+      "excluded": true,
+      "reason": "sender, or receiver plus continuation, exceeds the cell's cap 32768",
+      "file": null
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-13977_traj#118",
+      "sender_model": "anthropic.claude-3-5-sonnet-20240620-v1:0",
+      "receiver_model": "o1-mini-2024-09-12",
+      "sender_tokens": 70476,
+      "receiver_tokens": 11837,
+      "continuation_tokens": 256,
+      "excluded": true,
+      "reason": "sender, or receiver plus continuation, exceeds the cell's cap 32768",
+      "file": null
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-14365_traj#153",
+      "sender_model": "anthropic.claude-3-5-sonnet-20240620-v1:0",
+      "receiver_model": "o1-mini-2024-09-12",
+      "sender_tokens": 54583,
+      "receiver_tokens": 3445,
+      "continuation_tokens": 256,
+      "excluded": true,
+      "reason": "sender, or receiver plus continuation, exceeds the cell's cap 32768",
+      "file": null
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-14365_traj#298",
+      "sender_model": "anthropic.claude-3-5-sonnet-20240620-v1:0",
+      "receiver_model": "o1-mini-2024-09-12",
+      "sender_tokens": 172327,
+      "receiver_tokens": 17599,
+      "continuation_tokens": 256,
+      "excluded": true,
+      "reason": "sender, or receiver plus continuation, exceeds the cell's cap 32768",
+      "file": null
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-14369_traj#108",
+      "sender_model": "anthropic.claude-3-5-sonnet-20240620-v1:0",
+      "receiver_model": "o1-mini-2024-09-12",
+      "sender_tokens": 49196,
+      "receiver_tokens": 11512,
+      "continuation_tokens": 256,
+      "excluded": true,
+      "reason": "sender, or receiver plus continuation, exceeds the cell's cap 32768",
+      "file": null
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-14539_traj#114",
+      "sender_model": "anthropic.claude-3-5-sonnet-20240620-v1:0",
+      "receiver_model": "o1-mini-2024-09-12",
+      "sender_tokens": 48605,
+      "receiver_tokens": 12301,
+      "continuation_tokens": 256,
+      "excluded": true,
+      "reason": "sender, or receiver plus continuation, exceeds the cell's cap 32768",
+      "file": null
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-14598_traj#103",
+      "sender_model": "anthropic.claude-3-5-sonnet-20240620-v1:0",
+      "receiver_model": "o1-mini-2024-09-12",
+      "sender_tokens": 40088,
+      "receiver_tokens": 10920,
+      "continuation_tokens": 256,
+      "excluded": true,
+      "reason": "sender, or receiver plus continuation, exceeds the cell's cap 32768",
+      "file": null
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-7336_traj#119",
+      "sender_model": "anthropic.claude-3-5-sonnet-20240620-v1:0",
+      "receiver_model": "o1-mini-2024-09-12",
+      "sender_tokens": 35355,
+      "receiver_tokens": 7097,
+      "continuation_tokens": 256,
+      "excluded": true,
+      "reason": "sender, or receiver plus continuation, exceeds the cell's cap 32768",
+      "file": null
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-7671_traj#85",
+      "sender_model": "anthropic.claude-3-5-sonnet-20240620-v1:0",
+      "receiver_model": "o1-mini-2024-09-12",
+      "sender_tokens": 34974,
+      "receiver_tokens": 8461,
+      "continuation_tokens": 256,
+      "excluded": true,
+      "reason": "sender, or receiver plus continuation, exceeds the cell's cap 32768",
+      "file": null
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-8707_traj#108",
+      "sender_model": "anthropic.claude-3-5-sonnet-20240620-v1:0",
+      "receiver_model": "o1-mini-2024-09-12",
+      "sender_tokens": 52692,
+      "receiver_tokens": 10901,
+      "continuation_tokens": 256,
+      "excluded": true,
+      "reason": "sender, or receiver plus continuation, exceeds the cell's cap 32768",
+      "file": null
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-8872_traj#117",
+      "sender_model": "anthropic.claude-3-5-sonnet-20240620-v1:0",
+      "receiver_model": "o1-mini-2024-09-12",
+      "sender_tokens": 68897,
+      "receiver_tokens": 19865,
+      "continuation_tokens": 256,
+      "excluded": true,
+      "reason": "sender, or receiver plus continuation, exceeds the cell's cap 32768",
+      "file": null
+    },
+    {
+      "handoff": "20241016_composio_swekit/django__django-10097_traj#111",
+      "sender_model": "anthropic.claude-3-5-sonnet-20240620-v1:0",
+      "receiver_model": "o1-mini-2024-09-12",
+      "sender_tokens": 38474,
+      "receiver_tokens": 13175,
+      "continuation_tokens": 256,
+      "excluded": true,
+      "reason": "sender, or receiver plus continuation, exceeds the cell's cap 32768",
+      "file": null
+    },
+    {
+      "handoff": "20241016_composio_swekit/django__django-10914_traj#128",
+      "sender_model": "anthropic.claude-3-5-sonnet-20240620-v1:0",
+      "receiver_model": "o1-mini-2024-09-12",
+      "sender_tokens": 46868,
+      "receiver_tokens": 12252,
+      "continuation_tokens": 256,
+      "excluded": true,
+      "reason": "sender, or receiver plus continuation, exceeds the cell's cap 32768",
+      "file": null
+    },
+    {
+      "handoff": "20241016_composio_swekit/django__django-10973_traj#87",
+      "sender_model": "anthropic.claude-3-5-sonnet-20240620-v1:0",
+      "receiver_model": "o1-mini-2024-09-12",
+      "sender_tokens": 52141,
+      "receiver_tokens": 5258,
+      "continuation_tokens": 256,
+      "excluded": true,
+      "reason": "sender, or receiver plus continuation, exceeds the cell's cap 32768",
+      "file": null
+    },
+    {
+      "handoff": "20241016_composio_swekit/django__django-11087_traj#152",
+      "sender_model": "anthropic.claude-3-5-sonnet-20240620-v1:0",
+      "receiver_model": "o1-mini-2024-09-12",
+      "sender_tokens": 80111,
+      "receiver_tokens": 25085,
+      "continuation_tokens": 256,
+      "excluded": true,
+      "reason": "sender, or receiver plus continuation, exceeds the cell's cap 32768",
+      "file": null
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-12907_traj#104",
+      "sender_model": "anthropic.claude-3-5-sonnet-20241022-v2:0",
+      "receiver_model": "o1-mini-2024-09-12",
+      "sender_tokens": 41566,
+      "receiver_tokens": 11488,
+      "continuation_tokens": 256,
+      "excluded": true,
+      "reason": "sender, or receiver plus continuation, exceeds the cell's cap 32768",
+      "file": null
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-13236_traj#106",
+      "sender_model": "anthropic.claude-3-5-sonnet-20241022-v2:0",
+      "receiver_model": "o1-mini-2024-09-12",
+      "sender_tokens": 61268,
+      "receiver_tokens": 17077,
+      "continuation_tokens": 256,
+      "excluded": true,
+      "reason": "sender, or receiver plus continuation, exceeds the cell's cap 32768",
+      "file": null
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-13398_traj#116",
+      "sender_model": "anthropic.claude-3-5-sonnet-20241022-v2:0",
+      "receiver_model": "o1-mini-2024-09-12",
+      "sender_tokens": 63016,
+      "receiver_tokens": 17727,
+      "continuation_tokens": 256,
+      "excluded": true,
+      "reason": "sender, or receiver plus continuation, exceeds the cell's cap 32768",
+      "file": null
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-13453_traj#102",
+      "sender_model": "anthropic.claude-3-5-sonnet-20241022-v2:0",
+      "receiver_model": "o1-mini-2024-09-12",
+      "sender_tokens": 42151,
+      "receiver_tokens": 11604,
+      "continuation_tokens": 256,
+      "excluded": true,
+      "reason": "sender, or receiver plus continuation, exceeds the cell's cap 32768",
+      "file": null
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-13453_traj#221",
+      "sender_model": "anthropic.claude-3-5-sonnet-20241022-v2:0",
+      "receiver_model": "o1-mini-2024-09-12",
+      "sender_tokens": 147218,
+      "receiver_tokens": 17340,
+      "continuation_tokens": 256,
+      "excluded": true,
+      "reason": "sender, or receiver plus continuation, exceeds the cell's cap 32768",
+      "file": null
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-13579_traj#98",
+      "sender_model": "anthropic.claude-3-5-sonnet-20241022-v2:0",
+      "receiver_model": "o1-mini-2024-09-12",
+      "sender_tokens": 43134,
+      "receiver_tokens": 11474,
+      "continuation_tokens": 256,
+      "excluded": true,
+      "reason": "sender, or receiver plus continuation, exceeds the cell's cap 32768",
+      "file": null
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-13977_traj#83",
+      "sender_model": "anthropic.claude-3-5-sonnet-20241022-v2:0",
+      "receiver_model": "o1-mini-2024-09-12",
+      "sender_tokens": 54278,
+      "receiver_tokens": 15834,
+      "continuation_tokens": 256,
+      "excluded": true,
+      "reason": "sender, or receiver plus continuation, exceeds the cell's cap 32768",
+      "file": null
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-14369_traj#132",
+      "sender_model": "anthropic.claude-3-5-sonnet-20241022-v2:0",
+      "receiver_model": "o1-mini-2024-09-12",
+      "sender_tokens": 55805,
+      "receiver_tokens": 10807,
+      "continuation_tokens": 256,
+      "excluded": true,
+      "reason": "sender, or receiver plus continuation, exceeds the cell's cap 32768",
+      "file": null
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-14598_traj#94",
+      "sender_model": "anthropic.claude-3-5-sonnet-20241022-v2:0",
+      "receiver_model": "o1-mini-2024-09-12",
+      "sender_tokens": 35193,
+      "receiver_tokens": 10250,
+      "continuation_tokens": 256,
+      "excluded": true,
+      "reason": "sender, or receiver plus continuation, exceeds the cell's cap 32768",
+      "file": null
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-8707_traj#152",
+      "sender_model": "anthropic.claude-3-5-sonnet-20241022-v2:0",
+      "receiver_model": "o1-mini-2024-09-12",
+      "sender_tokens": 64028,
+      "receiver_tokens": 16208,
+      "continuation_tokens": 256,
+      "excluded": true,
+      "reason": "sender, or receiver plus continuation, exceeds the cell's cap 32768",
+      "file": null
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-8872_traj#74",
+      "sender_model": "anthropic.claude-3-5-sonnet-20241022-v2:0",
+      "receiver_model": "o1-mini-2024-09-12",
+      "sender_tokens": 41001,
+      "receiver_tokens": 11432,
+      "continuation_tokens": 256,
+      "excluded": true,
+      "reason": "sender, or receiver plus continuation, exceeds the cell's cap 32768",
+      "file": null
+    },
+    {
+      "handoff": "20241025_composio_swekit/django__django-10097_traj#137",
+      "sender_model": "anthropic.claude-3-5-sonnet-20241022-v2:0",
+      "receiver_model": "o1-mini-2024-09-12",
+      "sender_tokens": 51789,
+      "receiver_tokens": 20601,
+      "continuation_tokens": 256,
+      "excluded": true,
+      "reason": "sender, or receiver plus continuation, exceeds the cell's cap 32768",
+      "file": null
+    },
+    {
+      "handoff": "20241025_composio_swekit/django__django-10554_traj#112",
+      "sender_model": "anthropic.claude-3-5-sonnet-20241022-v2:0",
+      "receiver_model": "o1-mini-2024-09-12",
+      "sender_tokens": 66991,
+      "receiver_tokens": 14998,
+      "continuation_tokens": 256,
+      "excluded": true,
+      "reason": "sender, or receiver plus continuation, exceeds the cell's cap 32768",
+      "file": null
+    },
+    {
+      "handoff": "20241025_composio_swekit/django__django-10880_traj#103",
+      "sender_model": "anthropic.claude-3-5-sonnet-20241022-v2:0",
+      "receiver_model": "o1-mini-2024-09-12",
+      "sender_tokens": 50916,
+      "receiver_tokens": 7016,
+      "continuation_tokens": 256,
+      "excluded": true,
+      "reason": "sender, or receiver plus continuation, exceeds the cell's cap 32768",
+      "file": null
+    },
+    {
+      "handoff": "20241025_composio_swekit/django__django-10914_traj#104",
+      "sender_model": "anthropic.claude-3-5-sonnet-20241022-v2:0",
+      "receiver_model": "o1-mini-2024-09-12",
+      "sender_tokens": 35692,
+      "receiver_tokens": 9722,
+      "continuation_tokens": 239,
+      "excluded": true,
+      "reason": "sender, or receiver plus continuation, exceeds the cell's cap 32768",
+      "file": null
+    },
+    {
+      "handoff": "20241025_composio_swekit/django__django-10973_traj#78",
+      "sender_model": "anthropic.claude-3-5-sonnet-20241022-v2:0",
+      "receiver_model": "o1-mini-2024-09-12",
+      "sender_tokens": 37939,
+      "receiver_tokens": 13213,
+      "continuation_tokens": 256,
+      "excluded": true,
+      "reason": "sender, or receiver plus continuation, exceeds the cell's cap 32768",
+      "file": null
+    },
+    {
+      "handoff": "20241025_composio_swekit/django__django-11087_traj#97",
+      "sender_model": "anthropic.claude-3-5-sonnet-20241022-v2:0",
+      "receiver_model": "o1-mini-2024-09-12",
+      "sender_tokens": 53401,
+      "receiver_tokens": 9437,
+      "continuation_tokens": 256,
+      "excluded": true,
+      "reason": "sender, or receiver plus continuation, exceeds the cell's cap 32768",
+      "file": null
+    },
+    {
+      "handoff": "20241025_composio_swekit/django__django-11095_traj#81",
+      "sender_model": "anthropic.claude-3-5-sonnet-20241022-v2:0",
+      "receiver_model": "o1-mini-2024-09-12",
+      "sender_tokens": 44481,
+      "receiver_tokens": 10328,
+      "continuation_tokens": 256,
+      "excluded": true,
+      "reason": "sender, or receiver plus continuation, exceeds the cell's cap 32768",
+      "file": null
+    }
+  ],
+  "controls": {
+    "fresh_repeat": {
+      "max_logit_error": 0.0,
+      "decode_identical": true
+    },
+    "prefix_copy": {
+      "max_logit_error": 0.00010260939598083496,
+      "tokens": 128
+    },
+    "layer0_reuse_key": 1.713759674078523e-11,
+    "random_key_ratio": 0.999999999894671
+  },
+  "unrelated_key_anchor": 2.0314724143603744,
+  "fresh": {
+    "grounding": {
+      "n": 25,
+      "median": 1.0,
+      "p10": 1.0,
+      "p90": 1.0
+    },
+    "names": {
+      "n": 25,
+      "median": 5,
+      "p10": 2,
+      "p90": 7
+    },
+    "ended_within_decode": 25
+  },
+  "table": {
+    "reuse": {
+      "key_mean": {
+        "n": 25,
+        "median": 0.07281402666386219,
+        "p10": 0.0411864871290965,
+        "p90": 0.1615817963312756
+      },
+      "key_p90": {
+        "n": 25,
+        "median": 0.17694556215021207,
+        "p10": 0.08476740245359578,
+        "p90": 0.36764315609408893
+      },
+      "key_max": {
+        "n": 25,
+        "median": 1.883218035266961,
+        "p10": 1.5388144552509258,
+        "p90": 2.141115483396616
+      },
+      "mean_kl": {
+        "n": 25,
+        "median": 0.2350329913195065,
+        "p10": 0.15079451461780172,
+        "p90": 0.3690959482498912
+      },
+      "top1_agreement": {
+        "n": 25,
+        "median": 0.90234375,
+        "p10": 0.87109375,
+        "p90": 0.94140625
+      },
+      "agreement_32": {
+        "n": 25,
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 0.21875
+      },
+      "common_share": {
+        "n": 25,
+        "median": 0.328125,
+        "p10": 0.25745257452574527,
+        "p90": 0.5392156862745098
+      },
+      "overlap": {
+        "n": 25,
+        "median": 0.6,
+        "p10": 0.3333333333333333,
+        "p90": 0.7777777777777778
+      },
+      "grounding": {
+        "n": 25,
+        "median": 1.0,
+        "p10": 0.8571428571428571,
+        "p90": 1.0
+      },
+      "names": {
+        "n": 25,
+        "median": 5,
+        "p10": 3,
+        "p90": 7
+      },
+      "decode_changed": 25,
+      "ended_within_decode": 19,
+      "named_set_changed": 24,
+      "first_difference_where_changed": {
+        "n": 25,
+        "median": 0,
+        "p10": 0,
+        "p90": 7
+      }
+    },
+    "random": {
+      "key_mean": {
+        "n": 25,
+        "median": 0.07281402666624263,
+        "p10": 0.04118648705433172,
+        "p90": 0.16158179624755403
+      },
+      "key_p90": {
+        "n": 25,
+        "median": 0.17694556333671266,
+        "p10": 0.08476740143211467,
+        "p90": 0.3676431628844828
+      },
+      "key_max": {
+        "n": 25,
+        "median": 1.8832180395896223,
+        "p10": 1.5388144703603086,
+        "p90": 2.1411154321221333
+      },
+      "mean_kl": {
+        "n": 25,
+        "median": 9.594796143972022,
+        "p10": 5.014009039257085,
+        "p90": 12.506591763400781
+      },
+      "top1_agreement": {
+        "n": 25,
+        "median": 0.16015625,
+        "p10": 0.09765625,
+        "p90": 0.32421875
+      },
+      "agreement_32": {
+        "n": 25,
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 0.03125
+      },
+      "common_share": {
+        "n": 25,
+        "median": 0.0390625,
+        "p10": 0.010416666666666666,
+        "p90": 0.0546875
+      },
+      "overlap": {
+        "n": 25,
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 0.0
+      },
+      "grounding": null,
+      "names": {
+        "n": 25,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "decode_changed": 25,
+      "ended_within_decode": 2,
+      "named_set_changed": 25,
+      "first_difference_where_changed": {
+        "n": 25,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "ladder": [
+    {
+      "fraction_of_anchor": 1.0,
+      "tolerance": 2.0314724143603744,
+      "passing": 25,
+      "common_share_among_passing": {
+        "n": 25,
+        "median": 0.328125,
+        "p10": 0.25745257452574527,
+        "p90": 0.5392156862745098
+      },
+      "overlap_among_passing": {
+        "n": 25,
+        "median": 0.6,
+        "p10": 0.3333333333333333,
+        "p90": 0.7777777777777778
+      },
+      "passing_with_named_set_changed": 24,
+      "passing_with_decode_changed": 25
+    },
+    {
+      "fraction_of_anchor": 0.3,
+      "tolerance": 0.6094417243081123,
+      "passing": 25,
+      "common_share_among_passing": {
+        "n": 25,
+        "median": 0.328125,
+        "p10": 0.25745257452574527,
+        "p90": 0.5392156862745098
+      },
+      "overlap_among_passing": {
+        "n": 25,
+        "median": 0.6,
+        "p10": 0.3333333333333333,
+        "p90": 0.7777777777777778
+      },
+      "passing_with_named_set_changed": 24,
+      "passing_with_decode_changed": 25
+    },
+    {
+      "fraction_of_anchor": 0.1,
+      "tolerance": 0.20314724143603746,
+      "passing": 24,
+      "common_share_among_passing": {
+        "n": 24,
+        "median": 0.32716410427807485,
+        "p10": 0.25745257452574527,
+        "p90": 0.5392156862745098
+      },
+      "overlap_among_passing": {
+        "n": 24,
+        "median": 0.6125,
+        "p10": 0.3333333333333333,
+        "p90": 0.7777777777777778
+      },
+      "passing_with_named_set_changed": 23,
+      "passing_with_decode_changed": 24
+    },
+    {
+      "fraction_of_anchor": 0.03,
+      "tolerance": 0.06094417243081123,
+      "passing": 8,
+      "common_share_among_passing": {
+        "n": 8,
+        "median": 0.3127789758764231,
+        "p10": 0.2265625,
+        "p90": 0.3979933110367893
+      },
+      "overlap_among_passing": {
+        "n": 8,
+        "median": 0.5857142857142856,
+        "p10": 0.42857142857142855,
+        "p90": 0.7777777777777778
+      },
+      "passing_with_named_set_changed": 8,
+      "passing_with_decode_changed": 8
+    },
+    {
+      "fraction_of_anchor": 0.01,
+      "tolerance": 0.020314724143603743,
+      "passing": 0,
+      "common_share_among_passing": null,
+      "overlap_among_passing": null,
+      "passing_with_named_set_changed": 0,
+      "passing_with_decode_changed": 0
+    }
+  ],
+  "figure": {
+    "mean_kl": {
+      "spearman": -0.08384615384615385,
+      "interval": {
+        "low": -0.5354788677782085,
+        "high": 0.3767441860465116,
+        "defined": 2000,
+        "reps": 2000
+      },
+      "reading": "does not order"
+    },
+    "one_minus_common_share": {
+      "spearman": -0.633076923076923,
+      "interval": {
+        "low": -0.8143851508120651,
+        "high": -0.3457220286488578,
+        "defined": 2000,
+        "reps": 2000
+      },
+      "reading": "orders in reverse"
+    },
+    "one_minus_overlap": {
+      "spearman": -0.16370282863629038,
+      "interval": {
+        "low": -0.5755623776259605,
+        "high": 0.27639625123943706,
+        "defined": 2000,
+        "reps": 2000
+      },
+      "reading": "does not order"
+    },
+    "auc_named_set_changed": {
+      "auc": null,
+      "changed": 24,
+      "of": 25,
+      "reason": "fewer than 5 handoffs in one class"
+    },
+    "auc_decode_changed": {
+      "auc": null,
+      "changed": 25,
+      "of": 25,
+      "reason": "fewer than 5 handoffs in one class"
+    }
+  },
+  "handoffs": [
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-14539_traj#96",
+      "matched": 8564,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 2.0314724143603744,
+      "fresh": {
+        "decode_tokens": 278,
+        "ended": true,
+        "distinct_words": 111,
+        "names": 6,
+        "grounding": 1.0
+      },
+      "reuse": {
+        "key_mean": 0.05902418770775463,
+        "key_p90": 0.1573113988487162,
+        "key_max": 1.7274181542690226,
+        "mean_kl": 0.25160318895343037,
+        "top1_agreement": 0.92578125,
+        "first_difference": 0,
+        "agreement_32": 0.0,
+        "common_share": 0.3184713375796178,
+        "identical": false,
+        "decode_tokens": 314,
+        "ended": true,
+        "names": 6,
+        "overlap": 0.7142857142857143,
+        "set_changed": true,
+        "grounding": 1.0
+      },
+      "random": {
+        "key_mean": 0.059024187701537674,
+        "key_p90": 0.1573113963979873,
+        "key_max": 1.7274181586792225,
+        "mean_kl": 8.796590349709717,
+        "top1_agreement": 0.21484375,
+        "first_difference": 0,
+        "agreement_32": 0.0,
+        "common_share": 0.033854166666666664,
+        "identical": false,
+        "decode_tokens": 384,
+        "ended": false,
+        "names": 0,
+        "overlap": 0.0,
+        "set_changed": true,
+        "grounding": null
+      }
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-13033_traj#80",
+      "matched": 8098,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 2.0385499477332023,
+      "fresh": {
+        "decode_tokens": 185,
+        "ended": true,
+        "distinct_words": 78,
+        "names": 3,
+        "grounding": 1.0
+      },
+      "reuse": {
+        "key_mean": 0.03221442354864958,
+        "key_p90": 0.06152069320176758,
+        "key_max": 2.141115483396616,
+        "mean_kl": 0.316574498041877,
+        "top1_agreement": 0.90234375,
+        "first_difference": 0,
+        "agreement_32": 0.03125,
+        "common_share": 0.2265625,
+        "identical": false,
+        "decode_tokens": 384,
+        "ended": false,
+        "names": 5,
+        "overlap": 0.6,
+        "set_changed": true,
+        "grounding": 1.0
+      },
+      "random": {
+        "key_mean": 0.03221442351025003,
+        "key_p90": 0.0615206946814116,
+        "key_max": 2.1411154321221333,
+        "mean_kl": 5.760335660191813,
+        "top1_agreement": 0.31640625,
+        "first_difference": 0,
+        "agreement_32": 0.03125,
+        "common_share": 0.010416666666666666,
+        "identical": false,
+        "decode_tokens": 384,
+        "ended": false,
+        "names": 0,
+        "overlap": 0.0,
+        "set_changed": true,
+        "grounding": null
+      }
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-14096_traj#60",
+      "matched": 7290,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 1.9413364529575332,
+      "fresh": {
+        "decode_tokens": 182,
+        "ended": true,
+        "distinct_words": 77,
+        "names": 4,
+        "grounding": 1.0
+      },
+      "reuse": {
+        "key_mean": 0.0539127407533681,
+        "key_p90": 0.16733605281138078,
+        "key_max": 1.6901116064164248,
+        "mean_kl": 0.1858744293315012,
+        "top1_agreement": 0.91015625,
+        "first_difference": 0,
+        "agreement_32": 0.0,
+        "common_share": 0.3028169014084507,
+        "identical": false,
+        "decode_tokens": 284,
+        "ended": true,
+        "names": 4,
+        "overlap": 0.6,
+        "set_changed": true,
+        "grounding": 1.0
+      },
+      "random": {
+        "key_mean": 0.05391274076482674,
+        "key_p90": 0.1673360580074457,
+        "key_max": 1.6901116045571922,
+        "mean_kl": 9.624727871074073,
+        "top1_agreement": 0.17578125,
+        "first_difference": 0,
+        "agreement_32": 0.0,
+        "common_share": 0.052083333333333336,
+        "identical": false,
+        "decode_tokens": 384,
+        "ended": false,
+        "names": 0,
+        "overlap": 0.0,
+        "set_changed": true,
+        "grounding": null
+      }
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-14182_traj#68",
+      "matched": 4253,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 2.052061989950412,
+      "fresh": {
+        "decode_tokens": 212,
+        "ended": true,
+        "distinct_words": 72,
+        "names": 6,
+        "grounding": 1.0
+      },
+      "reuse": {
+        "key_mean": 0.11225270062629761,
+        "key_p90": 0.22076713571186968,
+        "key_max": 1.8873650659206245,
+        "mean_kl": 0.3690959482498912,
+        "top1_agreement": 0.86328125,
+        "first_difference": 0,
+        "agreement_32": 0.0,
+        "common_share": 0.3256578947368421,
+        "identical": false,
+        "decode_tokens": 304,
+        "ended": true,
+        "names": 7,
+        "overlap": 0.625,
+        "set_changed": true,
+        "grounding": 0.8571428571428571
+      },
+      "random": {
+        "key_mean": 0.11225270058849011,
+        "key_p90": 0.22076713857939564,
+        "key_max": 1.8873650759660916,
+        "mean_kl": 4.46429060348226,
+        "top1_agreement": 0.32421875,
+        "first_difference": 0,
+        "agreement_32": 0.0,
+        "common_share": 0.049479166666666664,
+        "identical": false,
+        "decode_tokens": 384,
+        "ended": false,
+        "names": 0,
+        "overlap": 0.0,
+        "set_changed": true,
+        "grounding": null
+      }
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-14309_traj#46",
+      "matched": 5127,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 1.9731035447387426,
+      "fresh": {
+        "decode_tokens": 229,
+        "ended": true,
+        "distinct_words": 75,
+        "names": 4,
+        "grounding": 1.0
+      },
+      "reuse": {
+        "key_mean": 0.07699923593633332,
+        "key_p90": 0.17317102482175692,
+        "key_max": 1.90809310148362,
+        "mean_kl": 0.1954693225594093,
+        "top1_agreement": 0.93359375,
+        "first_difference": 7,
+        "agreement_32": 0.21875,
+        "common_share": 0.5650557620817844,
+        "identical": false,
+        "decode_tokens": 269,
+        "ended": true,
+        "names": 7,
+        "overlap": 0.5714285714285714,
+        "set_changed": true,
+        "grounding": 1.0
+      },
+      "random": {
+        "key_mean": 0.07699923591086943,
+        "key_p90": 0.17317102797230413,
+        "key_max": 1.9080930448994047,
+        "mean_kl": 8.413761286516426,
+        "top1_agreement": 0.26953125,
+        "first_difference": 0,
+        "agreement_32": 0.0,
+        "common_share": 0.020833333333333332,
+        "identical": false,
+        "decode_tokens": 384,
+        "ended": false,
+        "names": 0,
+        "overlap": 0.0,
+        "set_changed": true,
+        "grounding": null
+      }
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-14508_traj#62",
+      "matched": 7968,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 1.9786665273352664,
+      "fresh": {
+        "decode_tokens": 230,
+        "ended": true,
+        "distinct_words": 102,
+        "names": 2,
+        "grounding": 1.0
+      },
+      "reuse": {
+        "key_mean": 0.056213899330977354,
+        "key_p90": 0.12763754073617414,
+        "key_max": 1.9434917275228922,
+        "mean_kl": 0.20466036777931534,
+        "top1_agreement": 0.8984375,
+        "first_difference": 0,
+        "agreement_32": 0.0,
+        "common_share": 0.30708661417322836,
+        "identical": false,
+        "decode_tokens": 381,
+        "ended": true,
+        "names": 4,
+        "overlap": 0.5,
+        "set_changed": true,
+        "grounding": 0.75
+      },
+      "random": {
+        "key_mean": 0.05621389931324676,
+        "key_p90": 0.1276375408159439,
+        "key_max": 1.943491768506607,
+        "mean_kl": 9.798059924592955,
+        "top1_agreement": 0.16015625,
+        "first_difference": 0,
+        "agreement_32": 0.0,
+        "common_share": 0.06510416666666667,
+        "identical": false,
+        "decode_tokens": 384,
+        "ended": false,
+        "names": 0,
+        "overlap": 0.0,
+        "set_changed": true,
+        "grounding": null
+      }
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-14995_traj#54",
+      "matched": 6076,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 2.0188416515376018,
+      "fresh": {
+        "decode_tokens": 236,
+        "ended": true,
+        "distinct_words": 93,
+        "names": 7,
+        "grounding": 1.0
+      },
+      "reuse": {
+        "key_mean": 0.11955419714262372,
+        "key_p90": 0.3206189623775898,
+        "key_max": 1.9958615311305794,
+        "mean_kl": 0.15079451461780172,
+        "top1_agreement": 0.890625,
+        "first_difference": 0,
+        "agreement_32": 0.0,
+        "common_share": 0.4407894736842105,
+        "identical": false,
+        "decode_tokens": 304,
+        "ended": true,
+        "names": 5,
+        "overlap": 0.7142857142857143,
+        "set_changed": true,
+        "grounding": 1.0
+      },
+      "random": {
+        "key_mean": 0.11955419719329512,
+        "key_p90": 0.320618962792124,
+        "key_max": 1.9958615025467128,
+        "mean_kl": 5.014009039257085,
+        "top1_agreement": 0.3671875,
+        "first_difference": 0,
+        "agreement_32": 0.0,
+        "common_share": 0.049479166666666664,
+        "identical": false,
+        "decode_tokens": 384,
+        "ended": false,
+        "names": 0,
+        "overlap": 0.0,
+        "set_changed": true,
+        "grounding": null
+      }
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-7166_traj#88",
+      "matched": 4485,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 2.012316182738943,
+      "fresh": {
+        "decode_tokens": 179,
+        "ended": true,
+        "distinct_words": 82,
+        "names": 4,
+        "grounding": 1.0
+      },
+      "reuse": {
+        "key_mean": 0.1615817963312756,
+        "key_p90": 0.36764315609408893,
+        "key_max": 1.5410765071107093,
+        "mean_kl": 0.1525677062877745,
+        "top1_agreement": 0.91796875,
+        "first_difference": 18,
+        "agreement_32": 0.5625,
+        "common_share": 0.5392156862745098,
+        "identical": false,
+        "decode_tokens": 204,
+        "ended": true,
+        "names": 4,
+        "overlap": 0.6,
+        "set_changed": true,
+        "grounding": 1.0
+      },
+      "random": {
+        "key_mean": 0.16158179624755403,
+        "key_p90": 0.3676431628844828,
+        "key_max": 1.5410764988526424,
+        "mean_kl": 12.506591763400781,
+        "top1_agreement": 0.06640625,
+        "first_difference": 0,
+        "agreement_32": 0.0,
+        "common_share": 0.0390625,
+        "identical": false,
+        "decode_tokens": 384,
+        "ended": false,
+        "names": 0,
+        "overlap": 0.0,
+        "set_changed": true,
+        "grounding": null
+      }
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-7606_traj#88",
+      "matched": 6393,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 1.9769132531119424,
+      "fresh": {
+        "decode_tokens": 211,
+        "ended": true,
+        "distinct_words": 75,
+        "names": 5,
+        "grounding": 1.0
+      },
+      "reuse": {
+        "key_mean": 0.19219448591989496,
+        "key_p90": 0.39868785849365834,
+        "key_max": 1.5388144552509258,
+        "mean_kl": 0.12242247234740689,
+        "top1_agreement": 0.9296875,
+        "first_difference": 7,
+        "agreement_32": 0.34375,
+        "common_share": 0.46919431279620855,
+        "identical": false,
+        "decode_tokens": 200,
+        "ended": true,
+        "names": 5,
+        "overlap": 1.0,
+        "set_changed": false,
+        "grounding": 1.0
+      },
+      "random": {
+        "key_mean": 0.19219448595406366,
+        "key_p90": 0.3986878536565856,
+        "key_max": 1.5388144703603086,
+        "mean_kl": 11.051025165936442,
+        "top1_agreement": 0.12109375,
+        "first_difference": 0,
+        "agreement_32": 0.0,
+        "common_share": 0.0546875,
+        "identical": false,
+        "decode_tokens": 384,
+        "ended": false,
+        "names": 0,
+        "overlap": 0.0,
+        "set_changed": true,
+        "grounding": null
+      }
+    },
+    {
+      "handoff": "20241016_composio_swekit/django__django-10554_traj#66",
+      "matched": 5839,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 2.024181238644451,
+      "fresh": {
+        "decode_tokens": 216,
+        "ended": true,
+        "distinct_words": 86,
+        "names": 4,
+        "grounding": 1.0
+      },
+      "reuse": {
+        "key_mean": 0.0696770294978279,
+        "key_p90": 0.17694556215021207,
+        "key_max": 2.113865552560209,
+        "mean_kl": 0.24260608073467566,
+        "top1_agreement": 0.87890625,
+        "first_difference": 0,
+        "agreement_32": 0.0,
+        "common_share": 0.32620320855614976,
+        "identical": false,
+        "decode_tokens": 374,
+        "ended": true,
+        "names": 6,
+        "overlap": 0.6666666666666666,
+        "set_changed": true,
+        "grounding": 1.0
+      },
+      "random": {
+        "key_mean": 0.06967702947197323,
+        "key_p90": 0.17694556333671266,
+        "key_max": 2.113865568266644,
+        "mean_kl": 10.117297577971403,
+        "top1_agreement": 0.1640625,
+        "first_difference": 0,
+        "agreement_32": 0.0,
+        "common_share": 0.010416666666666666,
+        "identical": false,
+        "decode_tokens": 384,
+        "ended": false,
+        "names": 0,
+        "overlap": 0.0,
+        "set_changed": true,
+        "grounding": null
+      }
+    },
+    {
+      "handoff": "20241016_composio_swekit/django__django-10880_traj#60",
+      "matched": 8074,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 2.05821491934718,
+      "fresh": {
+        "decode_tokens": 216,
+        "ended": true,
+        "distinct_words": 81,
+        "names": 9,
+        "grounding": 1.0
+      },
+      "reuse": {
+        "key_mean": 0.043782373270955646,
+        "key_p90": 0.09594769230489922,
+        "key_max": 1.5155589190515673,
+        "mean_kl": 0.19599964986496468,
+        "top1_agreement": 0.91796875,
+        "first_difference": 7,
+        "agreement_32": 0.21875,
+        "common_share": 0.3979933110367893,
+        "identical": false,
+        "decode_tokens": 299,
+        "ended": true,
+        "names": 7,
+        "overlap": 0.7777777777777778,
+        "set_changed": true,
+        "grounding": 1.0
+      },
+      "random": {
+        "key_mean": 0.043782373238139,
+        "key_p90": 0.09594768914575105,
+        "key_max": 1.5155589415263522,
+        "mean_kl": 9.411234313923085,
+        "top1_agreement": 0.1484375,
+        "first_difference": 0,
+        "agreement_32": 0.0,
+        "common_share": 0.010416666666666666,
+        "identical": false,
+        "decode_tokens": 384,
+        "ended": false,
+        "names": 0,
+        "overlap": 0.0,
+        "set_changed": true,
+        "grounding": null
+      }
+    },
+    {
+      "handoff": "20241016_composio_swekit/django__django-10999_traj#54",
+      "matched": 3953,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 2.0838922721112905,
+      "fresh": {
+        "decode_tokens": 191,
+        "ended": true,
+        "distinct_words": 89,
+        "names": 3,
+        "grounding": 1.0
+      },
+      "reuse": {
+        "key_mean": 0.22560985781822945,
+        "key_p90": 0.5227082702384933,
+        "key_max": 1.8620239456320415,
+        "mean_kl": 0.37404928240425417,
+        "top1_agreement": 0.87109375,
+        "first_difference": 0,
+        "agreement_32": 0.0,
+        "common_share": 0.3811659192825112,
+        "identical": false,
+        "decode_tokens": 223,
+        "ended": true,
+        "names": 3,
+        "overlap": 0.5,
+        "set_changed": true,
+        "grounding": 1.0
+      },
+      "random": {
+        "key_mean": 0.22560985780067802,
+        "key_p90": 0.5227082736401346,
+        "key_max": 1.8620239541319918,
+        "mean_kl": 10.146910914764579,
+        "top1_agreement": 0.140625,
+        "first_difference": 0,
+        "agreement_32": 0.0,
+        "common_share": 0.05235602094240838,
+        "identical": false,
+        "decode_tokens": 191,
+        "ended": true,
+        "names": 0,
+        "overlap": 0.0,
+        "set_changed": true,
+        "grounding": null
+      }
+    },
+    {
+      "handoff": "20241016_composio_swekit/django__django-11066_traj#50",
+      "matched": 3666,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 2.000548419218723,
+      "fresh": {
+        "decode_tokens": 181,
+        "ended": true,
+        "distinct_words": 78,
+        "names": 7,
+        "grounding": 1.0
+      },
+      "reuse": {
+        "key_mean": 0.0854675290237272,
+        "key_p90": 0.28189094966577255,
+        "key_max": 1.6096032058894794,
+        "mean_kl": 0.06158599462309247,
+        "top1_agreement": 0.953125,
+        "first_difference": 4,
+        "agreement_32": 0.1875,
+        "common_share": 0.5826086956521739,
+        "identical": false,
+        "decode_tokens": 230,
+        "ended": true,
+        "names": 9,
+        "overlap": 0.7777777777777778,
+        "set_changed": true,
+        "grounding": 1.0
+      },
+      "random": {
+        "key_mean": 0.08546752886869484,
+        "key_p90": 0.28189095092285366,
+        "key_max": 1.609603216850626,
+        "mean_kl": 5.285451858926116,
+        "top1_agreement": 0.30078125,
+        "first_difference": 0,
+        "agreement_32": 0.0,
+        "common_share": 0.049479166666666664,
+        "identical": false,
+        "decode_tokens": 384,
+        "ended": false,
+        "names": 0,
+        "overlap": 0.0,
+        "set_changed": true,
+        "grounding": null
+      }
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-13033_traj#60",
+      "matched": 7429,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 2.0375075311225923,
+      "fresh": {
+        "decode_tokens": 229,
+        "ended": true,
+        "distinct_words": 87,
+        "names": 4,
+        "grounding": 1.0
+      },
+      "reuse": {
+        "key_mean": 0.06398919530991151,
+        "key_p90": 0.15103298554199399,
+        "key_max": 2.235755658918268,
+        "mean_kl": 0.36320138829131626,
+        "top1_agreement": 0.875,
+        "first_difference": 0,
+        "agreement_32": 0.0,
+        "common_share": 0.1640625,
+        "identical": false,
+        "decode_tokens": 384,
+        "ended": false,
+        "names": 4,
+        "overlap": 0.3333333333333333,
+        "set_changed": true,
+        "grounding": 1.0
+      },
+      "random": {
+        "key_mean": 0.06398919533708369,
+        "key_p90": 0.15103298843283022,
+        "key_max": 2.2357556570055483,
+        "mean_kl": 8.17681085915089,
+        "top1_agreement": 0.15625,
+        "first_difference": 0,
+        "agreement_32": 0.0,
+        "common_share": 0.018229166666666668,
+        "identical": false,
+        "decode_tokens": 384,
+        "ended": false,
+        "names": 0,
+        "overlap": 0.0,
+        "set_changed": true,
+        "grounding": null
+      }
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-14096_traj#80",
+      "matched": 9194,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 1.9745644925017962,
+      "fresh": {
+        "decode_tokens": 217,
+        "ended": true,
+        "distinct_words": 92,
+        "names": 3,
+        "grounding": 1.0
+      },
+      "reuse": {
+        "key_mean": 0.11522909727125577,
+        "key_p90": 0.2726722586510797,
+        "key_max": 1.883218035266961,
+        "mean_kl": 0.3329250818231165,
+        "top1_agreement": 0.91015625,
+        "first_difference": 0,
+        "agreement_32": 0.0,
+        "common_share": 0.42124542124542125,
+        "identical": false,
+        "decode_tokens": 273,
+        "ended": true,
+        "names": 4,
+        "overlap": 0.4,
+        "set_changed": true,
+        "grounding": 1.0
+      },
+      "random": {
+        "key_mean": 0.1152290972787658,
+        "key_p90": 0.2726722607110448,
+        "key_max": 1.8832180395896223,
+        "mean_kl": 9.870105827568807,
+        "top1_agreement": 0.15234375,
+        "first_difference": 0,
+        "agreement_32": 0.0,
+        "common_share": 0.046875,
+        "identical": false,
+        "decode_tokens": 384,
+        "ended": false,
+        "names": 0,
+        "overlap": 0.0,
+        "set_changed": true,
+        "grounding": null
+      }
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-14182_traj#78",
+      "matched": 4680,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 1.9798268299848985,
+      "fresh": {
+        "decode_tokens": 283,
+        "ended": true,
+        "distinct_words": 93,
+        "names": 9,
+        "grounding": 1.0
+      },
+      "reuse": {
+        "key_mean": 0.05221816374146542,
+        "key_p90": 0.11797240773010606,
+        "key_max": 2.1285219061268537,
+        "mean_kl": 0.25908636047963096,
+        "top1_agreement": 0.92578125,
+        "first_difference": 0,
+        "agreement_32": 0.03125,
+        "common_share": 0.3710247349823322,
+        "identical": false,
+        "decode_tokens": 252,
+        "ended": true,
+        "names": 4,
+        "overlap": 0.4444444444444444,
+        "set_changed": true,
+        "grounding": 1.0
+      },
+      "random": {
+        "key_mean": 0.05221816366510044,
+        "key_p90": 0.11797240398938731,
+        "key_max": 2.1285219156106328,
+        "mean_kl": 6.512080827518552,
+        "top1_agreement": 0.234375,
+        "first_difference": 0,
+        "agreement_32": 0.0,
+        "common_share": 0.0546875,
+        "identical": false,
+        "decode_tokens": 384,
+        "ended": false,
+        "names": 0,
+        "overlap": 0.0,
+        "set_changed": true,
+        "grounding": null
+      }
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-14309_traj#56",
+      "matched": 5323,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 2.0518885235183775,
+      "fresh": {
+        "decode_tokens": 270,
+        "ended": true,
+        "distinct_words": 88,
+        "names": 5,
+        "grounding": 1.0
+      },
+      "reuse": {
+        "key_mean": 0.0411864871290965,
+        "key_p90": 0.08476740245359578,
+        "key_max": 1.8129361266557737,
+        "mean_kl": 0.29155094289327804,
+        "top1_agreement": 0.94140625,
+        "first_difference": 0,
+        "agreement_32": 0.0,
+        "common_share": 0.3203125,
+        "identical": false,
+        "decode_tokens": 384,
+        "ended": false,
+        "names": 6,
+        "overlap": 0.5714285714285714,
+        "set_changed": true,
+        "grounding": 1.0
+      },
+      "random": {
+        "key_mean": 0.04118648705433172,
+        "key_p90": 0.08476740143211467,
+        "key_max": 1.8129361139320106,
+        "mean_kl": 9.594796143972022,
+        "top1_agreement": 0.1171875,
+        "first_difference": 0,
+        "agreement_32": 0.0,
+        "common_share": 0.036458333333333336,
+        "identical": false,
+        "decode_tokens": 384,
+        "ended": false,
+        "names": 0,
+        "overlap": 0.0,
+        "set_changed": true,
+        "grounding": null
+      }
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-14365_traj#119",
+      "matched": 7302,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 2.041960177304616,
+      "fresh": {
+        "decode_tokens": 193,
+        "ended": true,
+        "distinct_words": 81,
+        "names": 1,
+        "grounding": 1.0
+      },
+      "reuse": {
+        "key_mean": 0.06840770799742842,
+        "key_p90": 0.1761574398163388,
+        "key_max": 2.0506185979917393,
+        "mean_kl": 0.2350329913195065,
+        "top1_agreement": 0.8984375,
+        "first_difference": 0,
+        "agreement_32": 0.0,
+        "common_share": 0.31097560975609756,
+        "identical": false,
+        "decode_tokens": 328,
+        "ended": true,
+        "names": 3,
+        "overlap": 0.3333333333333333,
+        "set_changed": true,
+        "grounding": 1.0
+      },
+      "random": {
+        "key_mean": 0.06840770794274828,
+        "key_p90": 0.1761574423391293,
+        "key_max": 2.0506186081962996,
+        "mean_kl": 11.377759678934607,
+        "top1_agreement": 0.11328125,
+        "first_difference": 0,
+        "agreement_32": 0.0,
+        "common_share": 0.052083333333333336,
+        "identical": false,
+        "decode_tokens": 384,
+        "ended": false,
+        "names": 0,
+        "overlap": 0.0,
+        "set_changed": true,
+        "grounding": null
+      }
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-14508_traj#90",
+      "matched": 8991,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 1.9578627676440596,
+      "fresh": {
+        "decode_tokens": 282,
+        "ended": true,
+        "distinct_words": 106,
+        "names": 2,
+        "grounding": 1.0
+      },
+      "reuse": {
+        "key_mean": 0.07014768015186955,
+        "key_p90": 0.1790135495008304,
+        "key_max": 1.5013756543590806,
+        "mean_kl": 0.21509417532650638,
+        "top1_agreement": 0.88671875,
+        "first_difference": 0,
+        "agreement_32": 0.0,
+        "common_share": 0.328125,
+        "identical": false,
+        "decode_tokens": 384,
+        "ended": false,
+        "names": 3,
+        "overlap": 0.6666666666666666,
+        "set_changed": true,
+        "grounding": 0.6666666666666666
+      },
+      "random": {
+        "key_mean": 0.07014768014992843,
+        "key_p90": 0.17901355006479566,
+        "key_max": 1.5013756775401714,
+        "mean_kl": 16.38132119492006,
+        "top1_agreement": 0.015625,
+        "first_difference": 0,
+        "agreement_32": 0.0,
+        "common_share": 0.0026041666666666665,
+        "identical": false,
+        "decode_tokens": 384,
+        "ended": false,
+        "names": 0,
+        "overlap": 0.0,
+        "set_changed": true,
+        "grounding": null
+      }
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-14995_traj#74",
+      "matched": 7054,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 1.9990145339518623,
+      "fresh": {
+        "decode_tokens": 283,
+        "ended": true,
+        "distinct_words": 112,
+        "names": 5,
+        "grounding": 1.0
+      },
+      "reuse": {
+        "key_mean": 0.07494852872503292,
+        "key_p90": 0.17081107249375457,
+        "key_max": 2.049357481445575,
+        "mean_kl": 0.2034690630356325,
+        "top1_agreement": 0.875,
+        "first_difference": 0,
+        "agreement_32": 0.0,
+        "common_share": 0.3072916666666667,
+        "identical": false,
+        "decode_tokens": 384,
+        "ended": false,
+        "names": 5,
+        "overlap": 0.6666666666666666,
+        "set_changed": true,
+        "grounding": 1.0
+      },
+      "random": {
+        "key_mean": 0.07494852871718932,
+        "key_p90": 0.1708110797730888,
+        "key_max": 2.049357470154285,
+        "mean_kl": 7.00659500818224,
+        "top1_agreement": 0.1953125,
+        "first_difference": 0,
+        "agreement_32": 0.0,
+        "common_share": 0.0078125,
+        "identical": false,
+        "decode_tokens": 384,
+        "ended": false,
+        "names": 0,
+        "overlap": 0.0,
+        "set_changed": true,
+        "grounding": null
+      }
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-7166_traj#66",
+      "matched": 4404,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 2.046008924330387,
+      "fresh": {
+        "decode_tokens": 249,
+        "ended": true,
+        "distinct_words": 84,
+        "names": 5,
+        "grounding": 1.0
+      },
+      "reuse": {
+        "key_mean": 0.07281402666386219,
+        "key_p90": 0.18256694943863386,
+        "key_max": 1.7229197833741694,
+        "mean_kl": 0.2809636240060972,
+        "top1_agreement": 0.90625,
+        "first_difference": 3,
+        "agreement_32": 0.15625,
+        "common_share": 0.25745257452574527,
+        "identical": false,
+        "decode_tokens": 369,
+        "ended": true,
+        "names": 5,
+        "overlap": 0.6666666666666666,
+        "set_changed": true,
+        "grounding": 1.0
+      },
+      "random": {
+        "key_mean": 0.07281402666624263,
+        "key_p90": 0.18256694775247478,
+        "key_max": 1.7229197570182906,
+        "mean_kl": 4.173410502913388,
+        "top1_agreement": 0.328125,
+        "first_difference": 0,
+        "agreement_32": 0.0,
+        "common_share": 0.028645833333333332,
+        "identical": false,
+        "decode_tokens": 384,
+        "ended": false,
+        "names": 0,
+        "overlap": 0.0,
+        "set_changed": true,
+        "grounding": null
+      }
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-7336_traj#26",
+      "matched": 7373,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 2.061039448142468,
+      "fresh": {
+        "decode_tokens": 255,
+        "ended": true,
+        "distinct_words": 106,
+        "names": 5,
+        "grounding": 1.0
+      },
+      "reuse": {
+        "key_mean": 0.030599357448255916,
+        "key_p90": 0.06067565851376033,
+        "key_max": 1.8017847601478343,
+        "mean_kl": 0.2051678772961432,
+        "top1_agreement": 0.94140625,
+        "first_difference": 0,
+        "agreement_32": 0.03125,
+        "common_share": 0.3020833333333333,
+        "identical": false,
+        "decode_tokens": 384,
+        "ended": false,
+        "names": 5,
+        "overlap": 0.42857142857142855,
+        "set_changed": true,
+        "grounding": 1.0
+      },
+      "random": {
+        "key_mean": 0.030599357418636453,
+        "key_p90": 0.06067565797215809,
+        "key_max": 1.8017847860315115,
+        "mean_kl": 8.968897213928228,
+        "top1_agreement": 0.13671875,
+        "first_difference": 0,
+        "agreement_32": 0.0,
+        "common_share": 0.010416666666666666,
+        "identical": false,
+        "decode_tokens": 384,
+        "ended": false,
+        "names": 0,
+        "overlap": 0.0,
+        "set_changed": true,
+        "grounding": null
+      }
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-7671_traj#76",
+      "matched": 6737,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 2.053725862045272,
+      "fresh": {
+        "decode_tokens": 203,
+        "ended": true,
+        "distinct_words": 78,
+        "names": 6,
+        "grounding": 1.0
+      },
+      "reuse": {
+        "key_mean": 0.11305296667239878,
+        "key_p90": 0.2900804991673117,
+        "key_max": 2.2650272509525187,
+        "mean_kl": 0.23181809926361635,
+        "top1_agreement": 0.88671875,
+        "first_difference": 0,
+        "agreement_32": 0.0,
+        "common_share": 0.3597122302158273,
+        "identical": false,
+        "decode_tokens": 278,
+        "ended": true,
+        "names": 6,
+        "overlap": 0.7142857142857143,
+        "set_changed": true,
+        "grounding": 1.0
+      },
+      "random": {
+        "key_mean": 0.113052966568759,
+        "key_p90": 0.29008050540049046,
+        "key_max": 2.2650272569148893,
+        "mean_kl": 10.117847598454413,
+        "top1_agreement": 0.2109375,
+        "first_difference": 0,
+        "agreement_32": 0.0,
+        "common_share": 0.020833333333333332,
+        "identical": false,
+        "decode_tokens": 384,
+        "ended": false,
+        "names": 0,
+        "overlap": 0.0,
+        "set_changed": true,
+        "grounding": null
+      }
+    },
+    {
+      "handoff": "20241025_composio_swekit/django__django-10999_traj#64",
+      "matched": 3362,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 2.039589726996269,
+      "fresh": {
+        "decode_tokens": 160,
+        "ended": true,
+        "distinct_words": 59,
+        "names": 3,
+        "grounding": 1.0
+      },
+      "reuse": {
+        "key_mean": 0.10679989617261428,
+        "key_p90": 0.25138460055584166,
+        "key_max": 1.9449734312684817,
+        "mean_kl": 0.4137192855399262,
+        "top1_agreement": 0.859375,
+        "first_difference": 0,
+        "agreement_32": 0.0,
+        "common_share": 0.4019138755980861,
+        "identical": false,
+        "decode_tokens": 209,
+        "ended": true,
+        "names": 2,
+        "overlap": 0.6666666666666666,
+        "set_changed": true,
+        "grounding": 1.0
+      },
+      "random": {
+        "key_mean": 0.10679989603065342,
+        "key_p90": 0.25138460751631303,
+        "key_max": 1.944973425586177,
+        "mean_kl": 13.598792427542001,
+        "top1_agreement": 0.09765625,
+        "first_difference": 0,
+        "agreement_32": 0.03125,
+        "common_share": 0.046875,
+        "identical": false,
+        "decode_tokens": 384,
+        "ended": false,
+        "names": 0,
+        "overlap": 0.0,
+        "set_changed": true,
+        "grounding": null
+      }
+    },
+    {
+      "handoff": "20241025_composio_swekit/django__django-11066_traj#36",
+      "matched": 3622,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 2.0769197015603713,
+      "fresh": {
+        "decode_tokens": 210,
+        "ended": true,
+        "distinct_words": 88,
+        "names": 6,
+        "grounding": 1.0
+      },
+      "reuse": {
+        "key_mean": 0.16020547940868923,
+        "key_p90": 0.3597500760628849,
+        "key_max": 1.6631526641936432,
+        "mean_kl": 0.23632032893040672,
+        "top1_agreement": 0.88671875,
+        "first_difference": 0,
+        "agreement_32": 0.03125,
+        "common_share": 0.36475409836065575,
+        "identical": false,
+        "decode_tokens": 244,
+        "ended": true,
+        "names": 3,
+        "overlap": 0.2857142857142857,
+        "set_changed": true,
+        "grounding": 1.0
+      },
+      "random": {
+        "key_mean": 0.16020547941016225,
+        "key_p90": 0.3597500743011098,
+        "key_max": 1.6631526845355056,
+        "mean_kl": 11.002887124983431,
+        "top1_agreement": 0.125,
+        "first_difference": 0,
+        "agreement_32": 0.03125,
+        "common_share": 0.047619047619047616,
+        "identical": false,
+        "decode_tokens": 27,
+        "ended": true,
+        "names": 0,
+        "overlap": 0.0,
+        "set_changed": true,
+        "grounding": null
+      }
+    }
+  ]
+}

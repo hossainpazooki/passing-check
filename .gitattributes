@@ -1,0 +1,2 @@
+# Files under summaries/ are stored and checked out byte for byte, so their recorded digests can be checked.
+/summaries/** -text
