@@ -1,0 +1,1157 @@
+{
+  "cell": "long-raw",
+  "pass": "raw",
+  "arms": [
+    "reuse",
+    "random"
+  ],
+  "complete": true,
+  "failed": null,
+  "scored": 35,
+  "registered": 35,
+  "unwrapped": {
+    "cell": "long",
+    "manifest_sha256": "30f8651e62c5de6073be9b46f2d074cf86fc26435f736969b832db2dacd16173",
+    "template_head": 3,
+    "template_tail": 9
+  },
+  "ends_matched": 32,
+  "checked_against_main": true,
+  "controls": {
+    "fresh_repeat": {
+      "max_logit_error": 0.0
+    },
+    "prefix_copy": {
+      "max_logit_error": 0.00025177001953125,
+      "tokens": 128
+    },
+    "layer0_reuse_key": 6.08108043261934e-12,
+    "random_key_ratio": 1.0000000002334537
+  },
+  "fresh": {
+    "entropy": {
+      "n": 35,
+      "median": 0.5032318479930995,
+      "p10": 0.40218480926283,
+      "p90": 0.6307622739553898
+    },
+    "top_prob": {
+      "n": 35,
+      "median": 0.8361005151721578,
+      "p10": 0.800429781188226,
+      "p90": 0.8693456626312629
+    }
+  },
+  "table": {
+    "reuse": {
+      "key_mean": {
+        "n": 35,
+        "median": 0.11057180294778286,
+        "p10": 0.04886139764927152,
+        "p90": 0.2023376526925113
+      },
+      "key_p90": {
+        "n": 35,
+        "median": 0.22036087139907234,
+        "p10": 0.08387281215325441,
+        "p90": 0.387417857524406
+      },
+      "key_max": {
+        "n": 35,
+        "median": 1.953621005046781,
+        "p10": 1.6214741359968718,
+        "p90": 2.4435086115066684
+      },
+      "mean_kl": {
+        "n": 35,
+        "median": 0.1424355296706478,
+        "p10": 0.08022734684949076,
+        "p90": 0.1899605390692784
+      },
+      "top1_agreement": {
+        "n": 35,
+        "median": 0.9019607843137255,
+        "p10": 0.8549019607843137,
+        "p90": 0.9215686274509803
+      }
+    },
+    "random": {
+      "key_mean": {
+        "n": 35,
+        "median": 0.11057180289720449,
+        "p10": 0.048861397636761394,
+        "p90": 0.20233765273031676
+      },
+      "key_p90": {
+        "n": 35,
+        "median": 0.22036087395432696,
+        "p10": 0.08387281204536738,
+        "p90": 0.38741785596281314
+      },
+      "key_max": {
+        "n": 35,
+        "median": 1.9536210094261415,
+        "p10": 1.621474125477913,
+        "p90": 2.4435085951307274
+      },
+      "mean_kl": {
+        "n": 35,
+        "median": 11.40027656065604,
+        "p10": 9.202535513226982,
+        "p90": 13.186017835673992
+      },
+      "top1_agreement": {
+        "n": 35,
+        "median": 0.0392156862745098,
+        "p10": 0.0196078431372549,
+        "p90": 0.10196078431372549
+      }
+    }
+  },
+  "against_wrapped": {
+    "wrapped_kl": {
+      "n": 35,
+      "median": 0.2530307399278031,
+      "p10": 0.16984517502479626,
+      "p90": 0.40847338775897557
+    },
+    "ratio": {
+      "n": 35,
+      "median": 0.5293040358901785,
+      "p10": 0.35664084787917494,
+      "p90": 0.672323430729909
+    },
+    "lower_than_wrapped": 35,
+    "outside_median_kl": 0.1424,
+    "gap_closed": 0.9996788444995398,
+    "wording": "accounts for the gap",
+    "outside": {
+      "ratio": {
+        "n": 35,
+        "median": 1.0000006413654545,
+        "p10": 0.9999968848344647,
+        "p90": 1.0000089769293279
+      },
+      "min": 0.999991427984559,
+      "max": 1.0000121843343939,
+      "within_10_percent": 35
+    }
+  },
+  "handoffs": [
+    {
+      "handoff": "20241016_composio_swekit/django__django-11087_traj#152",
+      "matched": 23155,
+      "scored_tokens": 255,
+      "ends_matched": true,
+      "unrelated_key_mean": 2.0017262668743854,
+      "fresh": {
+        "entropy": 0.459756798413367,
+        "top_prob": 0.8493316373090296
+      },
+      "wrapped_kl": 0.2032406577911647,
+      "reuse": {
+        "key_mean": 0.11203106504508398,
+        "key_p90": 0.19240112788694047,
+        "key_max": 2.070427627441972,
+        "mean_kl": 0.17169098969152452,
+        "top1_agreement": 0.8588235294117647
+      },
+      "random": {
+        "key_mean": 0.11203106507123807,
+        "key_p90": 0.19240113339134243,
+        "key_max": 2.0704276076448807,
+        "mean_kl": 11.03480594983416,
+        "top1_agreement": 0.023529411764705882
+      },
+      "ratio_to_wrapped": 0.8447669455387301,
+      "outside_kl": 0.1716924614419551,
+      "ratio_to_outside": 0.999991427984559
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-12907_traj#97",
+      "matched": 7059,
+      "scored_tokens": 255,
+      "ends_matched": false,
+      "unrelated_key_mean": 2.0583322654662313,
+      "fresh": {
+        "entropy": 0.4314932523338145,
+        "top_prob": 0.8579250549666814
+      },
+      "wrapped_kl": 0.16984517502479626,
+      "reuse": {
+        "key_mean": 0.08808338188759414,
+        "key_p90": 0.2114801485239853,
+        "key_max": 1.6837263946252372,
+        "mean_kl": 0.08022734684949076,
+        "top1_agreement": 0.9176470588235294
+      },
+      "random": {
+        "key_mean": 0.08808338185521684,
+        "key_p90": 0.21148014907899762,
+        "key_max": 1.6837264180304767,
+        "mean_kl": 9.202535513226982,
+        "top1_agreement": 0.06666666666666667
+      },
+      "ratio_to_wrapped": 0.47235576069663504,
+      "outside_kl": 0.08022722036995916,
+      "ratio_to_outside": 1.000001576516437
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-13236_traj#126",
+      "matched": 19915,
+      "scored_tokens": 255,
+      "ends_matched": true,
+      "unrelated_key_mean": 2.0376214938098003,
+      "fresh": {
+        "entropy": 0.49857521598082044,
+        "top_prob": 0.830704326158229
+      },
+      "wrapped_kl": 0.19889382728333424,
+      "reuse": {
+        "key_mean": 0.158876846091321,
+        "key_p90": 0.35001878888203614,
+        "key_max": 1.9963517356406761,
+        "mean_kl": 0.13372098031013324,
+        "top1_agreement": 0.8666666666666667
+      },
+      "random": {
+        "key_mean": 0.1588768460854564,
+        "key_p90": 0.35001878375299417,
+        "key_max": 1.9963517372745907,
+        "mean_kl": 10.916527277313975,
+        "top1_agreement": 0.0196078431372549
+      },
+      "ratio_to_wrapped": 0.672323430729909,
+      "outside_kl": 0.1337208711122915,
+      "ratio_to_outside": 1.000000816610308
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-13398_traj#133",
+      "matched": 10118,
+      "scored_tokens": 255,
+      "ends_matched": true,
+      "unrelated_key_mean": 2.031783572204583,
+      "fresh": {
+        "entropy": 0.3050737566861839,
+        "top_prob": 0.8929509068319478
+      },
+      "wrapped_kl": 0.2530307399278031,
+      "reuse": {
+        "key_mean": 0.05016989562233066,
+        "key_p90": 0.08894934363735138,
+        "key_max": 1.8726157516819026,
+        "mean_kl": 0.1542742005976126,
+        "top1_agreement": 0.9019607843137255
+      },
+      "random": {
+        "key_mean": 0.050169895617128216,
+        "key_p90": 0.08894934382784174,
+        "key_max": 1.872615761673247,
+        "mean_kl": 11.509645375352626,
+        "top1_agreement": 0.047058823529411764
+      },
+      "ratio_to_wrapped": 0.609705368769152,
+      "outside_kl": 0.15427395933749496,
+      "ratio_to_outside": 1.000001563842133
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-13453_traj#109",
+      "matched": 9154,
+      "scored_tokens": 255,
+      "ends_matched": true,
+      "unrelated_key_mean": 2.040117962554137,
+      "fresh": {
+        "entropy": 0.602210544403838,
+        "top_prob": 0.8058359465885793
+      },
+      "wrapped_kl": 0.3606352098457353,
+      "reuse": {
+        "key_mean": 0.05576591711298451,
+        "key_p90": 0.10371187132494088,
+        "key_max": 2.150783395312112,
+        "mean_kl": 0.11115034454098266,
+        "top1_agreement": 0.9019607843137255
+      },
+      "random": {
+        "key_mean": 0.055765917069024354,
+        "key_p90": 0.10371187261089108,
+        "key_max": 2.150783399406353,
+        "mean_kl": 12.249761318096951,
+        "top1_agreement": 0.047058823529411764
+      },
+      "ratio_to_wrapped": 0.3082071342632577,
+      "outside_kl": 0.11115085680974768,
+      "ratio_to_outside": 0.999995391229724
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-13579_traj#123",
+      "matched": 7022,
+      "scored_tokens": 255,
+      "ends_matched": true,
+      "unrelated_key_mean": 2.0994633219083836,
+      "fresh": {
+        "entropy": 0.5746247944137824,
+        "top_prob": 0.8155366346406797
+      },
+      "wrapped_kl": 0.15718756011213345,
+      "reuse": {
+        "key_mean": 0.08565018115516387,
+        "key_p90": 0.15361150383304173,
+        "key_max": 1.7824626475072844,
+        "mean_kl": 0.08179883098620476,
+        "top1_agreement": 0.9372549019607843
+      },
+      "random": {
+        "key_mean": 0.08565018110105699,
+        "key_p90": 0.1536115124110806,
+        "key_max": 1.782462670101167,
+        "mean_kl": 9.191611700610588,
+        "top1_agreement": 0.10196078431372549
+      },
+      "ratio_to_wrapped": 0.5203899782390644,
+      "outside_kl": 0.08179865607357308,
+      "ratio_to_outside": 1.0000021383313624
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-13977_traj#118",
+      "matched": 11643,
+      "scored_tokens": 255,
+      "ends_matched": true,
+      "unrelated_key_mean": 2.0458826294489385,
+      "fresh": {
+        "entropy": 0.4842397020989033,
+        "top_prob": 0.8391856467190196
+      },
+      "wrapped_kl": 0.40847338775897557,
+      "reuse": {
+        "key_mean": 0.04343550933590482,
+        "key_p90": 0.07333439982734664,
+        "key_max": 1.915703057920629,
+        "mean_kl": 0.17091975022660028,
+        "top1_agreement": 0.9137254901960784
+      },
+      "random": {
+        "key_mean": 0.043435509321897124,
+        "key_p90": 0.07333439999615891,
+        "key_max": 1.9157030734639544,
+        "mean_kl": 11.547061136982377,
+        "top1_agreement": 0.03137254901960784
+      },
+      "ratio_to_wrapped": 0.41843546078809285,
+      "outside_kl": 0.17091991925473182,
+      "ratio_to_outside": 0.9999990110682694
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-14365_traj#153",
+      "matched": 2971,
+      "scored_tokens": 255,
+      "ends_matched": true,
+      "unrelated_key_mean": 2.0069284595910966,
+      "fresh": {
+        "entropy": 0.537986347710836,
+        "top_prob": 0.827341947533159
+      },
+      "wrapped_kl": 0.31968281040582813,
+      "reuse": {
+        "key_mean": 0.18386963110273935,
+        "key_p90": 0.348371386420476,
+        "key_max": 2.0718003008408052,
+        "mean_kl": 0.2048550233186562,
+        "top1_agreement": 0.8509803921568627
+      },
+      "random": {
+        "key_mean": 0.18386963073964824,
+        "key_p90": 0.348371375225204,
+        "key_max": 2.071800293733942,
+        "mean_kl": 9.490354699349151,
+        "top1_agreement": 0.07058823529411765
+      },
+      "ratio_to_wrapped": 0.6408071270976335,
+      "outside_kl": 0.20485318436609756,
+      "ratio_to_outside": 1.0000089769293279
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-14369_traj#108",
+      "matched": 8895,
+      "scored_tokens": 255,
+      "ends_matched": false,
+      "unrelated_key_mean": 2.056391827032235,
+      "fresh": {
+        "entropy": 0.4993445922358472,
+        "top_prob": 0.8393650244980901
+      },
+      "wrapped_kl": 0.2146617567275818,
+      "reuse": {
+        "key_mean": 0.18409461866747218,
+        "key_p90": 0.36314417107783736,
+        "key_max": 1.8736533919587877,
+        "mean_kl": 0.10492823554965951,
+        "top1_agreement": 0.9058823529411765
+      },
+      "random": {
+        "key_mean": 0.18409461863275217,
+        "key_p90": 0.3631441592459632,
+        "key_max": 1.8736533916009004,
+        "mean_kl": 13.474011448773572,
+        "top1_agreement": 0.027450980392156862
+      },
+      "ratio_to_wrapped": 0.4888073085268724,
+      "outside_kl": 0.10492816825235718,
+      "ratio_to_outside": 1.0000006413654545
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-14539_traj#114",
+      "matched": 12078,
+      "scored_tokens": 255,
+      "ends_matched": true,
+      "unrelated_key_mean": 1.9489789857197068,
+      "fresh": {
+        "entropy": 0.5518005400687147,
+        "top_prob": 0.8250533381454158
+      },
+      "wrapped_kl": 0.24882418156754593,
+      "reuse": {
+        "key_mean": 0.04886139764927152,
+        "key_p90": 0.08387281215325441,
+        "key_max": 1.8244865381461797,
+        "mean_kl": 0.13283914755390663,
+        "top1_agreement": 0.9176470588235294
+      },
+      "random": {
+        "key_mean": 0.048861397636761394,
+        "key_p90": 0.08387281204536738,
+        "key_max": 1.824486534017667,
+        "mean_kl": 11.797563713941232,
+        "top1_agreement": 0.0392156862745098
+      },
+      "ratio_to_wrapped": 0.5338675152754238,
+      "outside_kl": 0.13283891068392828,
+      "ratio_to_outside": 1.0000017831370125
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-14598_traj#103",
+      "matched": 9355,
+      "scored_tokens": 255,
+      "ends_matched": true,
+      "unrelated_key_mean": 2.0759481929597876,
+      "fresh": {
+        "entropy": 0.6307622739553898,
+        "top_prob": 0.800429781188226
+      },
+      "wrapped_kl": 0.399185506382174,
+      "reuse": {
+        "key_mean": 0.11057180294778286,
+        "key_p90": 0.22036087139907234,
+        "key_max": 1.9998782668220225,
+        "mean_kl": 0.1675797774554407,
+        "top1_agreement": 0.8980392156862745
+      },
+      "random": {
+        "key_mean": 0.11057180289720449,
+        "key_p90": 0.22036087395432696,
+        "key_max": 1.9998782655334573,
+        "mean_kl": 10.323596985222723,
+        "top1_agreement": 0.08235294117647059
+      },
+      "ratio_to_wrapped": 0.4198042633717328,
+      "outside_kl": 0.16758028127712463,
+      "ratio_to_outside": 0.9999969935503146
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-7336_traj#119",
+      "matched": 6878,
+      "scored_tokens": 255,
+      "ends_matched": true,
+      "unrelated_key_mean": 2.0704492510588275,
+      "fresh": {
+        "entropy": 0.5307634122040982,
+        "top_prob": 0.8210390654752884
+      },
+      "wrapped_kl": 0.18516850788701378,
+      "reuse": {
+        "key_mean": 0.05039648421206582,
+        "key_p90": 0.09284230337070432,
+        "key_max": 1.4230344476298704,
+        "mean_kl": 0.07114236483663681,
+        "top1_agreement": 0.9137254901960784
+      },
+      "random": {
+        "key_mean": 0.05039648419109102,
+        "key_p90": 0.09284230109353572,
+        "key_max": 1.4230344372240502,
+        "mean_kl": 6.795837490638488,
+        "top1_agreement": 0.17647058823529413
+      },
+      "ratio_to_wrapped": 0.38420337047834563,
+      "outside_kl": 0.0711414980248356,
+      "ratio_to_outside": 1.0000121843343939
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-7671_traj#85",
+      "matched": 7527,
+      "scored_tokens": 255,
+      "ends_matched": true,
+      "unrelated_key_mean": 2.056759705978885,
+      "fresh": {
+        "entropy": 0.4337870791338232,
+        "top_prob": 0.8544803505223051
+      },
+      "wrapped_kl": 0.31518076029559017,
+      "reuse": {
+        "key_mean": 0.0862405210058833,
+        "key_p90": 0.2568384458878767,
+        "key_max": 2.5978895022388713,
+        "mean_kl": 0.19386891955415148,
+        "top1_agreement": 0.9137254901960784
+      },
+      "random": {
+        "key_mean": 0.08624052087710306,
+        "key_p90": 0.25683844996569566,
+        "key_max": 2.597889498278373,
+        "mean_kl": 13.186017835673992,
+        "top1_agreement": 0.03137254901960784
+      },
+      "ratio_to_wrapped": 0.6151039148846928,
+      "outside_kl": 0.19386946752721956,
+      "ratio_to_outside": 0.9999971734947484
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-8707_traj#108",
+      "matched": 9312,
+      "scored_tokens": 255,
+      "ends_matched": true,
+      "unrelated_key_mean": 2.0623961176164056,
+      "fresh": {
+        "entropy": 0.36136663204441105,
+        "top_prob": 0.8813774994195239
+      },
+      "wrapped_kl": 0.18676826399007385,
+      "reuse": {
+        "key_mean": 0.16024222318881146,
+        "key_p90": 0.3524276217058705,
+        "key_max": 1.5611903615673437,
+        "mean_kl": 0.12882891691320003,
+        "top1_agreement": 0.9019607843137255
+      },
+      "random": {
+        "key_mean": 0.1602422231993195,
+        "key_p90": 0.35242762582342974,
+        "key_max": 1.5611903278932142,
+        "mean_kl": 11.639993703426654,
+        "top1_agreement": 0.023529411764705882
+      },
+      "ratio_to_wrapped": 0.6897794848060851,
+      "outside_kl": 0.12882874898544558,
+      "ratio_to_outside": 1.0000013034959647
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-8872_traj#117",
+      "matched": 19335,
+      "scored_tokens": 255,
+      "ends_matched": true,
+      "unrelated_key_mean": 2.0427526817971535,
+      "fresh": {
+        "entropy": 0.40218480926283,
+        "top_prob": 0.8632453372897152
+      },
+      "wrapped_kl": 0.1672431423517606,
+      "reuse": {
+        "key_mean": 0.07774032697955656,
+        "key_p90": 0.15156019092853462,
+        "key_max": 1.7470164976473173,
+        "mean_kl": 0.08857756388243848,
+        "top1_agreement": 0.9019607843137255
+      },
+      "random": {
+        "key_mean": 0.07774032699824338,
+        "key_p90": 0.1515601900918321,
+        "key_max": 1.747016484768857,
+        "mean_kl": 10.01570732317477,
+        "top1_agreement": 0.047058823529411764
+      },
+      "ratio_to_wrapped": 0.5296334584298488,
+      "outside_kl": 0.08857753542000923,
+      "ratio_to_outside": 1.0000003213278525
+    },
+    {
+      "handoff": "20241016_composio_swekit/django__django-10097_traj#111",
+      "matched": 7914,
+      "scored_tokens": 255,
+      "ends_matched": true,
+      "unrelated_key_mean": 2.092946561970895,
+      "fresh": {
+        "entropy": 0.6729258963832511,
+        "top_prob": 0.789769214920888
+      },
+      "wrapped_kl": 0.18199060199328976,
+      "reuse": {
+        "key_mean": 0.17440827778236404,
+        "key_p90": 0.3628164041123251,
+        "key_max": 1.8871751945512618,
+        "mean_kl": 0.11208473664922686,
+        "top1_agreement": 0.9098039215686274
+      },
+      "random": {
+        "key_mean": 0.17440827784019797,
+        "key_p90": 0.3628164040958755,
+        "key_max": 1.887175179679899,
+        "mean_kl": 13.454219599228155,
+        "top1_agreement": 0.023529411764705882
+      },
+      "ratio_to_wrapped": 0.6158820039144636,
+      "outside_kl": 0.11208482413450892,
+      "ratio_to_outside": 0.9999992194725491
+    },
+    {
+      "handoff": "20241016_composio_swekit/django__django-10914_traj#128",
+      "matched": 10139,
+      "scored_tokens": 255,
+      "ends_matched": true,
+      "unrelated_key_mean": 2.051882018744195,
+      "fresh": {
+        "entropy": 0.4284520809836946,
+        "top_prob": 0.8693456626312629
+      },
+      "wrapped_kl": 0.1987495897935099,
+      "reuse": {
+        "key_mean": 0.150561148153745,
+        "key_p90": 0.31839353543477966,
+        "key_max": 2.3394608056989035,
+        "mean_kl": 0.1424355296706478,
+        "top1_agreement": 0.9215686274509803
+      },
+      "random": {
+        "key_mean": 0.15056114815365731,
+        "key_p90": 0.3183935390786236,
+        "key_max": 2.3394607475243103,
+        "mean_kl": 11.074067704877034,
+        "top1_agreement": 0.023529411764705882
+      },
+      "ratio_to_wrapped": 0.71665823219374,
+      "outside_kl": 0.14243569180784374,
+      "ratio_to_outside": 0.9999988616814094
+    },
+    {
+      "handoff": "20241016_composio_swekit/django__django-10973_traj#87",
+      "matched": 5137,
+      "scored_tokens": 255,
+      "ends_matched": true,
+      "unrelated_key_mean": 1.969498372802351,
+      "fresh": {
+        "entropy": 0.5045312648682615,
+        "top_prob": 0.8411620038684342
+      },
+      "wrapped_kl": 0.3523905562496764,
+      "reuse": {
+        "key_mean": 0.06191175234779152,
+        "key_p90": 0.1284777362404842,
+        "key_max": 1.801799080272513,
+        "mean_kl": 0.1256768667654987,
+        "top1_agreement": 0.9058823529411765
+      },
+      "random": {
+        "key_mean": 0.06191175230937554,
+        "key_p90": 0.1284777381394893,
+        "key_max": 1.801799070763747,
+        "mean_kl": 8.389615561672962,
+        "top1_agreement": 0.12941176470588237
+      },
+      "ratio_to_wrapped": 0.35664084787917494,
+      "outside_kl": 0.1256768053538277,
+      "ratio_to_outside": 1.0000004886476135
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-12907_traj#104",
+      "matched": 11270,
+      "scored_tokens": 255,
+      "ends_matched": true,
+      "unrelated_key_mean": 1.964270732298052,
+      "fresh": {
+        "entropy": 0.44471222215103356,
+        "top_prob": 0.8569384579443591
+      },
+      "wrapped_kl": 0.11898385956351429,
+      "reuse": {
+        "key_mean": 0.04787438663120814,
+        "key_p90": 0.08020834606517956,
+        "key_max": 1.953621005046781,
+        "mean_kl": 0.07912900450592442,
+        "top1_agreement": 0.9215686274509803
+      },
+      "random": {
+        "key_mean": 0.04787438661939027,
+        "key_p90": 0.0802083481591246,
+        "key_max": 1.9536210094261415,
+        "mean_kl": 11.40027656065604,
+        "top1_agreement": 0.10980392156862745
+      },
+      "ratio_to_wrapped": 0.6650398196545716,
+      "outside_kl": 0.07912871422731156,
+      "ratio_to_outside": 1.0000036684358604
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-13236_traj#106",
+      "matched": 16849,
+      "scored_tokens": 255,
+      "ends_matched": true,
+      "unrelated_key_mean": 2.0882153315398897,
+      "fresh": {
+        "entropy": 0.5146566827307123,
+        "top_prob": 0.8347934528988737
+      },
+      "wrapped_kl": 0.25294156474107893,
+      "reuse": {
+        "key_mean": 0.21830092562094808,
+        "key_p90": 0.3866002570626093,
+        "key_max": 2.3782985383332815,
+        "mean_kl": 0.1421035774897552,
+        "top1_agreement": 0.8823529411764706
+      },
+      "random": {
+        "key_mean": 0.21830092561267156,
+        "key_p90": 0.38660026486679205,
+        "key_max": 2.3782985643967223,
+        "mean_kl": 11.631947124269793,
+        "top1_agreement": 0.043137254901960784
+      },
+      "ratio_to_wrapped": 0.5618039788566109,
+      "outside_kl": 0.14210396808546238,
+      "ratio_to_outside": 0.9999972513384922
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-13398_traj#116",
+      "matched": 15971,
+      "scored_tokens": 255,
+      "ends_matched": true,
+      "unrelated_key_mean": 2.0328407327994182,
+      "fresh": {
+        "entropy": 0.5007944688137103,
+        "top_prob": 0.8361005151721578
+      },
+      "wrapped_kl": 0.2168179117270204,
+      "reuse": {
+        "key_mean": 0.12341572701094905,
+        "key_p90": 0.30161592217436806,
+        "key_max": 1.6447156913231065,
+        "mean_kl": 0.13562059545390043,
+        "top1_agreement": 0.8784313725490196
+      },
+      "random": {
+        "key_mean": 0.12341572700594043,
+        "key_p90": 0.30161591910086116,
+        "key_max": 1.6447156933186193,
+        "mean_kl": 11.567349456222342,
+        "top1_agreement": 0.0392156862745098
+      },
+      "ratio_to_wrapped": 0.6255045737395092,
+      "outside_kl": 0.13561898221896507,
+      "ratio_to_outside": 1.0000118953476052
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-13453_traj#102",
+      "matched": 11191,
+      "scored_tokens": 255,
+      "ends_matched": true,
+      "unrelated_key_mean": 1.9718411779394507,
+      "fresh": {
+        "entropy": 0.4232689678453825,
+        "top_prob": 0.8631706241760282
+      },
+      "wrapped_kl": 0.2906919992322552,
+      "reuse": {
+        "key_mean": 0.05165242721058716,
+        "key_p90": 0.09054202613222209,
+        "key_max": 2.099186627269455,
+        "mean_kl": 0.15684640504645198,
+        "top1_agreement": 0.8549019607843137
+      },
+      "random": {
+        "key_mean": 0.0516524272019341,
+        "key_p90": 0.09054202263110143,
+        "key_max": 2.0991866283372427,
+        "mean_kl": 11.15292155025804,
+        "top1_agreement": 0.023529411764705882
+      },
+      "ratio_to_wrapped": 0.5395621670383018,
+      "outside_kl": 0.1568468936504894,
+      "ratio_to_outside": 0.9999968848344647
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-13579_traj#98",
+      "matched": 11135,
+      "scored_tokens": 255,
+      "ends_matched": true,
+      "unrelated_key_mean": 2.04589893231404,
+      "fresh": {
+        "entropy": 0.6323277599638398,
+        "top_prob": 0.7988858902772289
+      },
+      "wrapped_kl": 0.29705929952143206,
+      "reuse": {
+        "key_mean": 0.1273231515430962,
+        "key_p90": 0.26220493395004146,
+        "key_max": 2.4435086115066684,
+        "mean_kl": 0.14238452260073314,
+        "top1_agreement": 0.8509803921568627
+      },
+      "random": {
+        "key_mean": 0.12732315154563703,
+        "key_p90": 0.2622049313693288,
+        "key_max": 2.4435085951307274,
+        "mean_kl": 11.187828889532035,
+        "top1_agreement": 0.03529411764705882
+      },
+      "ratio_to_wrapped": 0.479313466469884,
+      "outside_kl": 0.1423843668652506,
+      "ratio_to_outside": 1.000001093768129
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-13977_traj#83",
+      "matched": 14912,
+      "scored_tokens": 255,
+      "ends_matched": true,
+      "unrelated_key_mean": 2.0071021909231663,
+      "fresh": {
+        "entropy": 0.45485238630694025,
+        "top_prob": 0.8500657802216872
+      },
+      "wrapped_kl": 0.374534802276948,
+      "reuse": {
+        "key_mean": 0.07273853220401477,
+        "key_p90": 0.13356081597346256,
+        "key_max": 1.3968555208712075,
+        "mean_kl": 0.15171261523215251,
+        "top1_agreement": 0.8862745098039215
+      },
+      "random": {
+        "key_mean": 0.07273853219521567,
+        "key_p90": 0.133560816406395,
+        "key_max": 1.3968555000033331,
+        "mean_kl": 11.894917434913726,
+        "top1_agreement": 0.0392156862745098
+      },
+      "ratio_to_wrapped": 0.40506947367729346,
+      "outside_kl": 0.15171237061955234,
+      "ratio_to_outside": 1.0000016123444593
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-14369_traj#132",
+      "matched": 9270,
+      "scored_tokens": 255,
+      "ends_matched": true,
+      "unrelated_key_mean": 2.004933830462267,
+      "fresh": {
+        "entropy": 0.5509862757657721,
+        "top_prob": 0.8196837354206682
+      },
+      "wrapped_kl": 0.4285354112536918,
+      "reuse": {
+        "key_mean": 0.1844051768830703,
+        "key_p90": 0.387417857524406,
+        "key_max": 2.1107668282474,
+        "mean_kl": 0.18042868595237857,
+        "top1_agreement": 0.8745098039215686
+      },
+      "random": {
+        "key_mean": 0.1844051768928415,
+        "key_p90": 0.38741785596281314,
+        "key_max": 2.110766767313644,
+        "mean_kl": 12.011597792978883,
+        "top1_agreement": 0.0196078431372549
+      },
+      "ratio_to_wrapped": 0.4210356512301507,
+      "outside_kl": 0.18042857492339248,
+      "ratio_to_outside": 1.0000006153625396
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-14598_traj#94",
+      "matched": 9965,
+      "scored_tokens": 255,
+      "ends_matched": true,
+      "unrelated_key_mean": 1.9748174956552493,
+      "fresh": {
+        "entropy": 0.7094599201674573,
+        "top_prob": 0.7770973763815117
+      },
+      "wrapped_kl": 0.3952015567935658,
+      "reuse": {
+        "key_mean": 0.050878618062094046,
+        "key_p90": 0.08887300107670773,
+        "key_max": 1.740830582545014,
+        "mean_kl": 0.16608138488441712,
+        "top1_agreement": 0.8588235294117647
+      },
+      "random": {
+        "key_mean": 0.05087861804838952,
+        "key_p90": 0.08887300208814641,
+        "key_max": 1.7408305910283925,
+        "mean_kl": 11.937295003121127,
+        "top1_agreement": 0.07058823529411765
+      },
+      "ratio_to_wrapped": 0.42024476379067005,
+      "outside_kl": 0.1660814583670178,
+      "ratio_to_outside": 0.9999995575508465
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-8707_traj#152",
+      "matched": 15914,
+      "scored_tokens": 255,
+      "ends_matched": true,
+      "unrelated_key_mean": 1.992380672494201,
+      "fresh": {
+        "entropy": 0.4331390507107092,
+        "top_prob": 0.8597889594144742
+      },
+      "wrapped_kl": 0.24169000397741935,
+      "reuse": {
+        "key_mean": 0.04961427646194762,
+        "key_p90": 0.0857799498470578,
+        "key_max": 2.615097470288735,
+        "mean_kl": 0.11726195672629634,
+        "top1_agreement": 0.9529411764705882
+      },
+      "random": {
+        "key_mean": 0.049614276462797084,
+        "key_p90": 0.08577994959623966,
+        "key_max": 2.6150974737211823,
+        "mean_kl": 11.547647886288244,
+        "top1_agreement": 0.06274509803921569
+      },
+      "ratio_to_wrapped": 0.4851750374303933,
+      "outside_kl": 0.11726177833063336,
+      "ratio_to_outside": 1.0000015213453652
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-8872_traj#74",
+      "matched": 10857,
+      "scored_tokens": 255,
+      "ends_matched": true,
+      "unrelated_key_mean": 2.0542367595094033,
+      "fresh": {
+        "entropy": 0.5032318479930995,
+        "top_prob": 0.8432527148852228
+      },
+      "wrapped_kl": 0.24980575266466068,
+      "reuse": {
+        "key_mean": 0.07303813400797302,
+        "key_p90": 0.1857257742857938,
+        "key_max": 1.6214741359968718,
+        "mean_kl": 0.14620706793880248,
+        "top1_agreement": 0.8705882352941177
+      },
+      "random": {
+        "key_mean": 0.07303813401209326,
+        "key_p90": 0.18572577110336086,
+        "key_max": 1.621474125477913,
+        "mean_kl": 10.482774774564271,
+        "top1_agreement": 0.050980392156862744
+      },
+      "ratio_to_wrapped": 0.5852830304315325,
+      "outside_kl": 0.1462064466280492,
+      "ratio_to_outside": 1.0000042495441726
+    },
+    {
+      "handoff": "20241025_composio_swekit/django__django-10097_traj#137",
+      "matched": 13394,
+      "scored_tokens": 255,
+      "ends_matched": false,
+      "unrelated_key_mean": 2.0554916492568585,
+      "fresh": {
+        "entropy": 0.6139609811624382,
+        "top_prob": 0.8161190314887298
+      },
+      "wrapped_kl": 0.3163701238382137,
+      "reuse": {
+        "key_mean": 0.14636446734391087,
+        "key_p90": 0.33210250392607826,
+        "key_max": 2.670017515319667,
+        "mean_kl": 0.17309393487114097,
+        "top1_agreement": 0.8980392156862745
+      },
+      "random": {
+        "key_mean": 0.14636446735982686,
+        "key_p90": 0.3321025071587667,
+        "key_max": 2.6700175208611276,
+        "mean_kl": 9.75977420711685,
+        "top1_agreement": 0.09019607843137255
+      },
+      "ratio_to_wrapped": 0.54712478147797,
+      "outside_kl": 0.17309205035989475,
+      "ratio_to_outside": 1.0000108873356246
+    },
+    {
+      "handoff": "20241025_composio_swekit/django__django-10554_traj#112",
+      "matched": 14813,
+      "scored_tokens": 255,
+      "ends_matched": true,
+      "unrelated_key_mean": 2.022809923090357,
+      "fresh": {
+        "entropy": 0.6181781986995163,
+        "top_prob": 0.8062989874828698
+      },
+      "wrapped_kl": 0.553417547021721,
+      "reuse": {
+        "key_mean": 0.21140739998945934,
+        "key_p90": 0.38548438302005283,
+        "key_max": 1.8366159326915024,
+        "mean_kl": 0.1811591491068266,
+        "top1_agreement": 0.8862745098039215
+      },
+      "random": {
+        "key_mean": 0.21140740000874714,
+        "key_p90": 0.38548438063267493,
+        "key_max": 1.8366159387553653,
+        "mean_kl": 11.343075756785483,
+        "top1_agreement": 0.027450980392156862
+      },
+      "ratio_to_wrapped": 0.3273462326623993,
+      "outside_kl": 0.18115941424687526,
+      "ratio_to_outside": 0.9999985364268825
+    },
+    {
+      "handoff": "20241025_composio_swekit/django__django-10880_traj#103",
+      "matched": 3826,
+      "scored_tokens": 255,
+      "ends_matched": true,
+      "unrelated_key_mean": 2.067609905705698,
+      "fresh": {
+        "entropy": 0.4540930550535482,
+        "top_prob": 0.8501260972526536
+      },
+      "wrapped_kl": 0.2787248744374331,
+      "reuse": {
+        "key_mean": 0.26917572222619157,
+        "key_p90": 0.5287600891770221,
+        "key_max": 2.1836807789572856,
+        "mean_kl": 0.15418401045752683,
+        "top1_agreement": 0.8980392156862745
+      },
+      "random": {
+        "key_mean": 0.26917572209561846,
+        "key_p90": 0.5287600912714684,
+        "key_max": 2.1836808132672436,
+        "mean_kl": 9.859550523792004,
+        "top1_agreement": 0.011764705882352941
+      },
+      "ratio_to_wrapped": 0.5531763563217152,
+      "outside_kl": 0.15418435970195235,
+      "ratio_to_outside": 0.9999977348907101
+    },
+    {
+      "handoff": "20241025_composio_swekit/django__django-10914_traj#104",
+      "matched": 9525,
+      "scored_tokens": 238,
+      "ends_matched": true,
+      "unrelated_key_mean": 1.971411023343701,
+      "fresh": {
+        "entropy": 0.6120630158076733,
+        "top_prob": 0.800543791300815
+      },
+      "wrapped_kl": 0.426649626644433,
+      "reuse": {
+        "key_mean": 0.17171823007235223,
+        "key_p90": 0.3617066964790103,
+        "key_max": 1.9794151850133925,
+        "mean_kl": 0.21509233959868873,
+        "top1_agreement": 0.8277310924369747
+      },
+      "random": {
+        "key_mean": 0.17171823003856823,
+        "key_p90": 0.36170668988325244,
+        "key_max": 1.979415158320003,
+        "mean_kl": 12.22769051005537,
+        "top1_agreement": 0.02100840336134454
+      },
+      "ratio_to_wrapped": 0.5041428051639789,
+      "outside_kl": 0.21509302583862186,
+      "ratio_to_outside": 0.9999968095667888
+    },
+    {
+      "handoff": "20241025_composio_swekit/django__django-10973_traj#78",
+      "matched": 13075,
+      "scored_tokens": 255,
+      "ends_matched": true,
+      "unrelated_key_mean": 2.0483448746557555,
+      "fresh": {
+        "entropy": 0.5566238126843203,
+        "top_prob": 0.8297782076425219
+      },
+      "wrapped_kl": 0.3588873807655832,
+      "reuse": {
+        "key_mean": 0.2023376526925113,
+        "key_p90": 0.42835049654548957,
+        "key_max": 2.173120793772362,
+        "mean_kl": 0.1899605390692784,
+        "top1_agreement": 0.8901960784313725
+      },
+      "random": {
+        "key_mean": 0.20233765273031676,
+        "key_p90": 0.42835049706774025,
+        "key_max": 2.1731207593646813,
+        "mean_kl": 11.361092104377901,
+        "top1_agreement": 0.011764705882352941
+      },
+      "ratio_to_wrapped": 0.5293040358901785,
+      "outside_kl": 0.1899597210456524,
+      "ratio_to_outside": 1.0000043063004174
+    },
+    {
+      "handoff": "20241025_composio_swekit/django__django-11087_traj#97",
+      "matched": 9290,
+      "scored_tokens": 255,
+      "ends_matched": true,
+      "unrelated_key_mean": 2.0266991564685557,
+      "fresh": {
+        "entropy": 0.5056573966529455,
+        "top_prob": 0.8310622303035802
+      },
+      "wrapped_kl": 0.17122928511186905,
+      "reuse": {
+        "key_mean": 0.04289913319322576,
+        "key_p90": 0.07516042268097393,
+        "key_max": 1.9607827241549372,
+        "mean_kl": 0.05649435052646879,
+        "top1_agreement": 0.9215686274509803
+      },
+      "random": {
+        "key_mean": 0.042899133138383165,
+        "key_p90": 0.07516042017994957,
+        "key_max": 1.960782701202493,
+        "mean_kl": 11.87641589005331,
+        "top1_agreement": 0.023529411764705882
+      },
+      "ratio_to_wrapped": 0.3299339274211149,
+      "outside_kl": 0.05649407054313361,
+      "ratio_to_outside": 1.0000049559773705
+    },
+    {
+      "handoff": "20241025_composio_swekit/django__django-11095_traj#81",
+      "matched": 8644,
+      "scored_tokens": 255,
+      "ends_matched": true,
+      "unrelated_key_mean": 2.0684461721735876,
+      "fresh": {
+        "entropy": 0.38666384465407827,
+        "top_prob": 0.8769656516227415
+      },
+      "wrapped_kl": 0.3250035138468819,
+      "reuse": {
+        "key_mean": 0.20018526463414846,
+        "key_p90": 0.38970353790344914,
+        "key_max": 1.7716460484706393,
+        "mean_kl": 0.14566999802393643,
+        "top1_agreement": 0.9058823529411765
+      },
+      "random": {
+        "key_mean": 0.20018526457278396,
+        "key_p90": 0.3897035336191824,
+        "key_max": 1.77164607263311,
+        "mean_kl": 14.014507645265489,
+        "top1_agreement": 0.023529411764705882
+      },
+      "ratio_to_wrapped": 0.44821053255616666,
+      "outside_kl": 0.14567042242389522,
+      "ratio_to_outside": 0.9999970865742562
+    }
+  ]
+}

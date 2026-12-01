@@ -752,3 +752,121 @@ one projection.
 Otherwise as 0002, with 0005's reading of an out-of-memory error and of an allocator warning.
 
 **Status.** `[STRETCH]` Designed, not run.
+
+### 0009 — 2026-12-01 — Run A read with no chat wrapper, and the keys and the values of REUSE read apart: the outcome of 0008
+
+prior-entries-sha256: 8244026f421011f73aee0b7c357eba4ffa1c5a12149e3a7c064eceae4c1ce47a
+
+**What ran.** The code at `9733fcaa53ab`, the commit that carries 0008, on one NVIDIA H100 80GB HBM3 under
+torch 2.14.1+cu130 and transformers 5.17.0. `long-raw` scored 35 of 35 handoffs as registered: its first
+handoff took 309 seconds, which projects 1.79 hours against limits of 5 and 7, and the stages that read
+handoffs took 1.23 hours. Keys and values in `long` scored 35 of 35 handoffs as registered: its first handoff
+took 488 seconds, which projects 2.83 hours against limits of 6.5 and 9, and the stages that read handoffs
+took 2.00 hours. `native-raw` scored 25 of 25 handoffs as registered: its first handoff took 129 seconds,
+which projects 0.65 hours against limits of 3.5 and 5, and the stages that read handoffs took 0.36 hours. Keys
+and values in `native` scored 25 of 25 handoffs as registered: its first handoff took 233 seconds, which
+projects 1.17 hours against limits of 4 and 5.5, and the stages that read handoffs took 0.62 hours. The units
+ran in 0008's order. Every reading here is from `run_a --summarize` over the pulled output (`SHA256SUMS`
+`e275a5968f3b31e3`) and 0004's, recomputed on a second machine, with these exceptions. The timed-first
+figures, the counts of allocator warnings and the hours taken are read from the logs as written on the card;
+the status log, which gives the hours, is not under the pull's checksum list. The control readings per handoff
+(the first-layer key maxima, RANDOM over REUSE on the key deviation, the exact readings of the two halves) are
+read from the runs' reports as written on the card. The variance over twice the KL at the first scored token
+and on the tokens after it is computed apart from the summarizer, from the same output arrays. Each recomputed
+summary equals the card's own. The card's summaries are in this repository under
+`summaries/run-a-raw-and-halves/` with the pull's `SHA256SUMS`, which also lists the raw output, and are
+identified by the digests in it: `out-long-raw` `dcba77e431e6118e`, `out-long-halves` `4bbe466b97452803`,
+`out-native-raw` `25e16ab62b804eed`, `out-native-halves` `55340e7a77f0a9ea`. The raw output is not in this
+repository. Allocator warnings in the run logs: 25 in `out-long-raw`, 25 in `out-long-halves`, 0 in
+`out-native-raw`, 0 in `out-native-halves`; every handoff was scored with its controls passing, so none is a
+stop under 0005, which reads a warning that the allocator freed memory and retried as no stop.
+
+**Controls.** None failed. `out-long-raw`: on the first handoff the fresh repeat 0 and the prefix copy 2.5e-4;
+over its handoffs the first-layer key at most 2.4e-11 and RANDOM over REUSE on the key deviation within 2.0e-9
+of 1. `out-long-halves`: on the first handoff the fresh repeat 0 with an identical decode and the prefix copy
+1.5e-4; over its handoffs the first-layer key at most 2.4e-11; on every handoff KEYS read REUSE's key
+deviation and a value deviation of 0, and VALUES the reverse, exactly. `out-native-raw`: on the first handoff
+the fresh repeat 0 and the prefix copy 8.6e-5; over its handoffs the first-layer key at most 1.9e-11 and
+RANDOM over REUSE on the key deviation within 2.0e-9 of 1. `out-native-halves`: on the first handoff the fresh
+repeat 0 with an identical decode and the prefix copy 1.0e-4; over its handoffs the first-layer key at most
+2.8e-11; on every handoff KEYS read REUSE's key deviation and a value deviation of 0, and VALUES the reverse,
+exactly. The summarizer's checks of 0008 passed on every handoff.
+
+**No wrapper, `long-raw`.** The prompt ends on a matched token on 32 of 35 handoffs. Median [p10, p90] over
+handoffs of the mean key deviation over the matched tokens of the prompt (key) and, on tokens 2 to 256 of the
+recorded response, of the mean KL per token (KL) and of top-token agreement (top). REUSE: key 0.11 [0.049,
+0.20]; KL 0.14 [0.080, 0.19]; top 0.90 [0.85, 0.92]. RANDOM: key 0.11 [0.049, 0.20]; KL 11.40 [9.20, 13.19];
+top 0.039 [0.020, 0.10]. FRESH, the mean over the scored tokens of its entropy and of its top-token
+probability: 0.50 [0.40, 0.63] nats and 0.84 [0.80, 0.87]. Against the two-arm run of `long` on the same
+tokens: REUSE's mean KL there 0.25 [0.17, 0.41]; this cell reads lower on 35 of 35 handoffs; the ratio per
+handoff 0.53 [0.36, 0.67]. With w = 0.253031, r = 0.142436 and 0.1424 published, g = 0.9997: the wrapper
+"accounts for the gap". The ratio to that record per handoff: median 1.000001, minimum 0.999991, maximum
+1.000012; within 10% of 1 on 35 of 35.
+
+**No wrapper, `native-raw`.** The prompt ends on a matched token on 25 of 25 handoffs. Median [p10, p90] over
+handoffs of the mean key deviation over the matched tokens of the prompt (key) and, on tokens 2 to 256 of the
+recorded response, of the mean KL per token (KL) and of top-token agreement (top). REUSE: key 0.068 [0.038,
+0.16]; KL 0.11 [0.066, 0.15]; top 0.91 [0.87, 0.94]. RANDOM: key 0.068 [0.038, 0.16]; KL 9.67 [5.44, 12.16];
+top 0.15 [0.098, 0.25]. FRESH, the mean over the scored tokens of its entropy and of its top-token
+probability: 0.45 [0.36, 0.56] nats and 0.85 [0.82, 0.89]. Against the two-arm run of `native` on the same
+tokens: REUSE's mean KL there 0.21 [0.14, 0.36]; this cell reads lower on 25 of 25 handoffs; the ratio per
+handoff 0.45 [0.37, 0.80].
+
+**Keys and values, `long`.** Median [p10, p90] over handoffs, each against FRESH. The key and value deviations
+(key, value) are means over the matched tokens of the prompt; the KL, top, first, rest and over-REUSE readings
+are over the scored tokens, the first 256 of the recorded response or all of it where it is shorter, where
+"first" is its first token and "rest", or the tokens after the first, is tokens 2 to 256, the span of the
+cells with no wrapper; the common share, the decode counts and the names are read on the greedy decode of 384
+tokens, as in 0002. "Over REUSE" is the arm's mean KL over that of REUSE made again (0008's a and b). KEYS:
+key 0.11 [0.051, 0.21]; value 0 [0, 0]; KL 0.17 [0.084, 0.34]; first 2.37 [0.023, 9.72]; rest 0.15 [0.079,
+0.31]; top 0.91 [0.86, 0.94]; over REUSE 0.62 [0.34, 0.91]; FRESH's first token on 18 of 35; common share 0.31
+[0.19, 0.44]; decode changed on 35, ended within the decode on 17; overlap 0.60 [0.29, 0.80], named set
+changed on 32. VALUES: key 0 [0, 0]; value 0.12 [0.070, 0.23]; KL 0.24 [0.17, 0.39]; first 4.81 [0.20, 14.79];
+rest 0.22 [0.16, 0.35]; top 0.90 [0.84, 0.93]; over REUSE 0.88 [0.64, 1.25]; FRESH's first token on 7 of 35;
+common share 0.29 [0.18, 0.43]; decode changed on 35, ended within the decode on 21; overlap 0.60 [0.38,
+0.80], named set changed on 34. REUSE made again: key 0.11 [0.051, 0.21]; value 0.12 [0.070, 0.23]; KL 0.30
+[0.17, 0.44]; first 2.91 [0.071, 11.89]; rest 0.25 [0.17, 0.41]; FRESH's first token on 14 of 35. Shares of
+the variance of REUSE's shift, medians taken quantity by quantity: all scored tokens: K 0.64 [0.48, 0.83], V
+0.60 [0.35, 0.87], remainder -0.29 [-0.59, 0.038], "split"; the first scored token: K 0.94 [0.19, 1.35], V
+0.92 [0.57, 1.45], remainder -0.94 [-1.71, -0.34], "each alone carries it"; the tokens after it: K 0.62 [0.42,
+0.83], V 0.60 [0.35, 0.87], remainder -0.23 [-0.49, 0.038], "split". The sum of c(REUSE, REUSE) over twice the
+summed KL: 0.75 [0.44, 1.20]. The summarizer reads this ratio over all scored tokens; read apart from it, from
+the same arrays, it is 0.63 [0.0011, 4.59] at the first scored token and 0.78 [0.46, 1.20] on the tokens after
+it. The value deviation under REUSE against its mean KL: rank correlation 0.23 [-0.12, 0.53], "does not
+order". FRESH, the mean over the scored tokens of its entropy: 0.24 [0.20, 0.32] nats, and 0.24 [0.20, 0.32]
+over the tokens after the first; of its top-token probability: 0.91 [0.89, 0.93], and 0.91 [0.89, 0.93] over
+the tokens after the first. FRESH's decode was degenerate on 0 of 35 handoffs, so the names readings are
+reported.
+
+**Keys and values, `native`.** Median [p10, p90] over handoffs, each against FRESH. The key and value
+deviations (key, value) are means over the matched tokens of the prompt; the KL, top, first, rest and
+over-REUSE readings are over the scored tokens, the first 256 of the recorded response or all of it where it
+is shorter, where "first" is its first token and "rest", or the tokens after the first, is tokens 2 to 256,
+the span of the cells with no wrapper; the common share, the decode counts and the names are read on the
+greedy decode of 384 tokens, as in 0002. "Over REUSE" is the arm's mean KL over that of REUSE made again
+(0008's a and b). KEYS: key 0.073 [0.041, 0.16]; value 0 [0, 0]; KL 0.15 [0.11, 0.35]; first 7.33 [2.58,
+12.23]; rest 0.12 [0.087, 0.31]; top 0.92 [0.88, 0.94]; over REUSE 0.70 [0.47, 1.23]; FRESH's first token on 2
+of 25; common share 0.42 [0.31, 0.55]; decode changed on 25, ended within the decode on 22; overlap 0.75
+[0.40, 1.00], named set changed on 22. VALUES: key 0 [0, 0]; value 0.084 [0.050, 0.18]; KL 0.22 [0.13, 0.33];
+first 6.71 [0.019, 16.30]; rest 0.18 [0.11, 0.29]; top 0.91 [0.87, 0.94]; over REUSE 0.86 [0.78, 1.40];
+FRESH's first token on 5 of 25; common share 0.35 [0.25, 0.52]; decode changed on 25, ended within the decode
+on 20; overlap 0.67 [0.40, 1.00], named set changed on 19. REUSE made again: key 0.073 [0.041, 0.16]; value
+0.084 [0.050, 0.18]; KL 0.24 [0.15, 0.37]; first 4.42 [0.031, 12.07]; rest 0.21 [0.14, 0.36]; FRESH's first
+token on 6 of 25. Shares of the variance of REUSE's shift, medians taken quantity by quantity: all scored
+tokens: K 0.67 [0.42, 0.85], V 0.69 [0.43, 0.83], remainder -0.35 [-0.56, 0.0088], "split"; the first scored
+token: K 1.23 [0.80, 2.73], V 0.97 [0.63, 1.51], remainder -1.41 [-2.45, -0.70], "each alone carries it"; the
+tokens after it: K 0.61 [0.40, 0.83], V 0.67 [0.43, 0.79], remainder -0.33 [-0.49, 0.0092], "split". The sum
+of c(REUSE, REUSE) over twice the summed KL: 0.71 [0.46, 0.95]. The summarizer reads this ratio over all
+scored tokens; read apart from it, from the same arrays, it is 0.086 [0.0029, 0.97] at the first scored token
+and 0.71 [0.51, 1.05] on the tokens after it. The value deviation under REUSE against its mean KL: rank
+correlation -0.072 [-0.53, 0.38], "does not order". FRESH, the mean over the scored tokens of its entropy:
+0.20 [0.16, 0.26] nats, and 0.20 [0.16, 0.26] over the tokens after the first; of its top-token probability:
+0.93 [0.90, 0.94], and 0.93 [0.90, 0.94] over the tokens after the first. FRESH's decode was degenerate on 0
+of 25 handoffs, so the names readings are reported.
+
+**Against 0008's expectation.** 0008 expected r within 0.13 to 0.16 in `long-raw`, so that the wrapper
+accounts for the gap. r reads 0.1424, which is within it; the wording reads "accounts for the gap". No
+expectation was held for `native-raw` or for the keys and the values in either cell.
+
+**Status.** `[BASELINE]` Ran as stated above; numbers here. No hypothesis was registered, so no verdict is
+set. 0004, 0006 and 0007 stand unchanged.
