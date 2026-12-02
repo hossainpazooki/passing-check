@@ -1010,3 +1010,90 @@ was made with the same header rule; the parquet file is read outside this reposi
 for it.
 
 **Status.** `[STRETCH]` Registered, not read. No hypothesis row. 0004, 0006, 0007 and 0009 stand unchanged.
+
+### 0011 — 2026-12-02 — The gold-file reading read on the stored decodes of both cells: the outcome of 0010
+
+prior-entries-sha256: 3b767abf378fac1faed7abf7c320478c523e4e6593984b8a55eb7e1d18689dc0
+
+**What was read.** 0010's reading, by `python -m passing_check.gold` with the arm set `first-reader`, at
+`8cc8a36c109a`, the commit that carries 0010, under tokenizers 0.23.3 and transformers 5.17.0, from the stored
+output of the four pulls 0010 names. The tool refuses a file that differs from its report; no refusal fired.
+The tool applies 0002's fallback on every reader; here FRESH's decode is degenerate on 0 of 25 and 0 of 35
+handoffs, as 0004 found. The two summaries are in `summaries/gold-files/` (`out-native/summary.json`
+`87c3f5521413f2fc1e3f4ae74b15228d2add4e0e6d46c3ac86fcf039314bde6f`, `out-long/summary.json`
+`98854dd38a15ad4924f37161b368512873b1b433b7e1cb70a1684fd57b887750`): the tool ran on Windows, whose text mode
+ends lines with a carriage return and a line feed, and the published files are its output with those line ends
+made line feeds and nothing else changed. The two summary files were recomputed from the stored output by a
+second implementation written from 0010's words: 2,106 values (every count but the degeneracy check, and every
+per-handoff flag and key deviation), none differing. It takes from this repository the loader of the
+trajectories and, from the table, the gold and the edited target paths, the arm set, the noise arm, the floor
+and the area's minimum class size; the rest is its own. The tool's count of handoffs where a base name alone
+is ambiguous for every gold path is 4 and 7, as 0010 stated. Nothing was run on a card; the tool printed one
+line per cell and no decode's text.
+
+**Gold files.** Per row, four counts of handoffs: those that name a gold file, those with a FULL match, those
+whose only matches are ambiguous, those that name every gold path; then, for an arm, the four against FRESH:
+kept, lost, gained, neither.
+- `native`, 25 handoffs over 16 instances; a gold path has a FULL match in R on 25: the recorded response 24,
+  21, 0, 24; FRESH 19, 19, 0, 19; REUSE 10, 10, 0, 10 then 9, 10, 1, 5; RANDOM 0, 0, 0, 0 then 0, 19, 0, 6;
+  noise at 0.6 11, 11, 0, 11 then 11, 8, 0, 6; noise at 0.3 18, 18, 0, 18 then 17, 2, 1, 5; noise at 0.1 19,
+  19, 0, 19 then 18, 1, 1, 5; repair at 5 17, 15, 0, 17 then 17, 2, 0, 6; repair at 10 16, 15, 0, 16 then 16,
+  3, 0, 6; repair at 20 14, 13, 0, 14 then 14, 5, 0, 6; the random selection at 10 15, 14, 0, 15 then 14, 5,
+  1, 5; KEYS 17, 17, 0, 17 then 15, 4, 2, 4; VALUES 19, 19, 0, 19 then 16, 3, 3, 3.
+- `long`, 35 handoffs over 21 instances; a gold path has a FULL match in R on 34: the recorded response 32,
+  29, 0, 29; FRESH 26, 24, 1, 22; REUSE 19, 18, 1, 17 then 16, 10, 3, 6; RANDOM 0, 0, 0, 0 then 0, 26, 0, 9;
+  noise at 0.6 4, 4, 0, 3 then 4, 22, 0, 9; noise at 0.3 22, 20, 2, 21 then 20, 6, 2, 7; noise at 0.1 24, 22,
+  2, 21 then 23, 3, 1, 8; repair at 5 15, 13, 1, 13 then 14, 12, 1, 8; repair at 10 21, 16, 0, 18 then 20, 6,
+  1, 8; repair at 20 19, 16, 1, 18 then 17, 9, 2, 7; the random selection at 10 18, 16, 0, 16 then 14, 12, 4,
+  5; KEYS 19, 17, 0, 16 then 15, 11, 4, 5; VALUES 21, 21, 0, 19 then 20, 6, 1, 8.
+
+**REUSE beside noise at 0.1, on the gold files.** Among the handoffs where FRESH names a gold file:
+- `native`: 19 of 25 handoffs, over 12 instances, above the floor. "REUSE loses it on more handoffs than the
+  noise does": 10 against 1. Of the 12 instances 8 vote, 8 for REUSE losing more and 0 for the noise; the
+  exact two-sided sign test reads 0.0078. The area under the curve of REUSE's mean key deviation as a
+  predictor of "lost" is 0.57 (10 of 19 lost).
+- `long`: 26 of 35 handoffs, over 16 instances, above the floor. "REUSE loses it on more handoffs than the
+  noise does": 10 against 3. Of the 16 instances 6 vote, 6 for REUSE losing more and 0 for the noise; the
+  exact two-sided sign test reads 0.031. The area under the curve of REUSE's mean key deviation as a predictor
+  of "lost" is 0.58 (10 of 26 lost).
+
+**Edited files.** The same counts against E, for the same rows, and nothing else for E.
+- `native`: the recorded response 24, 21, 0, 24; FRESH 19, 19, 0, 19; REUSE 10, 10, 0, 10 then 9, 10, 1, 5;
+  RANDOM 0, 0, 0, 0 then 0, 19, 0, 6; noise at 0.6 11, 11, 0, 11 then 11, 8, 0, 6; noise at 0.3 18, 18, 0, 18
+  then 17, 2, 1, 5; noise at 0.1 19, 19, 0, 19 then 18, 1, 1, 5; repair at 5 17, 16, 0, 17 then 17, 2, 0, 6;
+  repair at 10 15, 14, 0, 15 then 15, 4, 0, 6; repair at 20 13, 12, 0, 13 then 13, 6, 0, 6; the random
+  selection at 10 15, 14, 0, 15 then 14, 5, 1, 5; KEYS 17, 17, 0, 17 then 15, 4, 2, 4; VALUES 19, 19, 0, 19
+  then 16, 3, 3, 3.
+- `long`: the recorded response 33, 30, 0, 27; FRESH 26, 24, 1, 21; REUSE 21, 20, 1, 15 then 18, 8, 3, 6;
+  RANDOM 0, 0, 0, 0 then 0, 26, 0, 9; noise at 0.6 4, 4, 0, 3 then 4, 22, 0, 9; noise at 0.3 23, 20, 1, 18
+  then 21, 5, 2, 7; noise at 0.1 25, 22, 1, 20 then 24, 2, 1, 8; repair at 5 17, 13, 0, 13 then 16, 10, 1, 8;
+  repair at 10 21, 17, 0, 19 then 20, 6, 1, 8; repair at 20 21, 16, 0, 17 then 19, 7, 2, 7; the random
+  selection at 10 20, 19, 0, 14 then 15, 11, 5, 4; KEYS 20, 17, 0, 14 then 16, 10, 4, 5; VALUES 23, 23, 0, 21
+  then 21, 5, 2, 7.
+
+Left in the summary files: per row, the instances with a handoff that names a target file; per target set, the
+ids of the handoffs with no FULL match of a target path in R, the handoffs with more than one target path and
+the other base-name counts; for E, the handoffs with a FULL match of a target path in R; and per handoff its
+flags and REUSE's mean key deviation.
+
+**Against 0010's two expectations.** First, missed: one of its four parts did not hold. "FRESH names a gold
+file on at least half of the handoffs in each cell": held (19 of 25, 26 of 35). "REUSE loses it on more
+handoffs than noise at 0.1 does": held. "And keeps it on at least two thirds of those FRESH names": did not
+hold in either cell (9 of 19 and 16 of 26). "RANDOM names it on none": held. Second, missed: two of its five
+parts did not hold. "FRESH names one on at least half of `native` and at least a third of `long`": held.
+"REUSE keeps it on at least three quarters of those": did not hold in either cell. "REUSE loses it on as many
+or more handoffs than the noise": held. "The instance test does not reach 0.05 in either cell": did not hold;
+it reads 0.0078 and 0.031, under 0.05 in both. "RANDOM names one on at most one handoff of a cell": held. 0010
+stated no expectation for the other arms, for E or for the recorded response.
+
+**What this entry does not say.** It reads no resolved task: a summary that names the gold file has not fixed
+it. Under 0010's rule an identifier or a dotted module path names nothing. The decodes existed before the
+reading was defined (0010). A decode is capped at 384 tokens, and the reader is a 1.7B model that was not the
+system's own. Handoffs of an instance are not independent, so the counts of handoffs carry no test; the one
+test votes by instance. The test is read once in each cell; 0010 registers no correction for the two. The
+comparator and the floor were chosen with 0004's readings known. No sentence or test was registered for
+RANDOM, the other noise arms, the repairs, the random selection, KEYS or VALUES: their rows are counts. No
+interval was registered for the area.
+
+**Status.** `[BASELINE]` Read as registered; numbers here. No hypothesis was registered, so no verdict is set.
+0004, 0006, 0007, 0009 and 0010 stand unchanged.
