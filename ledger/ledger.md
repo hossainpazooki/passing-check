@@ -870,3 +870,143 @@ expectation was held for `native-raw` or for the keys and the values in either c
 
 **Status.** `[BASELINE]` Ran as stated above; numbers here. No hypothesis was registered, so no verdict is
 set. 0004, 0006 and 0007 stand unchanged.
+
+### 0010 — 2026-12-02 — A reading registered on the stored decodes: does the summary still name the file that has to change
+
+prior-entries-sha256: 5e526b244eb3a786aa506fc9bffbfb8a9bfc7172009866833bbdec2af665b3b5
+
+**Why.** 0004 shows that the decoded summary changes under REUSE (25 of 25, 35 of 35) and already under noise
+a tenth of its size (21 of 25, 33 of 35). It does not show whether the changed summary is worse. This reading
+asks one thing a later stage needs from the summary: does it still name the file that has to change? Nothing
+is run: it reads the decodes that 0004, 0006, 0007 and 0009 stored.
+
+**What it is not.** The decodes existed before this reading was defined: it is registered before it is
+computed, not before the run. It reads no resolved task. A decode is capped at 384 tokens (0004: FRESH's ends
+within them on 25 of 25 and 33 of 35 handoffs, REUSE's on 19 and 16), and the reader is a 1.7B model that was
+not the system's own.
+
+**Handoffs.** The 60 handoffs of 0002's two cells, over 31 benchmark instances: `native` 25 over 16, `long` 35
+over 21, 6 instances in both cells; 22 are astropy and 9 django. An instance has at most two handoffs in a
+cell (9 instances with two in `native`, 14 in `long`), and they are not independent: every count below is of
+handoffs, and the one test votes by instance.
+
+**Targets** (`config/gold-files.toml`, `67e3288a1f3dd74cc9aca8425bf3be6a7b53cad9cef32c0d7fca994c023ec66e`).
+Gold files G of an instance: Y of each `diff --git a/X b/Y` line of its `patch` field in SWE-bench Verified
+(Hugging Face dataset `princeton-nlp/SWE-bench_Verified`, revision `c104f840cc67f8b6eec6f759ebc8b2693d585d4a`,
+`data/test-00000-of-00001.parquet`, sha256 `a45b1fe4e2f0c8390b2b2938ac83e92ed5979000856808f3679c07812e9e6dcd`,
+retrieved 2026-12-02). The `test_patch` field is not used. 27 instances have one gold path, 3 have two and 1
+has four; every one is a `.py` file under its package directory, and nothing is picked out. Edited files E of
+a handoff: the same rule on its own submission's `model_patch` (`all_preds.jsonl` of each submission in
+`github.com/SWE-bench/experiments`, at the commit that added it: `6a1736b40081`, sha256
+`59eee8b8b2f105bdd7e452fe85cf8e705ad0def3123b9086456c99ad1cddd238`; `58520ac3617d`, sha256
+`c80082a0c5b4b586de44e6783c064c66bf9f2614ebcf372f31e9fe6f860e664d`; retrieved 2026-12-02). E keeps every
+header's path, tests and a changelog included; it equals G on 46 of 60 handoffs and shares a path with it on
+57.
+
+**The rule.** A path run of a text is a maximal run of ASCII letters, digits and the characters `_`, `.`, `/`,
+`-`, with any leading `./` and any trailing full stops removed; backticks play no part. A run t is a FULL
+match of a target path p if t equals p, or t ends with `/` followed by p (an absolute path, or a diff's `a/`
+or `b/` prefix); a target with no `/` is matched only by t equal to p, or by `a/` or `b/` followed by p. A run
+t is a SHORT match of p if p ends with `/` followed by t; a base name alone is the shortest case. A SHORT
+match by t is AMBIGUOUS if R, without the template, holds a path run that ends with `/` followed by t and is
+neither a FULL nor a SHORT match of any path in the target set: R then carries another file that t could mean.
+A text NAMES a target file if it has a FULL match, or a SHORT match that is not ambiguous. An identifier, a
+dotted module path and `name.pyx` name nothing.
+
+**What is read.** Each stored decode as 0002 reads it: up to its first end-of-turn token, without template
+tokens. Arms: FRESH; REUSE and RANDOM (0004); noise at 0.6, 0.3 and 0.1 (0004); the repairs at 5, 10 and 20
+and the random selection at 10 (0006, 0007); KEYS and VALUES (0009). The cells with no wrapper stored no
+decode. The table lists these eleven arms as the set `first-reader`, and this reading is run with that set:
+the tool refuses unless the arms it finds a stored decode for are exactly the set named on its command line,
+and the summary records that name; its two smaller sets are for a reader on which a later pass did not run.
+The output is that of four pulls, named by the sha256 of the checksum list each published under `summaries/`:
+0004's `c9eb594242dbfd1583fdcbb589f4141bc70f6f9d1e1e3d75f139d5f9fe1dd709`; 0006's
+`9c95b09781ac24ae240d58398e13242ce7ce52445b1b6b2c4fb2d0cdd8f82b95`; 0007's
+`38ddec5ff60bf3cd138c2490744bbd8fae5d847a3d9f8c726f2a8f96761c58ae`; 0009's
+`e275a5968f3b31e344892d7187f91c9f6bbe5a9d313aa3a1cc61067b6f0e9f1f`. FRESH's decode is identical in the four
+passes that stored one, on 60 of 60 handoffs, so there is one FRESH row. A reference row reads the recorded
+response under the same rule: the system's own summary, complete, from the trajectory, not capped at 384
+tokens.
+
+**Design facts, from R and the target lists alone.** A gold path has a FULL match in R on 25 of 25 `native`
+handoffs and 34 of 35 `long` ones (the exception: `20241016_composio_swekit/astropy__astropy-14369_traj#108`,
+where the gold file and the file the agent edited share a base name), so no count is restricted to such
+handoffs. A base name alone is ambiguous for every gold path on 4 `native` and 7 `long` handoffs: the two
+figures were computed before this entry with the repository's own functions by a script outside it, and the
+summary file carries the tool's count. The ambiguity clause first lacked "nor a SHORT match"; on two `long`
+handoffs (`20241025_composio_swekit/astropy__astropy-12907_traj#104` and
+`20241025_composio_swekit/astropy__astropy-13579_traj#98`) R spells the gold file by a shorter path, which
+made its own base name ambiguous, and the clause was amended on them from R alone, with no decode opened for
+this reading and none matched against a target.
+
+**Readout, fixed now; descriptive; no threshold on a cache.** All handoffs of the cell throughout. Per cell,
+for the reference row, FRESH and each arm: handoffs that name a gold file; those with a FULL match; those
+whose only matches are ambiguous; those that name every gold path of the instance. Per arm against FRESH: kept
+(both name at least one gold file, not necessarily the same one), lost (FRESH only), gained (the arm only),
+neither. The same counts against E, and nothing else for E. Gains are counts, with no sentence and no test.
+The summary file also holds, per cell and target set: the handoffs with a FULL match of a target path in R and
+the ids of those without; the handoffs with more than one target path; the base-name counts above; and per
+handoff its flags and REUSE's mean key deviation. Three counts of instances are kept apart: the instances of
+the cell; per row, the instances with a handoff that names a target file; and, for the test, the instances
+with a handoff where FRESH names a gold file, and how many of them vote.
+
+**Readout: REUSE beside noise at 0.1, on G.** Among the k handoffs of a cell where FRESH names a gold file: if
+k is under 5, the cell reads "at the floor, k of N" and nothing below is given. Otherwise one sentence by the
+two counts of handoffs that lose it: "neither loses it" if both are zero; else REUSE loses it on "more
+handoffs than", "as many handoffs as" or "fewer handoffs than" the noise does. Beside it, one test: each
+instance votes the sign of its handoffs lost under REUSE minus those lost under the noise, instances at zero
+are dropped, and the exact two-sided sign test on the votes is printed with the number voting; with none, "no
+instance differs". And REUSE's mean key deviation, from the two-arm run, as a predictor of "lost": the area
+under the curve, a higher deviation predicting "lost", ties counting one half, only if each class holds at
+least 5 handoffs (0002's rule and number); otherwise "undefined, j of k lost".
+
+**On another reader.** The same definitions, with 0002's fallback: where FRESH's decode is degenerate (fewer
+than 20 distinct words, or an empty named set) on more than a quarter of a cell's handoffs, this reading is
+not reported for that cell. On this reader 0004 found none degenerate.
+
+**Chosen with results known.** The comparator, noise at 0.1, and the floor of 5 were chosen with 0004's median
+named-set overlaps known (REUSE 0.60 and 0.50; noise at 0.1, 1.00 and 0.83). The rule credits a path with no
+backticks, unlike 0002's named set; that was decided with 0004's backtick-based readings known (the named set
+changed on 24 of 25 and 32 of 35 handoffs under REUSE, and on 7 and 23 under noise at 0.1). The run set was
+fixed as ASCII after the summarizers had turned decodes into text, without knowing whether any decode holds a
+non-ASCII character.
+
+**Expected, stated before the reading.** Two expectations were written independently. First: FRESH names a
+gold file on at least half of the handoffs in each cell; REUSE loses it on more handoffs than noise at 0.1
+does, and keeps it on at least two thirds of those FRESH names; RANDOM names it on none. Second: FRESH names
+one on at least half of `native` and at least a third of `long`; REUSE keeps it on at least three quarters of
+those; REUSE loses it on as many or more handoffs than the noise, and the instance test does not reach 0.05 in
+either cell; RANDOM names one on at most one handoff of a cell. None is held for the other arms, for E or for
+the reference row. A missed expectation changes no wording and stops nothing; if the floor line is what a cell
+reads, that is the result.
+
+**What is already known.** No stored decode has been compared with a gold patch, a submission's patch or a
+path taken from either, by eye or by code. The named-set readings of 0004 to 0009 are known. Decode text was
+read outside the summarizers by the probe 0002 names: FRESH's on three handoffs of `native`
+(`20241025_composio_swekit/django__django-10999_traj#64`,
+`20241025_composio_swekit/django__django-11066_traj#36`,
+`20241025_composio_swekit/astropy__astropy-7336_traj#26`), and every arm's on the second of them, where 0003's
+probe also read two noise arms. 0005's probe read the repair arms and the noise arms on that same handoff
+through the summarizer; no record shows that their text was looked at. The published summaries were recomputed
+from the stored arrays more than once, which turns every decode into text inside the summarizer; which of
+those texts were then looked at was not logged. The design facts above used the dataset, the two predictions
+files, the prepared inputs and R. The reading's file handling was run on the stored output of both cells with
+every decode blanked (no decode became text and nothing was matched): the files, their digests, the corpus and
+the eleven arms loaded. The reference row is computed after this entry, with the rest.
+
+**Code.** `python -m passing_check.gold` reads a prepared cell, the two-arm run's output and any other pass's,
+the trajectories and the table; it refuses a file that differs from its report, a FRESH decode that differs
+between passes, arms other than the named set, trajectory files that are not 0002's corpus (the table pins its
+digest), and a recorded response whose first tokens differ from the prepared continuation. The summary's
+identity records the digest of the table, the prepared manifest, each pass's report and every trajectory file,
+the reader, and the tokenizer library's version. The ids become text by 0002's reading (`names.cut_at`, then
+the tokenizer); the runs, the matches, the ambiguity and the header parse are in `src/passing_check/gold.py`
+(`fb824121880bb5e81902b45d98088da7878365c27ad1e3b7e8e695141d829b24`), with `src/passing_check/names.py`
+(`76b01a5efa55d080b1ac8a5e8494ee11b419ed487bdace69ba53d28b01425be1`). `tests/test_gold.py`
+(`71688f5dc422453eb82bf3085f7838ce2abd374c3e533fab33ce467447f00700`) runs on made-up text only: the rule, the
+sentence and the floor line at 0, 4, 5, equal counts and all, the instance test with two submissions sharing
+an instance, the area's direction and ties, the fallback's two halves, and the refusals. The edited-file table
+was made with the same header rule; the parquet file is read outside this repository, which holds no reader
+for it.
+
+**Status.** `[STRETCH]` Registered, not read. No hypothesis row. 0004, 0006, 0007 and 0009 stand unchanged.
