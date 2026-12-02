@@ -47,7 +47,8 @@ A green suite proves the tools work, not a scientific claim. Green means the CI 
 - `src/passing_check/`: `ledger_check` (structure, chain, block diff, verdict-cell provenance) and
   `lint_scope` (the scope sentence); `traces` (handoffs in the public trajectories, token alignment),
   `cache` (the reused and the random cache, the key deviation, logits, greedy decode), `names` (what a
-  continuation names), `stats`, and `run_a` (prepare, run, summarize). `tests/` covers each on CPU.
+  continuation names), `stats`, `run_a` (prepare, run, summarize), and `gold` (whether a stored decode names
+  a target file; reads output, runs no model). `tests/` covers each on CPU.
 - `config/run-a.toml`: Run A's settings. Proposed until a ledger entry names the file by digest.
 - `config/run-a-scaled.toml`: the noise scales of Run A's reduced-size pass; the same rule.
 - `config/run-a-repair.toml`, `config/run-a-repair-ranked.toml`: the budgets of Run A's repair pass, with
@@ -56,5 +57,8 @@ A green suite proves the tools work, not a scientific claim. Green means the CI 
   figures their summary is set beside; the same rule.
 - `config/run-a-halves.toml`, `config/run-a-halves-teacher-forced.toml`: Run A's keys-and-values pass, with and
   without a decode under its two arms; the same rule.
+- `config/gold-files.toml`: the gold-file reading's targets, per instance and per submission, with the pinned
+  public files they were read from, the readout's four settings, the sets of arms it reads and the corpus it
+  pins; the same rule.
 - `ledger/ledger.md`: the record.
 - `UPSTREAM.md`: where the ledger tooling was copied from. Provenance only; nothing is imported or invoked.

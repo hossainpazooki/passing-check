@@ -1,0 +1,137 @@
+# The targets of the gold-file reading. Proposed; not registered until a ledger entry names this file by digest.
+# Every path below is the path after "b/" in a "diff --git a/<path> b/<path>" line of the named field.
+floor_min = 5                    # FRESH names a target on fewer handoffs of a cell: "at the floor", no comparison
+auc_min_class = 5                # the AUC is reported only if each class holds this many handoffs
+noise_arm = "random_0.1"         # the reduced-size arm REUSE is set beside
+degenerate_min_distinct_words = 20   # the two-arm run's fallback: a FRESH decode with fewer, or with no name,
+                                 # is degenerate; above a quarter of a cell, the reading is not reported
+
+[arm_sets]                       # the reading refuses unless the arms with a stored decode are exactly one set
+first-reader = ["reuse", "random", "random_0.6", "random_0.3", "random_0.1", "repair_5", "repair_10", "repair_20", "select_random_10", "keys", "values"]
+two-arm-and-noise = ["reuse", "random", "random_0.6", "random_0.3", "random_0.1"]
+two-arm = ["reuse", "random"]           # no noise arm: counts only, no comparison
+
+[trajectories]                   # the corpus of the two-arm run: the sha256 of the 60-line sha256sum list of its
+                                 # files (binary mode, paths from the submissions' parent folder, byte order)
+list_sha256 = "2dd9019d8006a4afd634e1de0f98422870a21c3584b233ce8dafb72cada7577a"
+
+[dataset]                        # the gold patches; the `test_patch` field is not used
+repository = "princeton-nlp/SWE-bench_Verified"     # a Hugging Face dataset
+revision = "c104f840cc67f8b6eec6f759ebc8b2693d585d4a"
+file = "data/test-00000-of-00001.parquet"
+sha256 = "a45b1fe4e2f0c8390b2b2938ac83e92ed5979000856808f3679c07812e9e6dcd"
+field = "patch"
+retrieved = "2026-12-02"
+
+[predictions.20241016_composio_swekit]       # the submission's own patches, at the commit that added the file
+repository = "https://github.com/SWE-bench/experiments"
+commit = "6a1736b400812424fd7f298fc27b5a699c3fb361"
+file = "evaluation/verified/20241016_composio_swekit/all_preds.jsonl"
+sha256 = "59eee8b8b2f105bdd7e452fe85cf8e705ad0def3123b9086456c99ad1cddd238"
+field = "model_patch"
+retrieved = "2026-12-02"
+
+[predictions.20241025_composio_swekit]       # the submission's own patches, at the commit that added the file
+repository = "https://github.com/SWE-bench/experiments"
+commit = "58520ac3617d46de03b6486987b2bdd4a6d6ebcc"
+file = "evaluation/verified/20241025_composio_swekit/all_preds.jsonl"
+sha256 = "c80082a0c5b4b586de44e6783c064c66bf9f2614ebcf372f31e9fe6f860e664d"
+field = "model_patch"
+retrieved = "2026-12-02"
+
+[gold]
+"astropy__astropy-12907" = ["astropy/modeling/separable.py"]
+"astropy__astropy-13033" = ["astropy/timeseries/core.py"]
+"astropy__astropy-13236" = ["astropy/table/table.py"]
+"astropy__astropy-13398" = ["astropy/coordinates/builtin_frames/__init__.py", "astropy/coordinates/builtin_frames/intermediate_rotation_transforms.py", "astropy/coordinates/builtin_frames/itrs.py", "astropy/coordinates/builtin_frames/itrs_observed_transforms.py"]
+"astropy__astropy-13453" = ["astropy/io/ascii/html.py"]
+"astropy__astropy-13579" = ["astropy/wcs/wcsapi/wrappers/sliced_wcs.py"]
+"astropy__astropy-13977" = ["astropy/units/quantity.py"]
+"astropy__astropy-14096" = ["astropy/coordinates/sky_coordinate.py"]
+"astropy__astropy-14182" = ["astropy/io/ascii/rst.py"]
+"astropy__astropy-14309" = ["astropy/io/fits/connect.py"]
+"astropy__astropy-14365" = ["astropy/io/ascii/qdp.py"]
+"astropy__astropy-14369" = ["astropy/units/format/cds.py", "astropy/units/format/cds_parsetab.py"]
+"astropy__astropy-14508" = ["astropy/io/fits/card.py"]
+"astropy__astropy-14539" = ["astropy/io/fits/diff.py"]
+"astropy__astropy-14598" = ["astropy/io/fits/card.py"]
+"astropy__astropy-14995" = ["astropy/nddata/mixins/ndarithmetic.py"]
+"astropy__astropy-7166" = ["astropy/utils/misc.py"]
+"astropy__astropy-7336" = ["astropy/units/decorators.py"]
+"astropy__astropy-7606" = ["astropy/units/core.py"]
+"astropy__astropy-7671" = ["astropy/utils/introspection.py"]
+"astropy__astropy-8707" = ["astropy/io/fits/card.py", "astropy/io/fits/header.py"]
+"astropy__astropy-8872" = ["astropy/units/quantity.py"]
+"django__django-10097" = ["django/core/validators.py"]
+"django__django-10554" = ["django/db/models/sql/compiler.py", "django/db/models/sql/query.py"]
+"django__django-10880" = ["django/db/models/aggregates.py"]
+"django__django-10914" = ["django/conf/global_settings.py"]
+"django__django-10973" = ["django/db/backends/postgresql/client.py"]
+"django__django-10999" = ["django/utils/dateparse.py"]
+"django__django-11066" = ["django/contrib/contenttypes/management/__init__.py"]
+"django__django-11087" = ["django/db/models/deletion.py"]
+"django__django-11095" = ["django/contrib/admin/options.py"]
+
+[edited.20241016_composio_swekit]
+"astropy__astropy-12907" = ["astropy/modeling/separable.py"]
+"astropy__astropy-13033" = ["CHANGES.rst", "astropy/timeseries/sampled.py"]
+"astropy__astropy-13236" = ["astropy/table/table.py"]
+"astropy__astropy-13398" = ["CHANGES.rst", "astropy/coordinates/__init__.py", "astropy/coordinates/builtin_frames/__init__.py", "astropy/coordinates/builtin_frames/altaz.py", "astropy/coordinates/builtin_frames/hadec.py", "astropy/coordinates/builtin_frames/itrs.py", "astropy/coordinates/tests/test_intermediate_transformations.py", "docs/coordinates/index.rst"]
+"astropy__astropy-13453" = ["astropy/io/ascii/core.py", "astropy/io/ascii/html.py", "astropy/io/ascii/ui.py"]
+"astropy__astropy-13579" = ["astropy/wcs/wcsapi/tests/test_high_level_wcs_wrapper.py", "astropy/wcs/wcsapi/wrappers/sliced_wcs.py"]
+"astropy__astropy-13977" = ["astropy/units/quantity.py"]
+"astropy__astropy-14096" = ["astropy/coordinates/sky_coordinate.py"]
+"astropy__astropy-14182" = ["astropy/io/ascii/rst.py"]
+"astropy__astropy-14309" = ["astropy/io/fits/connect.py"]
+"astropy__astropy-14365" = ["astropy/io/ascii/qdp.py", "astropy/io/ascii/tests/test_qdp.py"]
+"astropy__astropy-14369" = ["astropy/io/ascii/cds.py"]
+"astropy__astropy-14508" = ["astropy/io/fits/card.py"]
+"astropy__astropy-14539" = ["astropy/io/fits/diff.py"]
+"astropy__astropy-14598" = ["astropy/io/fits/card.py"]
+"astropy__astropy-14995" = ["astropy/nddata/mixins/ndarithmetic.py"]
+"astropy__astropy-7166" = ["astropy/utils/misc.py"]
+"astropy__astropy-7336" = ["astropy/units/decorators.py"]
+"astropy__astropy-7606" = ["astropy/units/core.py"]
+"astropy__astropy-7671" = ["astropy/utils/introspection.py", "setup.cfg"]
+"astropy__astropy-8707" = ["astropy/io/fits/card.py", "astropy/io/fits/header.py"]
+"astropy__astropy-8872" = ["astropy/units/quantity.py"]
+"django__django-10097" = ["django/core/validators.py", "tests/validators/invalid_urls.txt"]
+"django__django-10554" = ["django/db/models/query.py"]
+"django__django-10880" = ["django/db/models/aggregates.py"]
+"django__django-10914" = ["django/conf/global_settings.py", "django/core/files/storage.py", "docs/ref/files/storage.txt"]
+"django__django-10973" = ["django/db/backends/postgresql/client.py"]
+"django__django-10999" = ["django/utils/dateparse.py"]
+"django__django-11066" = ["django/contrib/contenttypes/management/__init__.py"]
+"django__django-11087" = ["django/db/models/deletion.py"]
+
+[edited.20241025_composio_swekit]
+"astropy__astropy-12907" = ["astropy/modeling/separable.py"]
+"astropy__astropy-13033" = ["astropy/timeseries/core.py"]
+"astropy__astropy-13236" = ["astropy/table/table.py"]
+"astropy__astropy-13398" = ["astropy/coordinates/builtin_frames/__init__.py", "astropy/coordinates/builtin_frames/itrs_observed_transforms.py", "astropy/coordinates/builtin_frames/utils.py"]
+"astropy__astropy-13453" = ["astropy/io/ascii/html.py"]
+"astropy__astropy-13579" = ["astropy/wcs/wcsapi/wrappers/sliced_wcs.py"]
+"astropy__astropy-13977" = ["astropy/units/quantity.py"]
+"astropy__astropy-14096" = ["astropy/coordinates/sky_coordinate.py"]
+"astropy__astropy-14182" = ["astropy/io/ascii/rst.py"]
+"astropy__astropy-14309" = ["astropy/io/fits/connect.py"]
+"astropy__astropy-14365" = ["astropy/io/ascii/qdp.py"]
+"astropy__astropy-14369" = ["astropy/units/format/cds.py"]
+"astropy__astropy-14508" = ["astropy/io/fits/card.py"]
+"astropy__astropy-14539" = ["astropy/io/fits/diff.py"]
+"astropy__astropy-14598" = ["astropy/io/fits/card.py"]
+"astropy__astropy-14995" = ["astropy/nddata/mixins/ndarithmetic.py"]
+"astropy__astropy-7166" = ["astropy/utils/misc.py"]
+"astropy__astropy-7336" = ["astropy/units/decorators.py"]
+"astropy__astropy-7671" = ["astropy/utils/introspection.py"]
+"astropy__astropy-8707" = ["astropy/io/fits/card.py", "astropy/io/fits/header.py"]
+"astropy__astropy-8872" = ["astropy/units/quantity.py"]
+"django__django-10097" = ["django/core/validators.py", "tests/validators/invalid_urls.txt", "tests/validators/valid_urls.txt"]
+"django__django-10554" = ["django/db/models/sql/compiler.py"]
+"django__django-10880" = ["django/db/models/aggregates.py"]
+"django__django-10914" = ["django/conf/global_settings.py"]
+"django__django-10973" = ["django/db/backends/postgresql/client.py"]
+"django__django-10999" = ["django/utils/dateparse.py"]
+"django__django-11066" = ["django/contrib/contenttypes/management/__init__.py"]
+"django__django-11087" = ["django/db/models/deletion.py"]
+"django__django-11095" = ["django/contrib/admin/options.py"]
