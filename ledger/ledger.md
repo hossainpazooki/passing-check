@@ -1097,3 +1097,156 @@ interval was registered for the area.
 
 **Status.** `[BASELINE]` Read as registered; numbers here. No hypothesis was registered, so no verdict is set.
 0004, 0006, 0007, 0009 and 0010 stand unchanged.
+
+### 0012 — 2026-12-02 — Run A registered on a second reader: the same handoffs, passes and wording under Qwen3-4B
+
+prior-entries-sha256: b6b05431897ecbb29da470a37f71d705d6209d1c1a5fb0ce571fe5f677085de1
+
+**Why.** "One reader" is the first limit of 0004 to 0009. This entry repeats Run A's registered passes on a
+larger reader of the same family and reads whether each of four readings repeats. It is not a test of length:
+Qwen3-4B states the same trained context as the first reader, 32,768 tokens (its model card; both configs hold
+`max_position_embeddings` 40,960 and `rope_theta` 1,000,000; raw files at the two revisions, read 2026-12-02),
+so `long` stays beyond the trained context on this reader too, with the same position scaling.
+
+**Registered by digest.** `config/run-a-4b.toml`
+(`5769bf9f2b116653b38b8e94bc40e89792304ffa20a27c2156d2d7b3cc6a59a1`): `config/run-a.toml` with the model and
+its revision changed and nothing else. Reader `Qwen/Qwen3-4B` at revision
+`1cfa9a7208912126459214e8b04321603b3df60c`, 32-bit floats: 36 layers against 28, 8 key-value heads of 128 in
+both, 32 attention heads against 16, hidden size 2,560 against 2,048. The code is `src/passing_check/` at the
+commit that carries this entry, under torch 2.14.1 and transformers 5.17.0, as 0004's run, on the card class
+of that run (80 GB). Nothing has run on a card.
+
+**Held equal to 0002, 0003 and 0008.** The corpus, the handoffs, the two cells and their position schedules,
+the prompt, the arms, the readings with 0002's fallback, the controls and their limits, and every word of the
+readouts. Each median of a KL or a key deviation is 0002's: over handoffs, of a per-handoff mean (of the KL per
+scored token, of the key deviation per matched token). The seed is the config's, 20261128; as in 0002 it seeds
+each handoff's noise draw, with the handoff's place in the run order. 0002 registered no seed for its
+intervals, so this entry registers what the code does: numpy's default generator seeded with 20261128, one per
+summary, drawing that summary's intervals in its readout's order; each of the 2,000 resamples is n handoffs
+drawn with replacement, the handoffs in run order; a resample on which the statistic is undefined (a rank
+correlation with a side constant, an area under the curve with one class empty) is dropped and counted; the
+interval's ends are the 2.5th and 97.5th percentiles of the resamples that remain, by lower nearest rank,
+which in the code is the sorted value at index floor(p*m) counted from 0, m being their number (with all
+2,000, the 51st and the 1,951st values). In the tool that compares the readers: one generator, the handoffs
+resampled jointly, the KL's correlation first, the handoffs in id order.
+Different from the first reader: the model and its revision, the anchor (recomputed on this reader), the noise
+draws (the same seeds on this reader's shapes), and the rules below on the order of the units, a failed
+control and an out-of-memory error.
+
+**The inputs are the first reader's.** The two readers' tokenizer files, chat template included, are identical
+byte for byte. S, R in the template and the first 256 tokens of the recorded response, encoded again with this
+reader's tokenizer, are identical id for id on 60 of 60 handoffs (2,960,450 tokens), with the same 3 and 9
+template tokens and the same two end-of-turn ids; the position settings above are equal. So the cells are the
+same 25 and 35 handoffs with the same matched sets, and the two readers are paired by handoff. The cells are
+prepared again under this config, and the pairing is checked by the tool that compares the readers: it takes
+the two prepared cells, compares every array of every handoff value for value (not the files' digests: a
+compressed archive carries its write time), with the template's lengths and the end-of-turn ids, records the
+result in its output, and refuses to pair the readers on any difference.
+
+**Units, in this order.** (1) the two-arm run in `native`; (2) in `long`; (3) the reduced-size pass
+(`config/run-a-scaled.toml`, as 0003) in `native`; (4) in `long`; (5) keys and values, teacher-forced
+(`config/run-a-halves-teacher-forced.toml`, as 0008), in `native` then `long`. The repair pass and the cells
+with no wrapper are not run on this reader. Units start in this order, and no output of this reader is read
+between them. Each unit reads its first handoff alone and times it (unit 5 does so in each cell, and each
+cell is projected by itself); the projected time for the unit is that
+wall time multiplied by the sum of S + R tokens over the cell's included handoffs and divided by that
+handoff's S + R tokens (0005's formula; its thresholds are not used). It is reported and never starts, skips
+or ends a unit. A failed control or an out-of-memory error on that handoff acts as the rules below say. A unit
+not started by 2026-12-06T00:00Z is not run. The run
+may be ended earlier only by a decision recorded before any output of this reader is read. A unit interrupted
+by the loss of the card may resume as the code applies 0002's rule: the report's identity unchanged (code,
+inputs, configs, runtime, device and card model), if it restarts before that time.
+
+**A failed control.** It stops the unit it fires in and every later unit on this reader. None is started or
+resumed, no limit is relaxed, and each such reading is "not run".
+
+**Memory.** On the first reader the largest peak over `long`'s 35 handoffs was 24.95 GiB, on the first of the
+run order, in every pass; its weights are 7.57 GiB in 32-bit. This reader's are 14.98 GiB. The remaining 17.38
+GiB, scaled by the layers (36 over 28), gives 37.3 GiB in all; scaled by the attention heads (32 over 16),
+49.7 GiB; scaled by both, 59.7 GiB, the upper estimate. All three are within the card. They may be low: an
+attempt to read this reader's controls with no card committed at least 21.5 GiB on a prompt of 3,885 tokens,
+against 14.98 GiB of weights, before it was stopped (below). The estimates are kept as they were, and the rule
+that follows applies if they are exceeded. An out-of-memory error
+in a pass ends that pass, and no later pass in that cell is started on this reader. A pass that completed
+before it stands and is read. The pass it ended, and those not started, are "not run on this reader"; a scored
+prefix stays in the raw output and is not read. No half precision and no truncation.
+
+**What stands.** A unit that completed stands and is read, whatever stopped a later one, because it passed its
+own controls.
+
+**Which summaries are compared.** The first reader's figures are the published ones, named by the sha256 of
+their checksum lists: `summaries/run-a` (`c9eb594242dbfd1583fdcbb589f4141bc70f6f9d1e1e3d75f139d5f9fe1dd709`)
+and `summaries/run-a-raw-and-halves`
+(`e275a5968f3b31e344892d7187f91c9f6bbe5a9d313aa3a1cc61067b6f0e9f1f`). This reader's are every pass whose
+report is complete, all of them given to the comparison tool and to 0010's reading. If the two-arm pass of a
+cell does not complete, every reading of that cell is "not run": the four words, the paired correlations and
+the gold-file reading.
+
+**Readout, fixed now; descriptive.** 0002's, 0003's and 0008's readouts with their wording, for this reader
+(0008's in its teacher-forced form: no decode under KEYS and VALUES). Then, per cell, each beside the first
+reader's figure and with one word, "repeats" or "does not repeat"; a reading whose pass did not complete on
+this reader is "not run":
+- the ratio of the median KLs, RANDOM over REUSE: repeats if it is at least ten on both readers (the ten is
+  0002's expectation, held in the tool as the constant `RATIO_MIN`);
+- 0002's wording for the key deviation against the KL, one of its four words, or "undefined" where a side is
+  constant: repeats if it is the same word on both;
+- the category of 0003's noise ruler that holds the most handoffs for the KL, one of its five brackets ("below
+  0.1", "0.1 to 0.3", "0.3 to 0.6", "0.6 to 1", "at or above 1") or "not ordered": repeats if it is the same on
+  both. "Not ordered" can be the fullest and is compared like a bracket; categories tied for the most are
+  compared as a set;
+- if unit 5 ran, 0008's wording for the keys and the values over all scored tokens: repeats if it is the same
+  on both. The first reader's keys-and-values figures come from its pass with a decode; the shares and the
+  ratios compared are read teacher-forced in both.
+Beside them, with no word: REUSE's median KL on each reader and their ratio; the median over handoffs of the
+KL with the keys fresh over REUSE's KL made again in that pass, on the same handoff, on each reader (a median
+of ratios, not a ratio of medians); and, paired by handoff, the rank correlation across handoffs between the
+two readers' mean KL under REUSE and between their mean key deviations, each with the interval above and
+0002's words, "orders", "orders weakly", "does not order", "orders in reverse" or "undefined", reader against
+reader, and the median over handoffs of the second reader's value over the first's.
+
+**The gold-file reading.** 0010's reading, by its definitions and with its fallback, on this reader's decodes,
+under the largest arm set of 0010's table whose passes completed in the cell: `two-arm-and-noise` (REUSE,
+RANDOM and the three noise arms) where the cell's reduced-size pass completed, with 0010's comparison;
+otherwise `two-arm`, which gives counts and no comparison. The choice is by this rule, not by the outcome.
+
+**Expected, stated before the run.** Two expectations were written independently. First: the ratio is at
+least ten in both cells; the key deviation "does not order" the KL in both; REUSE's median KL is within a
+factor of two of the first reader's (0.24, 0.30); with the keys fresh, at least half of REUSE's KL remains.
+Second: all of the first, and: the fullest bracket of the ruler is "0.3 to 0.6" in both cells; between the
+readers, the key deviation "orders" in both cells and the KL's interval excludes zero in both. A missed
+expectation changes no wording and stops nothing.
+
+**What is already known.** Every reading of the first reader is known. This entry's rules were fixed on
+2026-12-02 at 18:46Z, before entry 0010's reading was computed (2026-12-02, at 19:00Z by the registered tool,
+and a minute earlier by the second implementation); its outcome is registered above as entry 0011. With that
+reading known, this entry's text was then reworded in review until 20:38Z on 2026-12-02: the list of what
+differs, the first-handoff clause, what stands when a unit stops, the resampling sentence, the resume clause,
+the sentence on an out-of-memory error under "Order and stop", the sentences on the estimates in the memory
+paragraph, the entry's number and this paragraph. No reworded passage concerns the gold-file reading on this
+reader, whose arm-set rule was fixed before. No CPU probe of this reader's two first-handoff controls was
+completed. Two attempts were made on the handoff 0002 names, each on a CPU. One was stopped after 1 hour 22
+minutes on a machine with 16 GiB of memory, paging, with no control returned. The other was stopped for memory
+about a minute in, having committed at least 21.5 GiB against 14.98 GiB of weights, before the first control
+returned. No further attempt was made. No control was read, so none passed or failed, and neither attempt
+wrote a reading. The registered run's own first-handoff controls on the card are their first reading on this
+reader; the limits are 0002's, and a failed control acts as this entry says. Both attempts started after this
+entry's rules were fixed (the first at 18:48Z on 2026-12-02), and the rewording listed above went on while
+they ran and after. What the attempts showed is the memory use printed here: the sentences on the estimates in
+the memory paragraph were written with it known, and the card class was left as it was.
+
+**Code.** `python -m passing_check.readers` first pairs the two prepared cells as above, then sets the two
+readers' summaries side by side (`src/passing_check/readers.py`,
+`cc5afb8394e28d63ace77df6654e6aca9392e001a0852f2477fdab85528d265f`); it refuses prepared cells that differ in
+any array, and summaries that are not complete or not of the paired handoffs. Each summary is given with the
+report of its run, and the tool refuses unless that report records the digest of the prepared manifest given
+for its reader; the reports' digests are in its output. What stays tied by content only is a summary to its
+report: both are in the pull's checksum list, which the outcome entry names. `tests/test_readers.py`
+(`6c6f54d925bde67c3a9919487909854ba4c6fe9392cca8bccfd0435585a56655`) runs on made-up prepared cells and
+summaries, and on the first reader's published summaries set against themselves, where every word reads
+"repeats" and the correlation of the KLs reads 1. `run_a`, `gold` and the earlier passes are unchanged.
+
+**Order and stop.** As 0002, with 0005's reading of what counts as an out-of-memory error and of an allocator
+warning, and with the rules above for the order of the units and a failed control; the rule above for an
+out-of-memory error stands in place of 0002's resume after one.
+
+**Status.** `[STRETCH]` Designed, not run.
