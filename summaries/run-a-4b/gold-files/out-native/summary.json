@@ -1,0 +1,1050 @@
+{
+  "cell": "native",
+  "handoffs": 25,
+  "instances": 16,
+  "arms": [
+    "reuse",
+    "random",
+    "random_0.6",
+    "random_0.3",
+    "random_0.1"
+  ],
+  "fresh_degenerate": [],
+  "reported": true,
+  "gold": {
+    "answerable": 25,
+    "not_answerable": [],
+    "more_than_one_path": 1,
+    "every_base_name_ambiguous": 4,
+    "some_base_name_ambiguous": 1,
+    "rows": {
+      "reference": {
+        "names": 24,
+        "full": 21,
+        "every": 24,
+        "ambiguous": 0,
+        "instances_naming": 15
+      },
+      "fresh": {
+        "names": 21,
+        "full": 20,
+        "every": 21,
+        "ambiguous": 0,
+        "instances_naming": 15
+      },
+      "reuse": {
+        "names": 20,
+        "full": 19,
+        "every": 20,
+        "ambiguous": 0,
+        "instances_naming": 13,
+        "kept": 19,
+        "lost": 2,
+        "gained": 1,
+        "neither": 3
+      },
+      "random": {
+        "names": 5,
+        "full": 5,
+        "every": 5,
+        "ambiguous": 0,
+        "instances_naming": 4,
+        "kept": 4,
+        "lost": 17,
+        "gained": 1,
+        "neither": 3
+      },
+      "random_0.6": {
+        "names": 21,
+        "full": 20,
+        "every": 21,
+        "ambiguous": 0,
+        "instances_naming": 14,
+        "kept": 20,
+        "lost": 1,
+        "gained": 1,
+        "neither": 3
+      },
+      "random_0.3": {
+        "names": 22,
+        "full": 22,
+        "every": 22,
+        "ambiguous": 0,
+        "instances_naming": 15,
+        "kept": 21,
+        "lost": 0,
+        "gained": 1,
+        "neither": 3
+      },
+      "random_0.1": {
+        "names": 22,
+        "full": 22,
+        "every": 22,
+        "ambiguous": 0,
+        "instances_naming": 15,
+        "kept": 21,
+        "lost": 0,
+        "gained": 1,
+        "neither": 3
+      }
+    }
+  },
+  "edited": {
+    "answerable": 25,
+    "not_answerable": [],
+    "more_than_one_path": 1,
+    "every_base_name_ambiguous": 4,
+    "some_base_name_ambiguous": 0,
+    "rows": {
+      "reference": {
+        "names": 24,
+        "full": 21,
+        "every": 24,
+        "ambiguous": 0,
+        "instances_naming": 16
+      },
+      "fresh": {
+        "names": 22,
+        "full": 21,
+        "every": 21,
+        "ambiguous": 0,
+        "instances_naming": 16
+      },
+      "reuse": {
+        "names": 20,
+        "full": 19,
+        "every": 20,
+        "ambiguous": 0,
+        "instances_naming": 14,
+        "kept": 19,
+        "lost": 3,
+        "gained": 1,
+        "neither": 2
+      },
+      "random": {
+        "names": 5,
+        "full": 5,
+        "every": 5,
+        "ambiguous": 0,
+        "instances_naming": 4,
+        "kept": 4,
+        "lost": 18,
+        "gained": 1,
+        "neither": 2
+      },
+      "random_0.6": {
+        "names": 21,
+        "full": 20,
+        "every": 21,
+        "ambiguous": 0,
+        "instances_naming": 15,
+        "kept": 20,
+        "lost": 2,
+        "gained": 1,
+        "neither": 2
+      },
+      "random_0.3": {
+        "names": 22,
+        "full": 22,
+        "every": 22,
+        "ambiguous": 0,
+        "instances_naming": 16,
+        "kept": 21,
+        "lost": 1,
+        "gained": 1,
+        "neither": 2
+      },
+      "random_0.1": {
+        "names": 23,
+        "full": 23,
+        "every": 22,
+        "ambiguous": 0,
+        "instances_naming": 16,
+        "kept": 22,
+        "lost": 0,
+        "gained": 1,
+        "neither": 2
+      }
+    }
+  },
+  "comparison": {
+    "fresh_names": 21,
+    "of": 25,
+    "floor": false,
+    "lost_reuse": 2,
+    "lost_noise": 0,
+    "wording": "REUSE loses it on more handoffs than the noise does (2 and 0 of 21)",
+    "fresh_instances": 15,
+    "instance_test": {
+      "voting": 2,
+      "reuse_loses_more": 2,
+      "noise_loses_more": 0,
+      "p": 0.5,
+      "wording": null
+    },
+    "key_deviation_predicts_lost": {
+      "auc": null,
+      "wording": "undefined, 2 of 21 lost",
+      "lost": 2,
+      "of": 21
+    }
+  },
+  "per_handoff_key": "n names, f full match, e every path, a only ambiguous matches, - none",
+  "per_handoff": [
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-13033_traj#80",
+      "instance": "astropy__astropy-13033",
+      "reuse_key_mean": 0.04264961959571868,
+      "gold": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "nfe",
+        "fresh": "nfe",
+        "reuse": "nfe",
+        "random": "-",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      },
+      "edited": {
+        "paths": 2,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "-",
+        "fresh": "nf",
+        "reuse": "-",
+        "random": "-",
+        "random_0.6": "-",
+        "random_0.3": "-",
+        "random_0.1": "nf"
+      }
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-14096_traj#60",
+      "instance": "astropy__astropy-14096",
+      "reuse_key_mean": 0.06834127637602307,
+      "gold": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "ne",
+        "fresh": "-",
+        "reuse": "-",
+        "random": "-",
+        "random_0.6": "-",
+        "random_0.3": "-",
+        "random_0.1": "-"
+      },
+      "edited": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "ne",
+        "fresh": "-",
+        "reuse": "-",
+        "random": "-",
+        "random_0.6": "-",
+        "random_0.3": "-",
+        "random_0.1": "-"
+      }
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-14182_traj#68",
+      "instance": "astropy__astropy-14182",
+      "reuse_key_mean": 0.11971168983052696,
+      "gold": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "nfe",
+        "fresh": "nfe",
+        "reuse": "nfe",
+        "random": "nfe",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      },
+      "edited": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "nfe",
+        "fresh": "nfe",
+        "reuse": "nfe",
+        "random": "nfe",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      }
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-14309_traj#46",
+      "instance": "astropy__astropy-14309",
+      "reuse_key_mean": 0.09516780345474929,
+      "gold": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "nfe",
+        "fresh": "nfe",
+        "reuse": "nfe",
+        "random": "-",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      },
+      "edited": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "nfe",
+        "fresh": "nfe",
+        "reuse": "nfe",
+        "random": "-",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      }
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-14508_traj#62",
+      "instance": "astropy__astropy-14508",
+      "reuse_key_mean": 0.07204146287205312,
+      "gold": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "nfe",
+        "fresh": "nfe",
+        "reuse": "nfe",
+        "random": "-",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      },
+      "edited": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "nfe",
+        "fresh": "nfe",
+        "reuse": "nfe",
+        "random": "-",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      }
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-14995_traj#54",
+      "instance": "astropy__astropy-14995",
+      "reuse_key_mean": 0.13151864088711648,
+      "gold": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "nfe",
+        "fresh": "nfe",
+        "reuse": "nfe",
+        "random": "-",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      },
+      "edited": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "nfe",
+        "fresh": "nfe",
+        "reuse": "nfe",
+        "random": "-",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      }
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-7166_traj#88",
+      "instance": "astropy__astropy-7166",
+      "reuse_key_mean": 0.18217327843887396,
+      "gold": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "nfe",
+        "fresh": "nfe",
+        "reuse": "nfe",
+        "random": "-",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      },
+      "edited": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "nfe",
+        "fresh": "nfe",
+        "reuse": "nfe",
+        "random": "-",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      }
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-7606_traj#88",
+      "instance": "astropy__astropy-7606",
+      "reuse_key_mean": 0.2219638486173955,
+      "gold": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 1,
+        "reference": "nfe",
+        "fresh": "nfe",
+        "reuse": "-",
+        "random": "-",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      },
+      "edited": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 1,
+        "reference": "nfe",
+        "fresh": "nfe",
+        "reuse": "-",
+        "random": "-",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      }
+    },
+    {
+      "handoff": "20241016_composio_swekit/django__django-10554_traj#66",
+      "instance": "django__django-10554",
+      "reuse_key_mean": 0.08858468004923149,
+      "gold": {
+        "paths": 2,
+        "answerable": true,
+        "base_names": 2,
+        "base_names_ambiguous": 1,
+        "reference": "-",
+        "fresh": "-",
+        "reuse": "-",
+        "random": "-",
+        "random_0.6": "-",
+        "random_0.3": "-",
+        "random_0.1": "-"
+      },
+      "edited": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "nfe",
+        "fresh": "nfe",
+        "reuse": "nfe",
+        "random": "-",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      }
+    },
+    {
+      "handoff": "20241016_composio_swekit/django__django-10880_traj#60",
+      "instance": "django__django-10880",
+      "reuse_key_mean": 0.06427258447429683,
+      "gold": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "nfe",
+        "fresh": "nfe",
+        "reuse": "nfe",
+        "random": "-",
+        "random_0.6": "ne",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      },
+      "edited": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "nfe",
+        "fresh": "nfe",
+        "reuse": "nfe",
+        "random": "-",
+        "random_0.6": "ne",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      }
+    },
+    {
+      "handoff": "20241016_composio_swekit/django__django-10999_traj#54",
+      "instance": "django__django-10999",
+      "reuse_key_mean": 0.2584188248959429,
+      "gold": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "nfe",
+        "fresh": "nfe",
+        "reuse": "ne",
+        "random": "-",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      },
+      "edited": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "nfe",
+        "fresh": "nfe",
+        "reuse": "ne",
+        "random": "-",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      }
+    },
+    {
+      "handoff": "20241016_composio_swekit/django__django-11066_traj#50",
+      "instance": "django__django-11066",
+      "reuse_key_mean": 0.09506454148755697,
+      "gold": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "nfe",
+        "fresh": "nfe",
+        "reuse": "nfe",
+        "random": "nfe",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      },
+      "edited": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "nfe",
+        "fresh": "nfe",
+        "reuse": "nfe",
+        "random": "nfe",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      }
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-13033_traj#60",
+      "instance": "astropy__astropy-13033",
+      "reuse_key_mean": 0.08428998837315442,
+      "gold": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "nfe",
+        "fresh": "nfe",
+        "reuse": "nfe",
+        "random": "-",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      },
+      "edited": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "nfe",
+        "fresh": "nfe",
+        "reuse": "nfe",
+        "random": "-",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      }
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-14096_traj#80",
+      "instance": "astropy__astropy-14096",
+      "reuse_key_mean": 0.1496285237261859,
+      "gold": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "ne",
+        "fresh": "ne",
+        "reuse": "-",
+        "random": "-",
+        "random_0.6": "-",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      },
+      "edited": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "ne",
+        "fresh": "ne",
+        "reuse": "-",
+        "random": "-",
+        "random_0.6": "-",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      }
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-14182_traj#78",
+      "instance": "astropy__astropy-14182",
+      "reuse_key_mean": 0.06114149499946033,
+      "gold": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "nfe",
+        "fresh": "-",
+        "reuse": "-",
+        "random": "nfe",
+        "random_0.6": "-",
+        "random_0.3": "-",
+        "random_0.1": "-"
+      },
+      "edited": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "nfe",
+        "fresh": "-",
+        "reuse": "-",
+        "random": "nfe",
+        "random_0.6": "-",
+        "random_0.3": "-",
+        "random_0.1": "-"
+      }
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-14309_traj#56",
+      "instance": "astropy__astropy-14309",
+      "reuse_key_mean": 0.05273913702674518,
+      "gold": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "nfe",
+        "fresh": "nfe",
+        "reuse": "nfe",
+        "random": "nfe",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      },
+      "edited": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "nfe",
+        "fresh": "nfe",
+        "reuse": "nfe",
+        "random": "nfe",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      }
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-14365_traj#119",
+      "instance": "astropy__astropy-14365",
+      "reuse_key_mean": 0.08292820660859873,
+      "gold": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "nfe",
+        "fresh": "nfe",
+        "reuse": "nfe",
+        "random": "-",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      },
+      "edited": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "nfe",
+        "fresh": "nfe",
+        "reuse": "nfe",
+        "random": "-",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      }
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-14508_traj#90",
+      "instance": "astropy__astropy-14508",
+      "reuse_key_mean": 0.0883754100951503,
+      "gold": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "nfe",
+        "fresh": "nfe",
+        "reuse": "nfe",
+        "random": "-",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      },
+      "edited": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "nfe",
+        "fresh": "nfe",
+        "reuse": "nfe",
+        "random": "-",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      }
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-14539_traj#96",
+      "instance": "astropy__astropy-14539",
+      "reuse_key_mean": 0.07007885787006721,
+      "gold": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 1,
+        "reference": "nfe",
+        "fresh": "nfe",
+        "reuse": "nfe",
+        "random": "-",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      },
+      "edited": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 1,
+        "reference": "nfe",
+        "fresh": "nfe",
+        "reuse": "nfe",
+        "random": "-",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      }
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-14995_traj#74",
+      "instance": "astropy__astropy-14995",
+      "reuse_key_mean": 0.0914457108107308,
+      "gold": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "ne",
+        "fresh": "nfe",
+        "reuse": "nfe",
+        "random": "-",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      },
+      "edited": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "ne",
+        "fresh": "nfe",
+        "reuse": "nfe",
+        "random": "-",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      }
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-7166_traj#66",
+      "instance": "astropy__astropy-7166",
+      "reuse_key_mean": 0.08102184058974228,
+      "gold": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "nfe",
+        "fresh": "-",
+        "reuse": "nfe",
+        "random": "-",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      },
+      "edited": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "nfe",
+        "fresh": "-",
+        "reuse": "nfe",
+        "random": "-",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      }
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-7336_traj#26",
+      "instance": "astropy__astropy-7336",
+      "reuse_key_mean": 0.04270211981385894,
+      "gold": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 1,
+        "reference": "nfe",
+        "fresh": "nfe",
+        "reuse": "nfe",
+        "random": "nfe",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      },
+      "edited": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 1,
+        "reference": "nfe",
+        "fresh": "nfe",
+        "reuse": "nfe",
+        "random": "nfe",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      }
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-7671_traj#76",
+      "instance": "astropy__astropy-7671",
+      "reuse_key_mean": 0.12477346201750947,
+      "gold": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "nfe",
+        "fresh": "nfe",
+        "reuse": "nfe",
+        "random": "-",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      },
+      "edited": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "nfe",
+        "fresh": "nfe",
+        "reuse": "nfe",
+        "random": "-",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      }
+    },
+    {
+      "handoff": "20241025_composio_swekit/django__django-10999_traj#64",
+      "instance": "django__django-10999",
+      "reuse_key_mean": 0.1137151092878542,
+      "gold": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "nfe",
+        "fresh": "nfe",
+        "reuse": "nfe",
+        "random": "-",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      },
+      "edited": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 0,
+        "reference": "nfe",
+        "fresh": "nfe",
+        "reuse": "nfe",
+        "random": "-",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      }
+    },
+    {
+      "handoff": "20241025_composio_swekit/django__django-11066_traj#36",
+      "instance": "django__django-11066",
+      "reuse_key_mean": 0.18810234609471344,
+      "gold": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 1,
+        "reference": "nfe",
+        "fresh": "nfe",
+        "reuse": "nfe",
+        "random": "-",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      },
+      "edited": {
+        "paths": 1,
+        "answerable": true,
+        "base_names": 1,
+        "base_names_ambiguous": 1,
+        "reference": "nfe",
+        "fresh": "nfe",
+        "reuse": "nfe",
+        "random": "-",
+        "random_0.6": "nfe",
+        "random_0.3": "nfe",
+        "random_0.1": "nfe"
+      }
+    }
+  ],
+  "arm_set": "two-arm-and-noise",
+  "identity": {
+    "config_sha256": "67e3288a1f3dd74cc9aca8425bf3be6a7b53cad9cef32c0d7fca994c023ec66e",
+    "manifest_sha256": "7fe1f94c4caba329bf22273e3b9322d41c57d2b279033ac175e8443f73390d34",
+    "reports_sha256": {
+      "out-native": "eea550a2f40fefb7fb329aaf84c2b8467541c0e9b85c215b50f2e16550da0a96",
+      "out-native-scaled": "eb25679ae3dc83265afe3e0d3ce65c7ae1ba79fc766dac32df73777a1725d49b"
+    },
+    "reader": {
+      "model": "Qwen/Qwen3-4B",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+    },
+    "trajectories": {
+      "list_sha256": "2dd9019d8006a4afd634e1de0f98422870a21c3584b233ce8dafb72cada7577a",
+      "files": {
+        "20241016_composio_swekit/astropy__astropy-12907_traj.json": "d9ddb8aef6ca175265edb75c38442d0964a62558dd838c5cfd217d41a352e94f",
+        "20241016_composio_swekit/astropy__astropy-13033_traj.json": "fc8450b4654566548fc6286e1bda87a570e1d84ca73537b75bf6575d84e7b6f0",
+        "20241016_composio_swekit/astropy__astropy-13236_traj.json": "894d71358b803ba3d168a07eca6955e4c180ea6d3d518b61dee0e8c330a824e9",
+        "20241016_composio_swekit/astropy__astropy-13398_traj.json": "c77fdf08418d454fe886e3c4b3b026ab31b1bebbc6e1bd88113d2bcd124925ed",
+        "20241016_composio_swekit/astropy__astropy-13453_traj.json": "7fffd069235593f8380bef631b2e16aba440bc6baf1fa909afb3f51ebb3ff33c",
+        "20241016_composio_swekit/astropy__astropy-13579_traj.json": "4295a363d91803fbf31ad8727c2502aba00dfd147d3ea5d1941c7228f0741dee",
+        "20241016_composio_swekit/astropy__astropy-13977_traj.json": "800519a3239f6e6fff1b8ef53e0cade9efce60bb6c4756ca40a358fdadf6e543",
+        "20241016_composio_swekit/astropy__astropy-14096_traj.json": "1c73a6421a65a14e0d0ccdf3fa1afedbd4fa01f9be361c62f52dfab872055778",
+        "20241016_composio_swekit/astropy__astropy-14182_traj.json": "960c3529a86bd3fa4ce8f26c0ca60964ebfe253fe26733c020ae92a8953b6842",
+        "20241016_composio_swekit/astropy__astropy-14309_traj.json": "6a6d550bee13adf54a830c40a1a7b642a666647e8bd225f5cd4582a6f6c2668d",
+        "20241016_composio_swekit/astropy__astropy-14365_traj.json": "db90b1e5d7a3c433c7b0e3fe0b7663984a26eb0ab24b777c52ccc0d85f010b68",
+        "20241016_composio_swekit/astropy__astropy-14369_traj.json": "9a5e7d3e0bbd30f6f560e3c6a649c626fe4fa69c29e3814a57c2e2965d2b0c89",
+        "20241016_composio_swekit/astropy__astropy-14508_traj.json": "1766d33b8cb9defe0727505fe96992782cee384d5723105c283286a6e94afc42",
+        "20241016_composio_swekit/astropy__astropy-14539_traj.json": "daf021878e90087e1270451f841cd33e2ede7c189ddb5f47f9404a12a00e59fb",
+        "20241016_composio_swekit/astropy__astropy-14598_traj.json": "6973d0370422fbf1991f8d18b6cd2015bff8406c40aa7ba42782bc118ee0f056",
+        "20241016_composio_swekit/astropy__astropy-14995_traj.json": "580bc7dd8348b20344d7768f5972f252a734e3a38d82581201cdaa033a6d6514",
+        "20241016_composio_swekit/astropy__astropy-7166_traj.json": "5ac473036f6022202461ec69440702346c77da3b9e7bd876f384806c993837f6",
+        "20241016_composio_swekit/astropy__astropy-7336_traj.json": "87d7bf19d46ea27e0f2c92044d667670db6b3a660f8966f0a7582b9265a6cde9",
+        "20241016_composio_swekit/astropy__astropy-7606_traj.json": "292969fd56e149eee93f1ffd6c15f37d751c7aeb6c397e9557b631de6909e550",
+        "20241016_composio_swekit/astropy__astropy-7671_traj.json": "f7d27f86f5e8cb12eda7436f7ff517d5527daf340abc97237ed4be2fc2abe8dd",
+        "20241016_composio_swekit/astropy__astropy-8707_traj.json": "b7c574da7ffe0dd1c7517a41293141fef6eb71185f977cd6909b18e6c5385f6f",
+        "20241016_composio_swekit/astropy__astropy-8872_traj.json": "2948e47e325c63d6267374fbf05c1e61faa55ffa03d00452aa704773b637f976",
+        "20241016_composio_swekit/django__django-10097_traj.json": "51fa9f20a9f03ff6cac79e058e651382febc6ccc47f9876aedf2c9bf8162e87a",
+        "20241016_composio_swekit/django__django-10554_traj.json": "626effc326cd0bc5e0cde5a365718ddafb099b59b36e781b650afa1b718f874f",
+        "20241016_composio_swekit/django__django-10880_traj.json": "f6f1f2379afb5894dc68e63416fffe50d484925be9130d9db8cb456340d62b8c",
+        "20241016_composio_swekit/django__django-10914_traj.json": "a7079f20aa4bc84f1b92ce858f6d908d7c7af17243c88dfe2137e312bf02cbac",
+        "20241016_composio_swekit/django__django-10973_traj.json": "b52483ff04e2b5d5a5c5572c3dd059e0b40052643446967b3a987e72061acff4",
+        "20241016_composio_swekit/django__django-10999_traj.json": "4ce27913c27a495263bc725dd5a1a4a236a677c9c549b5f9c3d0170573e32e79",
+        "20241016_composio_swekit/django__django-11066_traj.json": "d72c938db4f02d88419d28923359e34ea73d27e8cf5e49afaab427fbeaecf2dc",
+        "20241016_composio_swekit/django__django-11087_traj.json": "315a60c1de09ada610eeeecb5c08f096ef544ca3457419636c7f2e24a1edae23",
+        "20241025_composio_swekit/astropy__astropy-12907_traj.json": "e4ea2618ff245d5ab159c086a72d3ef7d2dc095064e74d86b196711af20ccb36",
+        "20241025_composio_swekit/astropy__astropy-13033_traj.json": "70b294f51c3b7f64821020988c1d0f1b61d6882fefea5acf7982d246e3dd6fe0",
+        "20241025_composio_swekit/astropy__astropy-13236_traj.json": "2acf9ed54b99a7b486b7fcb898371bee58b3fc5b46c49ddb099cce4891526e9f",
+        "20241025_composio_swekit/astropy__astropy-13398_traj.json": "82bd12d973779630d879aa87e4aed8c42e50f1c8c471806cabe96a1e9f772d49",
+        "20241025_composio_swekit/astropy__astropy-13453_traj.json": "e9490edfae9a347224471709ffa521c03c301a63b540274efdc399973cba15dc",
+        "20241025_composio_swekit/astropy__astropy-13579_traj.json": "f5412b64b825934522773bef02ad478d9b9621fc646ba6ce70a3e14a9d2f7ae5",
+        "20241025_composio_swekit/astropy__astropy-13977_traj.json": "4409ef334c52f1c2a606a1e63a350e9989e49b6100d1ff5cfdd92fc8aa97485b",
+        "20241025_composio_swekit/astropy__astropy-14096_traj.json": "f569c6fa8b142397ff28598964b115a6392508bafafe83fde2c24b0a2c675f26",
+        "20241025_composio_swekit/astropy__astropy-14182_traj.json": "3b3909065dbadcfcba992fff4bd9daf3c1051a83bd49e2ded46f9c75b6a1e506",
+        "20241025_composio_swekit/astropy__astropy-14309_traj.json": "b9e0ef70c8e0f7f135bdf1accf2bc39787fd6ab3c70f1dbe4c9c4c7427f50595",
+        "20241025_composio_swekit/astropy__astropy-14365_traj.json": "62c3c3c8988b7a7da7acf1a20acf1917b92d23d9a5dbfb98c3aa9567363751a6",
+        "20241025_composio_swekit/astropy__astropy-14369_traj.json": "830e99698cedd06d682f864ccdd6b0f86f541502a4742b20b181df8eaa0246ab",
+        "20241025_composio_swekit/astropy__astropy-14508_traj.json": "9af87ee33fe5d40f24bb8c43cf307ff3d2c53879899b142d038d478ed0260249",
+        "20241025_composio_swekit/astropy__astropy-14539_traj.json": "8a20bb2fb68c66e2f01c8eb77fb9944a6617bbd46456218cdd000a066fdb0c5e",
+        "20241025_composio_swekit/astropy__astropy-14598_traj.json": "6d889de9d7a2666f7249be2ab4f1ca60be44c5136c231e3b048e454ff4949e79",
+        "20241025_composio_swekit/astropy__astropy-14995_traj.json": "f40df6162efcd850ee0ade58b120b1dbd256386c208dda30edd2d17c1be7c47f",
+        "20241025_composio_swekit/astropy__astropy-7166_traj.json": "159030b31495c4edb819484d1ade07952c73171e454a11ab9a2b6e39c17ccf90",
+        "20241025_composio_swekit/astropy__astropy-7336_traj.json": "5da02e0b72bf6f117966ddafbfc47c08d3e451853d0c86e93344f1f693357229",
+        "20241025_composio_swekit/astropy__astropy-7671_traj.json": "fae73cce9ebb773d811f06a1eb285878f56e19e68e32fd5bfb84086ef8cb9dc1",
+        "20241025_composio_swekit/astropy__astropy-8707_traj.json": "c81ae680dec008dac809e1299bd467fbc6f0f796f517ff11f0be79e3d0087b4f",
+        "20241025_composio_swekit/astropy__astropy-8872_traj.json": "6ad1dcf7a9358f9482cb032848b5dc47902b0d960d82356afcb69576d5bf6f42",
+        "20241025_composio_swekit/django__django-10097_traj.json": "b62d8aa1a14dfd3e3c3acd50119f227235b56b3f9b4103ca0e2d54812c743561",
+        "20241025_composio_swekit/django__django-10554_traj.json": "e0f4347359b518967cc904a2bc63babd531bed77a72dfa7bf1307e0e1983b2c5",
+        "20241025_composio_swekit/django__django-10880_traj.json": "5c894627c40f300211bfee18e0e9e92d1512b22fdffb74965c9bd6c7b1a77315",
+        "20241025_composio_swekit/django__django-10914_traj.json": "1eac89d172ca89d747e2a4f664a60772dc9badc57b9e5976ab10310b708cb129",
+        "20241025_composio_swekit/django__django-10973_traj.json": "318a3e91848723ac60f049d98f8d7921af522fd534b5773a625fb6d3ca59afb8",
+        "20241025_composio_swekit/django__django-10999_traj.json": "a1e8281d4b3b88c0e1cda1dbaabdd4f7523cc1dbe76d49bb796666d7d4f380ec",
+        "20241025_composio_swekit/django__django-11066_traj.json": "7dfd27a274e5b1c1023157335070e5a161b14368b55e3420cdd1ea871cbcee45",
+        "20241025_composio_swekit/django__django-11087_traj.json": "2ff23065e72a5180c7731e23aa050c359362e89467cfebeac4da63ec28d2a09f",
+        "20241025_composio_swekit/django__django-11095_traj.json": "6ff27540e6bcd6ea797ec69b881c6adf896337c706603e3521cc069e46bbf5f2"
+      }
+    },
+    "tokenizers": "0.23.3",
+    "transformers": "5.17.0"
+  }
+}

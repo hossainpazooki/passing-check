@@ -1,0 +1,112 @@
+{
+  "cell": "long",
+  "handoffs": 35,
+  "pairing": {
+    "identical": true,
+    "arrays": [
+      "sender",
+      "receiver",
+      "pairs",
+      "continuation"
+    ],
+    "values_compared": 2983461,
+    "also_equal": [
+      "template_head",
+      "template_tail",
+      "stop_ids"
+    ],
+    "readers": [
+      {
+        "model": "Qwen/Qwen3-1.7B",
+        "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+      },
+      {
+        "model": "Qwen/Qwen3-4B",
+        "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+      }
+    ],
+    "manifests_sha256": [
+      "30f8651e62c5de6073be9b46f2d074cf86fc26435f736969b832db2dacd16173",
+      "ba407e02cea5d9196d964ea6ba2f896fa481d81b63c6de4870620ffa0f8f8067"
+    ]
+  },
+  "readings": {
+    "ratio": {
+      "first": 37.39977262503556,
+      "second": 17.265860137420656,
+      "at_least": 10.0,
+      "word": "repeats"
+    },
+    "ordering": {
+      "first": "does not order",
+      "second": "does not order",
+      "word": "repeats"
+    },
+    "ruler": {
+      "first": [
+        "0.3 to 0.6"
+      ],
+      "second": [
+        "0.6 to 1"
+      ],
+      "word": "does not repeat"
+    },
+    "halves": {
+      "first": "split",
+      "second": "split",
+      "word": "repeats"
+    }
+  },
+  "reuse_median_kl": {
+    "first": 0.2970335143468575,
+    "second": 0.14606529095637724,
+    "second_over_first": 0.49174683630417265
+  },
+  "values_kl_over_reuse": {
+    "first": 0.8816353511125009,
+    "second": 1.1018193359528021
+  },
+  "paired": {
+    "reuse_mean_kl": {
+      "spearman": 0.42605042016806727,
+      "interval": {
+        "low": 0.07594936708860758,
+        "high": 0.6876142274708281,
+        "defined": 2000,
+        "reps": 2000
+      },
+      "reading": "orders weakly",
+      "median_ratio_second_over_first": 0.4999853132061389
+    },
+    "reuse_key_mean": {
+      "spearman": 0.9775910364145659,
+      "interval": {
+        "low": 0.9366999577999718,
+        "high": 0.991002389990159,
+        "defined": 2000,
+        "reps": 2000
+      },
+      "reading": "orders",
+      "median_ratio_second_over_first": 1.1861911627947912
+    }
+  },
+  "identity": {
+    "config_sha256": "5769bf9f2b116653b38b8e94bc40e89792304ffa20a27c2156d2d7b3cc6a59a1",
+    "summaries_sha256": {
+      "first": "74b970e0e2d6ef5b5c15390e335618cf87af199fe55c5a6fcecc3cfdeb66270e",
+      "second": "73c0fb3d43a57688891c129b473b65c32e956304197349f8be430662bd97ccf1",
+      "first_scaled": "7263612bf3611aa304417cd206d07b4b2032b2146a5712be95ce295d89f7fd46",
+      "second_scaled": "599b3fff3b4c72f912577d91e6223d60b65cd0cb688db8f405466d4b95ebfe82",
+      "first_halves": "4bbe466b974528038586a217eb552cbd4b8c4ad6c83bb89e466d2b91b4c93632",
+      "second_halves": "2354455a0fac9bcec6642cb7a95d35985f8775cb4c5cc2c81d2603e315d62b4c"
+    },
+    "reports_sha256": {
+      "first": "f2c7a57f6dba377cd43c0821a9f3c1d920239267a3e26d4dc5dcf6eb8aa8879a",
+      "second": "d5baec776f4cac568e9234a1f98af2b32555b8ca03ffd182f916f0f5e4268995",
+      "first_scaled": "be29dc4c6731b96242cbabdec5e2fc8f1b044058d81722c076fc07f70c7ebefe",
+      "second_scaled": "63a43feaee3ac4490ba62a38d8348e7a5e1f0b3a831df7b5a2e73912fed161dc",
+      "first_halves": "bce3a4f98e18a4e47246935b91a4440b1e87e14ec31a729ff20b66242193963d",
+      "second_halves": "0084b88199494285e43a68e508a31b0de5555386eadb9e1227f277260462bee1"
+    }
+  }
+}

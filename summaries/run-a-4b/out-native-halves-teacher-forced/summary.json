@@ -1,0 +1,2029 @@
+{
+  "cell": "native",
+  "pass": "halves",
+  "arms": [
+    "keys",
+    "values"
+  ],
+  "decoded": false,
+  "complete": true,
+  "failed": null,
+  "scored": 25,
+  "registered": 25,
+  "names_reported": true,
+  "fresh_degenerate": [],
+  "checked_against_main": true,
+  "controls": {
+    "fresh_repeat": {
+      "max_logit_error": 0.0,
+      "decode_identical": true
+    },
+    "prefix_copy": {
+      "max_logit_error": 0.00016069412231445312,
+      "tokens": 128
+    },
+    "layer0_reuse_key": 3.55114917896683e-11,
+    "halves": {
+      "keys_key_is_reuse": true,
+      "keys_value_max": 0.0,
+      "values_key_max": 0.0,
+      "values_value_is_reuse": true
+    }
+  },
+  "fresh": {
+    "entropy": {
+      "n": 25,
+      "median": 0.2135595504187709,
+      "p10": 0.1615289795812907,
+      "p90": 0.2754909247880266
+    },
+    "first_entropy": {
+      "n": 25,
+      "median": 1.6382571516394487e-07,
+      "p10": 2.0760012574127227e-09,
+      "p90": 0.00021122995682310003
+    },
+    "rest_entropy": {
+      "n": 25,
+      "median": 0.2143970379490236,
+      "p10": 0.16216154417930112,
+      "p90": 0.27657121828102016
+    },
+    "top_prob": {
+      "n": 25,
+      "median": 0.9208111691981588,
+      "p10": 0.8951152022506724,
+      "p90": 0.9379287778420813
+    },
+    "first_top_prob": {
+      "n": 25,
+      "median": 0.9999999918919742,
+      "p10": 0.9999834818573756,
+      "p90": 0.9999999999171052
+    },
+    "rest_top_prob": {
+      "n": 25,
+      "median": 0.9205006248090605,
+      "p10": 0.8947038935015367,
+      "p90": 0.9376853615027793
+    },
+    "ended_within_decode": 25
+  },
+  "reuse_again": {
+    "key_mean": {
+      "n": 25,
+      "median": 0.08858468004923149,
+      "p10": 0.05273913702674518,
+      "p90": 0.18810234609471344
+    },
+    "value_mean": {
+      "n": 25,
+      "median": 0.10567449719909056,
+      "p10": 0.06066590345688415,
+      "p90": 0.22945816830295573
+    },
+    "mean_kl": {
+      "n": 25,
+      "median": 0.13261969506453203,
+      "p10": 0.07796572856397768,
+      "p90": 0.19777366459106382
+    },
+    "first_kl": {
+      "n": 25,
+      "median": 0.015206697031801898,
+      "p10": 0.00013317823569668647,
+      "p90": 7.9908023312919205
+    },
+    "rest_kl": {
+      "n": 25,
+      "median": 0.12823945214066887,
+      "p10": 0.07817978709284648,
+      "p90": 0.19854817799550897
+    },
+    "first_token_agrees": 19
+  },
+  "table": {
+    "keys": {
+      "key_mean": {
+        "n": 25,
+        "median": 0.08858468004923149,
+        "p10": 0.05273913702674518,
+        "p90": 0.18810234609471344
+      },
+      "key_p90": {
+        "n": 25,
+        "median": 0.23773017544506234,
+        "p10": 0.11978957558229429,
+        "p90": 0.4383986248141611
+      },
+      "key_max": {
+        "n": 25,
+        "median": 1.940806887594337,
+        "p10": 1.622382457986616,
+        "p90": 2.153945144877684
+      },
+      "value_mean": {
+        "n": 25,
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 0.0
+      },
+      "mean_kl": {
+        "n": 25,
+        "median": 0.12033497134938025,
+        "p10": 0.051503903388875026,
+        "p90": 0.24584912314121288
+      },
+      "first_kl": {
+        "n": 25,
+        "median": 0.0006993239232237378,
+        "p10": 1.9128988190698925e-06,
+        "p90": 0.6789639741987052
+      },
+      "rest_kl": {
+        "n": 25,
+        "median": 0.12080621332486217,
+        "p10": 0.047652511356924936,
+        "p90": 0.2468132298480458
+      },
+      "top1_agreement": {
+        "n": 25,
+        "median": 0.93359375,
+        "p10": 0.90625,
+        "p90": 0.96875
+      },
+      "kl_over_reuse": {
+        "n": 25,
+        "median": 0.8123299143474009,
+        "p10": 0.4498834771920209,
+        "p90": 1.3175947340417342
+      },
+      "first_token_agrees": 23
+    },
+    "values": {
+      "key_mean": {
+        "n": 25,
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 0.0
+      },
+      "key_p90": {
+        "n": 25,
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 0.0
+      },
+      "key_max": {
+        "n": 25,
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 0.0
+      },
+      "value_mean": {
+        "n": 25,
+        "median": 0.10567449719909056,
+        "p10": 0.06066590345688415,
+        "p90": 0.22945816830295573
+      },
+      "mean_kl": {
+        "n": 25,
+        "median": 0.15733453146159132,
+        "p10": 0.0850813069167147,
+        "p90": 0.212527924304928
+      },
+      "first_kl": {
+        "n": 25,
+        "median": 0.0508261927210942,
+        "p10": 7.973178152583298e-09,
+        "p90": 11.994430211157752
+      },
+      "rest_kl": {
+        "n": 25,
+        "median": 0.13956558192673152,
+        "p10": 0.07937664683003963,
+        "p90": 0.21099674643916097
+      },
+      "top1_agreement": {
+        "n": 25,
+        "median": 0.91796875,
+        "p10": 0.8984375,
+        "p90": 0.953125
+      },
+      "kl_over_reuse": {
+        "n": 25,
+        "median": 1.0968726339427801,
+        "p10": 0.7329120085125971,
+        "p90": 1.3995007293749953
+      },
+      "first_token_agrees": 17
+    }
+  },
+  "shares": {
+    "all": {
+      "keys": {
+        "n": 25,
+        "median": 0.6678821031933799,
+        "p10": 0.44685344163063456,
+        "p90": 0.8319227698298093
+      },
+      "values": {
+        "n": 25,
+        "median": 0.7712003401858931,
+        "p10": 0.5670115083811662,
+        "p90": 1.033604976691973
+      },
+      "together": {
+        "n": 25,
+        "median": -0.47732533738685445,
+        "p10": -0.7207074819462517,
+        "p90": -0.047382805122859084
+      },
+      "wording": "the values carry it"
+    },
+    "first": {
+      "keys": {
+        "n": 25,
+        "median": 0.8214000953783837,
+        "p10": 0.3761440335623596,
+        "p90": 1.1700800745228486
+      },
+      "values": {
+        "n": 25,
+        "median": 1.2620916284512798,
+        "p10": -0.04682691906997377,
+        "p90": 1.7868675206548035
+      },
+      "together": {
+        "n": 25,
+        "median": -0.8390545406950712,
+        "p10": -1.608886583778009,
+        "p90": 0.15195085642078743
+      },
+      "wording": "each alone carries it"
+    },
+    "rest": {
+      "keys": {
+        "n": 25,
+        "median": 0.6678821058789123,
+        "p10": 0.446852677202493,
+        "p90": 0.8319282518663488
+      },
+      "values": {
+        "n": 25,
+        "median": 0.771197570717161,
+        "p10": 0.5670113023130877,
+        "p90": 1.0336163369735831
+      },
+      "together": {
+        "n": 25,
+        "median": -0.47732533738236316,
+        "p10": -0.7207074828499352,
+        "p90": -0.04738257764243392
+      },
+      "wording": "the values carry it"
+    }
+  },
+  "variance_over_twice_kl": {
+    "n": 25,
+    "median": 0.6714598642471876,
+    "p10": 0.4805838405294521,
+    "p90": 0.9711917234048607
+  },
+  "value_deviation_orders_kl": {
+    "spearman": 0.2676923076923077,
+    "interval": {
+      "low": -0.10835913312693497,
+      "high": 0.5896445131375581,
+      "defined": 2000,
+      "reps": 2000
+    },
+    "reading": "does not order"
+  },
+  "handoffs": [
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-14539_traj#96",
+      "matched": 8564,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 2.0322486702354223,
+      "fresh": {
+        "decode_tokens": 265,
+        "ended": true,
+        "distinct_words": 115,
+        "names": 5,
+        "grounding": 1.0,
+        "entropy": 0.21942100838249454,
+        "first_entropy": 1.1540259624553967e-07,
+        "rest_entropy": 0.2202814824726118,
+        "top_prob": 0.9163344829750417,
+        "first_top_prob": 0.9999999944467077,
+        "rest_top_prob": 0.9160063829300549
+      },
+      "keys": {
+        "key_mean": 0.07007885787006721,
+        "key_p90": 0.18769014108386967,
+        "key_max": 1.8342642159163742,
+        "mean_kl": 0.08049930333505814,
+        "top1_agreement": 0.93359375,
+        "first_kl": 0.00010830763086176908,
+        "rest_kl": 0.08081456214174126,
+        "first_agrees": true,
+        "value_mean": 0.0,
+        "kl_over_reuse": 0.48116198329663235
+      },
+      "values": {
+        "key_mean": 0.0,
+        "key_p90": 0.0,
+        "key_max": 0.0,
+        "mean_kl": 0.11797268525356075,
+        "top1_agreement": 0.96484375,
+        "first_kl": 0.008079615493450371,
+        "rest_kl": 0.1184036384683063,
+        "first_agrees": true,
+        "value_mean": 0.0822497717371568,
+        "kl_over_reuse": 0.7051486020340684
+      },
+      "reuse_again": {
+        "mean_kl": 0.16730187780739733,
+        "first_kl": 10.490360681469218,
+        "rest_kl": 0.12681929426362548,
+        "first_agrees": false,
+        "key_mean": 0.07007885787006721,
+        "value_mean": 0.0822497717371568
+      },
+      "shares": {
+        "all": {
+          "keys": 0.8198194367759482,
+          "values": 0.7169537769388252,
+          "together": -0.5367732137147734
+        },
+        "first": {
+          "keys": 0.3597157367114844,
+          "values": 0.4883334068677282,
+          "together": 0.15195085642078743
+        },
+        "rest": {
+          "keys": 0.8198194797425946,
+          "values": 0.7169537982884701,
+          "together": -0.5367732780310647
+        }
+      },
+      "variance_over_twice_kl": 0.4805838405294521
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-13033_traj#80",
+      "matched": 8098,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 2.0339846770281396,
+      "fresh": {
+        "decode_tokens": 225,
+        "ended": true,
+        "distinct_words": 83,
+        "names": 5,
+        "grounding": 1.0,
+        "entropy": 0.20153611813334493,
+        "first_entropy": 0.00021122995682310003,
+        "rest_entropy": 0.20232562749874305,
+        "top_prob": 0.9267162976898926,
+        "first_top_prob": 0.9999834818573756,
+        "rest_top_prob": 0.9264289753990397
+      },
+      "keys": {
+        "key_mean": 0.04264961959571868,
+        "key_p90": 0.09197367028280061,
+        "key_max": 2.2893227811175922,
+        "mean_kl": 0.09814620460089607,
+        "top1_agreement": 0.9375,
+        "first_kl": 3.5587986821614783,
+        "rest_kl": 0.08457501841438399,
+        "first_agrees": false,
+        "value_mean": 0.0,
+        "kl_over_reuse": 0.8123299143474009
+      },
+      "values": {
+        "key_mean": 0.0,
+        "key_p90": 0.0,
+        "key_max": 0.0,
+        "mean_kl": 0.16908854702795056,
+        "top1_agreement": 0.921875,
+        "first_kl": 11.994430211157752,
+        "rest_kl": 0.12271465814901018,
+        "first_agrees": false,
+        "value_mean": 0.051117162359659025,
+        "kl_over_reuse": 1.3995007293749953
+      },
+      "reuse_again": {
+        "mean_kl": 0.1208206208677462,
+        "first_kl": 0.015206697031801898,
+        "rest_kl": 0.12123479311808323,
+        "first_agrees": true,
+        "key_mean": 0.04264961959571868,
+        "value_mean": 0.051117162359659025
+      },
+      "shares": {
+        "all": {
+          "keys": 0.8274523814558101,
+          "values": 0.7772576571152904,
+          "together": -0.6047100385711005
+        },
+        "first": {
+          "keys": 2.159286652904097,
+          "values": 3.4547171382138617,
+          "together": -4.614003791117959
+        },
+        "rest": {
+          "keys": 0.8274369757229442,
+          "values": 0.7772266861255736,
+          "together": -0.6046636618485177
+        }
+      },
+      "variance_over_twice_kl": 0.7837562900193866
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-14096_traj#60",
+      "matched": 7290,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 1.954408345199225,
+      "fresh": {
+        "decode_tokens": 223,
+        "ended": true,
+        "distinct_words": 91,
+        "names": 2,
+        "grounding": 1.0,
+        "entropy": 0.23222352525935472,
+        "first_entropy": 2.955710697097067e-05,
+        "rest_entropy": 0.23313408984034442,
+        "top_prob": 0.9102893427762073,
+        "first_top_prob": 0.9999980569662572,
+        "rest_top_prob": 0.9099375438970306
+      },
+      "keys": {
+        "key_mean": 0.06834127637602307,
+        "key_p90": 0.2339544000118641,
+        "key_max": 2.0135527989832145,
+        "mean_kl": 0.13969260696456948,
+        "top1_agreement": 0.9140625,
+        "first_kl": 0.005419170901598076,
+        "rest_kl": 0.14021916945893403,
+        "first_agrees": true,
+        "value_mean": 0.0,
+        "kl_over_reuse": 1.3175947340417342
+      },
+      "values": {
+        "key_mean": 0.0,
+        "key_p90": 0.0,
+        "key_max": 0.0,
+        "mean_kl": 0.11575687923137723,
+        "top1_agreement": 0.91796875,
+        "first_kl": 4.636701350018911,
+        "rest_kl": 0.09802768522828886,
+        "first_agrees": false,
+        "value_mean": 0.08293366709980189,
+        "kl_over_reuse": 1.0918305400589434
+      },
+      "reuse_again": {
+        "mean_kl": 0.10602092081535655,
+        "first_kl": 3.1281450919474616,
+        "rest_kl": 0.0941694534775836,
+        "first_agrees": false,
+        "key_mean": 0.06834127637602307,
+        "value_mean": 0.08293366709980189
+      },
+      "shares": {
+        "all": {
+          "keys": 0.6576088240525281,
+          "values": 0.7712003401858931,
+          "together": -0.4288091642384212
+        },
+        "first": {
+          "keys": 0.6252232363966289,
+          "values": 1.1989045093718507,
+          "together": -0.8241277457684796
+        },
+        "rest": {
+          "keys": 0.6576090337555867,
+          "values": 0.771197570717161,
+          "together": -0.42880660447274765
+        }
+      },
+      "variance_over_twice_kl": 0.5223201744744154
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-14182_traj#68",
+      "matched": 4253,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 2.0475163836404136,
+      "fresh": {
+        "decode_tokens": 238,
+        "ended": true,
+        "distinct_words": 72,
+        "names": 6,
+        "grounding": 1.0,
+        "entropy": 0.2135595504187709,
+        "first_entropy": 2.302043240889609e-07,
+        "rest_entropy": 0.2143970379490236,
+        "top_prob": 0.9208111691981588,
+        "first_top_prob": 0.999999988418199,
+        "rest_top_prob": 0.9205006248090605
+      },
+      "keys": {
+        "key_mean": 0.11971168983052696,
+        "key_p90": 0.2848724665642378,
+        "key_max": 1.622382457986616,
+        "mean_kl": 0.1354746747623841,
+        "top1_agreement": 0.9453125,
+        "first_kl": 0.006807185143813064,
+        "rest_kl": 0.13597925315304515,
+        "first_agrees": true,
+        "value_mean": 0.0,
+        "kl_over_reuse": 0.6991950061393043
+      },
+      "values": {
+        "key_mean": 0.0,
+        "key_p90": 0.0,
+        "key_max": 0.0,
+        "mean_kl": 0.212527924304928,
+        "top1_agreement": 0.8984375,
+        "first_kl": 0.6029782800755247,
+        "rest_kl": 0.21099674643916097,
+        "first_agrees": true,
+        "value_mean": 0.14047248407880245,
+        "kl_over_reuse": 1.0968726339427801
+      },
+      "reuse_again": {
+        "mean_kl": 0.19375806974140883,
+        "first_kl": 0.06796337281420792,
+        "rest_kl": 0.19425138227837824,
+        "first_agrees": true,
+        "key_mean": 0.11971168983052696,
+        "value_mean": 0.14047248407880245
+      },
+      "shares": {
+        "all": {
+          "keys": 0.3974064282152598,
+          "values": 0.823347493070752,
+          "together": -0.2207539212860118
+        },
+        "first": {
+          "keys": 0.9586252874322433,
+          "values": 1.3118919788204544,
+          "together": -1.2705172662526976
+        },
+        "rest": {
+          "keys": 0.39740641024605305,
+          "values": 0.8233474774284463,
+          "together": -0.22075388767449933
+        }
+      },
+      "variance_over_twice_kl": 0.6714598642471876
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-14309_traj#46",
+      "matched": 5127,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 1.9813377229180142,
+      "fresh": {
+        "decode_tokens": 244,
+        "ended": true,
+        "distinct_words": 81,
+        "names": 5,
+        "grounding": 1.0,
+        "entropy": 0.2207982775473724,
+        "first_entropy": 4.397495248421463e-05,
+        "rest_entropy": 0.22166398069480334,
+        "top_prob": 0.9179334698527142,
+        "first_top_prob": 0.9999968519307668,
+        "rest_top_prob": 0.9176116526680943
+      },
+      "keys": {
+        "key_mean": 0.09516780345474929,
+        "key_p90": 0.2544030049951085,
+        "key_max": 1.8482788589583512,
+        "mean_kl": 0.06906868344159217,
+        "top1_agreement": 0.96875,
+        "first_kl": 0.012324642322505769,
+        "rest_kl": 0.06929120909303958,
+        "first_agrees": true,
+        "value_mean": 0.0,
+        "kl_over_reuse": 0.5331205220688416
+      },
+      "values": {
+        "key_mean": 0.0,
+        "key_p90": 0.0,
+        "key_max": 0.0,
+        "mean_kl": 0.0850813069167147,
+        "top1_agreement": 0.9609375,
+        "first_kl": 0.13579054933667786,
+        "rest_kl": 0.08488244714251876,
+        "first_agrees": true,
+        "value_mean": 0.11132867446500445,
+        "kl_over_reuse": 0.6567171763176246
+      },
+      "reuse_again": {
+        "mean_kl": 0.12955547682456944,
+        "first_kl": 0.005959408619536646,
+        "rest_kl": 0.13004016728811854,
+        "first_agrees": true,
+        "key_mean": 0.09516780345474929,
+        "value_mean": 0.11132867446500445
+      },
+      "shares": {
+        "all": {
+          "keys": 0.774663003027548,
+          "values": 0.6512733716199884,
+          "together": -0.4259363746475364
+        },
+        "first": {
+          "keys": 1.0885538213309494,
+          "values": 1.370833914222581,
+          "together": -1.4593877355535303
+        },
+        "rest": {
+          "keys": 0.7746618374918753,
+          "values": 0.6512706997562954,
+          "together": -0.4259325372481707
+        }
+      },
+      "variance_over_twice_kl": 0.7259273592332953
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-14508_traj#62",
+      "matched": 7968,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 1.9918679032804791,
+      "fresh": {
+        "decode_tokens": 290,
+        "ended": true,
+        "distinct_words": 127,
+        "names": 3,
+        "grounding": 1.0,
+        "entropy": 0.3099728653514966,
+        "first_entropy": 0.0002462600324015671,
+        "rest_entropy": 0.3111874794900028,
+        "top_prob": 0.8825406697844566,
+        "first_top_prob": 0.9999803095743351,
+        "rest_top_prob": 0.8820801221774375
+      },
+      "keys": {
+        "key_mean": 0.07204146287205312,
+        "key_p90": 0.18298483687425302,
+        "key_max": 2.1164714510050393,
+        "mean_kl": 0.058096817947929744,
+        "top1_agreement": 0.9296875,
+        "first_kl": 0.00415478208227314,
+        "rest_kl": 0.05830835534348133,
+        "first_agrees": true,
+        "value_mean": 0.0,
+        "kl_over_reuse": 0.6483152632127095
+      },
+      "values": {
+        "key_mean": 0.0,
+        "key_p90": 0.0,
+        "key_max": 0.0,
+        "mean_kl": 0.09106370901057087,
+        "top1_agreement": 0.90625,
+        "first_kl": 0.0508261927210942,
+        "rest_kl": 0.09122150319209824,
+        "first_agrees": true,
+        "value_mean": 0.08820019413199034,
+        "kl_over_reuse": 1.016200104612057
+      },
+      "reuse_again": {
+        "mean_kl": 0.08961198547143942,
+        "first_kl": 0.0011023134217970677,
+        "rest_kl": 0.08995908222457527,
+        "first_agrees": true,
+        "key_mean": 0.07204146287205312,
+        "value_mean": 0.08820019413199034
+      },
+      "shares": {
+        "all": {
+          "keys": 0.44685344163063456,
+          "values": 0.7179207867184294,
+          "together": -0.16477422834906397
+        },
+        "first": {
+          "keys": 0.8220190631232057,
+          "values": 1.7868675206548035,
+          "together": -1.608886583778009
+        },
+        "rest": {
+          "keys": 0.446852677202493,
+          "values": 0.7179186086591446,
+          "together": -0.16477128586163758
+        }
+      },
+      "variance_over_twice_kl": 0.695488672088547
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-14995_traj#54",
+      "matched": 6076,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 2.0213657150423265,
+      "fresh": {
+        "decode_tokens": 276,
+        "ended": true,
+        "distinct_words": 103,
+        "names": 5,
+        "grounding": 1.0,
+        "entropy": 0.1615289795812907,
+        "first_entropy": 0.00022500708862805538,
+        "rest_entropy": 0.16216154417930112,
+        "top_prob": 0.9372245940687923,
+        "first_top_prob": 0.9999820296300103,
+        "rest_top_prob": 0.936978486478356
+      },
+      "keys": {
+        "key_mean": 0.13151864088711648,
+        "key_p90": 0.35505906030568624,
+        "key_max": 2.07947153198705,
+        "mean_kl": 0.051503903388875026,
+        "top1_agreement": 0.9375,
+        "first_kl": 1.0336088715361462,
+        "rest_kl": 0.047652511356924936,
+        "first_agrees": false,
+        "value_mean": 0.0,
+        "kl_over_reuse": 0.4936258294504547
+      },
+      "values": {
+        "key_mean": 0.0,
+        "key_p90": 0.0,
+        "key_max": 0.0,
+        "mean_kl": 0.11824953993290735,
+        "top1_agreement": 0.91015625,
+        "first_kl": 7.965292663460367e-05,
+        "rest_kl": 0.11871295125450058,
+        "first_agrees": true,
+        "value_mean": 0.15895924058560368,
+        "kl_over_reuse": 1.1333321047686717
+      },
+      "reuse_again": {
+        "mean_kl": 0.10433794245777911,
+        "first_kl": 0.01774172076474414,
+        "rest_kl": 0.1046775354840263,
+        "first_agrees": true,
+        "key_mean": 0.13151864088711648,
+        "value_mean": 0.15895924058560368
+      },
+      "shares": {
+        "all": {
+          "keys": 0.5384745410775799,
+          "values": 1.033604976691973,
+          "together": -0.5720795177695529
+        },
+        "first": {
+          "keys": 1.8041440372716189,
+          "values": -0.5189452580512625,
+          "together": -0.2851987792203564
+        },
+        "rest": {
+          "keys": 0.5384652799525093,
+          "values": 1.0336163369735831,
+          "together": -0.5720816169260924
+        }
+      },
+      "variance_over_twice_kl": 0.8362592793616552
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-7166_traj#88",
+      "matched": 4485,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 2.0163830107041583,
+      "fresh": {
+        "decode_tokens": 190,
+        "ended": true,
+        "distinct_words": 73,
+        "names": 5,
+        "grounding": 1.0,
+        "entropy": 0.159288650220469,
+        "first_entropy": 7.025658727270156e-09,
+        "rest_entropy": 0.15991331156633098,
+        "top_prob": 0.9390051716199801,
+        "first_top_prob": 0.9999999996998552,
+        "rest_top_prob": 0.9387659762157452
+      },
+      "keys": {
+        "key_mean": 0.18217327843887396,
+        "key_p90": 0.4329979200160158,
+        "key_max": 1.6041332280501905,
+        "mean_kl": 0.12195930186176451,
+        "top1_agreement": 0.9296875,
+        "first_kl": 1.0936663582394073e-05,
+        "rest_kl": 0.12243753074489462,
+        "first_agrees": true,
+        "value_mean": 0.0,
+        "kl_over_reuse": 0.9040802248872865
+      },
+      "values": {
+        "key_mean": 0.0,
+        "key_p90": 0.0,
+        "key_max": 0.0,
+        "mean_kl": 0.15733453146159132,
+        "top1_agreement": 0.9140625,
+        "first_kl": 7.973178152583298e-09,
+        "rest_kl": 0.15795152959291844,
+        "first_agrees": true,
+        "value_mean": 0.21640657014080533,
+        "kl_over_reuse": 1.1663156185295118
+      },
+      "reuse_again": {
+        "mean_kl": 0.13489876064590334,
+        "first_kl": 0.016058192830370428,
+        "rest_kl": 0.1353648020883172,
+        "first_agrees": true,
+        "key_mean": 0.18217327843887396,
+        "value_mean": 0.21640657014080533
+      },
+      "shares": {
+        "all": {
+          "keys": 0.5773871294622352,
+          "values": 0.6821840937918026,
+          "together": -0.2595712232540378
+        },
+        "first": {
+          "keys": 0.33139686877360786,
+          "values": 0.19340568057716065,
+          "together": 0.47519745064923147
+        },
+        "rest": {
+          "keys": 0.5773871302604096,
+          "values": 0.6821840953777614,
+          "together": -0.2595712256381709
+        }
+      },
+      "variance_over_twice_kl": 0.39730367908351094
+    },
+    {
+      "handoff": "20241016_composio_swekit/astropy__astropy-7606_traj#88",
+      "matched": 6393,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 1.9769529251514275,
+      "fresh": {
+        "decode_tokens": 197,
+        "ended": true,
+        "distinct_words": 66,
+        "names": 5,
+        "grounding": 1.0,
+        "entropy": 0.19322147660661174,
+        "first_entropy": 5.8189170723028734e-08,
+        "rest_entropy": 0.19397920765922916,
+        "top_prob": 0.923578912722513,
+        "first_top_prob": 0.9999999973236668,
+        "rest_top_prob": 0.9232792221946654
+      },
+      "keys": {
+        "key_mean": 0.2219638486173955,
+        "key_p90": 0.4964976264617193,
+        "key_max": 2.0201927251293963,
+        "mean_kl": 0.12859487854607837,
+        "top1_agreement": 0.93359375,
+        "first_kl": 0.0006993239232237378,
+        "rest_kl": 0.12909642974067778,
+        "first_agrees": true,
+        "value_mean": 0.0,
+        "kl_over_reuse": 0.9696514419182218
+      },
+      "values": {
+        "key_mean": 0.0,
+        "key_p90": 0.0,
+        "key_max": 0.0,
+        "mean_kl": 0.14357254250375162,
+        "top1_agreement": 0.90234375,
+        "first_kl": 1.1173981763789203e-08,
+        "rest_kl": 0.14413557203837815,
+        "first_agrees": true,
+        "value_mean": 0.25265180749445904,
+        "kl_over_reuse": 1.0825883925754014
+      },
+      "reuse_again": {
+        "mean_kl": 0.13261969506453203,
+        "first_kl": 0.00048131438815163084,
+        "rest_kl": 0.1331378847926747,
+        "first_agrees": true,
+        "key_mean": 0.2219638486173955,
+        "value_mean": 0.25265180749445904
+      },
+      "shares": {
+        "all": {
+          "keys": 0.5590868114586054,
+          "values": 0.8810584838528335,
+          "together": -0.44014529531143887
+        },
+        "first": {
+          "keys": 0.899177735520582,
+          "values": -0.43582319454032326,
+          "together": 0.5366454590197413
+        },
+        "rest": {
+          "keys": 0.5590868093601933,
+          "values": 0.8810584919781912,
+          "together": -0.4401453013383845
+        }
+      },
+      "variance_over_twice_kl": 0.7556099528459796
+    },
+    {
+      "handoff": "20241016_composio_swekit/django__django-10554_traj#66",
+      "matched": 5839,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 2.032016815321695,
+      "fresh": {
+        "decode_tokens": 240,
+        "ended": true,
+        "distinct_words": 102,
+        "names": 5,
+        "grounding": 1.0,
+        "entropy": 0.30017416709381317,
+        "first_entropy": 3.750950877072547e-07,
+        "rest_entropy": 0.3013513192192983,
+        "top_prob": 0.8899510812206025,
+        "first_top_prob": 0.9999999810177186,
+        "rest_top_prob": 0.8895195169076727
+      },
+      "keys": {
+        "key_mean": 0.08858468004923149,
+        "key_p90": 0.2585291138223325,
+        "key_max": 2.0561785198875504,
+        "mean_kl": 0.06529447076790429,
+        "top1_agreement": 0.94140625,
+        "first_kl": 0.0008886183251019374,
+        "rest_kl": 0.06554704273826822,
+        "first_agrees": true,
+        "value_mean": 0.0,
+        "kl_over_reuse": 0.5110055034672664
+      },
+      "values": {
+        "key_mean": 0.0,
+        "key_p90": 0.0,
+        "key_max": 0.0,
+        "mean_kl": 0.11650472719440609,
+        "top1_agreement": 0.92578125,
+        "first_kl": 0.000627968464640383,
+        "rest_kl": 0.11695914585609143,
+        "first_agrees": true,
+        "value_mean": 0.10567449719909056,
+        "kl_over_reuse": 0.9117855781068435
+      },
+      "reuse_again": {
+        "mean_kl": 0.12777645313968106,
+        "first_kl": 0.009711707887790697,
+        "rest_kl": 0.12823945214066887,
+        "first_agrees": true,
+        "key_mean": 0.08858468004923149,
+        "value_mean": 0.10567449719909056
+      },
+      "shares": {
+        "all": {
+          "keys": 0.5694312793771595,
+          "values": 0.9941524706420398,
+          "together": -0.5635837500191994
+        },
+        "first": {
+          "keys": 0.8214000953783837,
+          "values": 0.9552355430592333,
+          "together": -0.776635638437617
+        },
+        "rest": {
+          "keys": 0.5694312724404155,
+          "values": 0.9941524717134297,
+          "together": -0.5635837441538452
+        }
+      },
+      "variance_over_twice_kl": 0.9711917234048607
+    },
+    {
+      "handoff": "20241016_composio_swekit/django__django-10880_traj#60",
+      "matched": 8074,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 2.0450215228078417,
+      "fresh": {
+        "decode_tokens": 164,
+        "ended": true,
+        "distinct_words": 68,
+        "names": 6,
+        "grounding": 1.0,
+        "entropy": 0.2455044367502604,
+        "first_entropy": 2.9902130355929015e-08,
+        "rest_entropy": 0.24646719913005702,
+        "top_prob": 0.9098675680683204,
+        "first_top_prob": 0.9999999986394139,
+        "rest_top_prob": 0.9095141075562769
+      },
+      "keys": {
+        "key_mean": 0.06427258447429683,
+        "key_p90": 0.17709736167815124,
+        "key_max": 1.7082543787236855,
+        "mean_kl": 0.2839957390618425,
+        "top1_agreement": 0.90625,
+        "first_kl": 2.1381687503051187e-05,
+        "rest_kl": 0.28510936399272224,
+        "first_agrees": true,
+        "value_mean": 0.0,
+        "kl_over_reuse": 2.155809152782024
+      },
+      "values": {
+        "key_mean": 0.0,
+        "key_p90": 0.0,
+        "key_max": 0.0,
+        "mean_kl": 0.17776357755570035,
+        "top1_agreement": 0.92578125,
+        "first_kl": 1.1439155290378302e-09,
+        "rest_kl": 0.17846068962006031,
+        "first_agrees": true,
+        "value_mean": 0.07421541426778001,
+        "kl_over_reuse": 1.3494017508565705
+      },
+      "reuse_again": {
+        "mean_kl": 0.1317351021983334,
+        "first_kl": 0.00013317823569668647,
+        "rest_kl": 0.13225118817465747,
+        "first_agrees": true,
+        "key_mean": 0.06427258447429683,
+        "value_mean": 0.07421541426778001
+      },
+      "shares": {
+        "all": {
+          "keys": 0.9060365676920659,
+          "values": 0.8146709142541858,
+          "together": -0.7207074819462517
+        },
+        "first": {
+          "keys": 0.897318897273276,
+          "values": 0.12435550173332498,
+          "together": -0.02167439900660094
+        },
+        "rest": {
+          "keys": 0.9060365677033356,
+          "values": 0.8146709151465996,
+          "together": -0.7207074828499352
+        }
+      },
+      "variance_over_twice_kl": 0.6462505257447125
+    },
+    {
+      "handoff": "20241016_composio_swekit/django__django-10999_traj#54",
+      "matched": 3953,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 2.085738906264999,
+      "fresh": {
+        "decode_tokens": 132,
+        "ended": true,
+        "distinct_words": 63,
+        "names": 2,
+        "grounding": 1.0,
+        "entropy": 0.19175417684404522,
+        "first_entropy": 2.0760012574127227e-09,
+        "rest_entropy": 0.19250615399999835,
+        "top_prob": 0.9285308761838835,
+        "first_top_prob": 0.9999999999171052,
+        "rest_top_prob": 0.9282506051104198
+      },
+      "keys": {
+        "key_mean": 0.2584188248959429,
+        "key_p90": 0.6231668800141024,
+        "key_max": 1.940806887594337,
+        "mean_kl": 0.24584912314121288,
+        "top1_agreement": 0.90234375,
+        "first_kl": 1.9128988190698925e-06,
+        "rest_kl": 0.2468132298480458,
+        "first_agrees": true,
+        "value_mean": 0.0,
+        "kl_over_reuse": 1.550316527174998
+      },
+      "values": {
+        "key_mean": 0.0,
+        "key_p90": 0.0,
+        "key_max": 0.0,
+        "mean_kl": 0.2055469470224019,
+        "top1_agreement": 0.90625,
+        "first_kl": 3.492661630096317e-07,
+        "rest_kl": 0.20635301211164203,
+        "first_agrees": true,
+        "value_mean": 0.2756665624545489,
+        "kl_over_reuse": 1.2961723231209459
+      },
+      "reuse_again": {
+        "mean_kl": 0.15857995372674094,
+        "first_kl": 1.1214078670711057e-05,
+        "rest_kl": 0.15920179192143927,
+        "first_agrees": true,
+        "key_mean": 0.2584188248959429,
+        "value_mean": 0.2756665624545489
+      },
+      "shares": {
+        "all": {
+          "keys": 0.7017693949748757,
+          "values": 0.6969862486029751,
+          "together": -0.39875564357785076
+        },
+        "first": {
+          "keys": 0.5668545233677424,
+          "values": 0.6785493487832411,
+          "together": -0.24540387215098358
+        },
+        "rest": {
+          "keys": 0.7017693949936372,
+          "values": 0.696986248605539,
+          "together": -0.39875564359917626
+        }
+      },
+      "variance_over_twice_kl": 0.6225322279893929
+    },
+    {
+      "handoff": "20241016_composio_swekit/django__django-11066_traj#50",
+      "matched": 3666,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 1.9863768450300738,
+      "fresh": {
+        "decode_tokens": 168,
+        "ended": true,
+        "distinct_words": 67,
+        "names": 5,
+        "grounding": 1.0,
+        "entropy": 0.19263833919918,
+        "first_entropy": 2.039669612967355e-08,
+        "rest_entropy": 0.19339378358664072,
+        "top_prob": 0.9254902690807703,
+        "first_top_prob": 0.9999999990956703,
+        "rest_top_prob": 0.925198074061104
+      },
+      "keys": {
+        "key_mean": 0.09506454148755697,
+        "key_p90": 0.29968217040181394,
+        "key_max": 1.7605580051517913,
+        "mean_kl": 0.06485502981183344,
+        "top1_agreement": 0.953125,
+        "first_kl": 0.00098160091612439,
+        "rest_kl": 0.06510551384671859,
+        "first_agrees": true,
+        "value_mean": 0.0,
+        "kl_over_reuse": 1.1478455660952598
+      },
+      "values": {
+        "key_mean": 0.0,
+        "key_p90": 0.0,
+        "key_max": 0.0,
+        "mean_kl": 0.07906658180583348,
+        "top1_agreement": 0.9375,
+        "first_kl": 6.332613976207814e-10,
+        "rest_kl": 0.07937664683003963,
+        "first_agrees": true,
+        "value_mean": 0.10968290591648475,
+        "kl_over_reuse": 1.3993706519825657
+      },
+      "reuse_again": {
+        "mean_kl": 0.05650152923660039,
+        "first_kl": 0.0024660823415956663,
+        "rest_kl": 0.056713432949914135,
+        "first_agrees": true,
+        "key_mean": 0.09506454148755697,
+        "value_mean": 0.10968290591648475
+      },
+      "shares": {
+        "all": {
+          "keys": 0.6829631155410502,
+          "values": 1.078269445090299,
+          "together": -0.7612325606313491
+        },
+        "first": {
+          "keys": 0.9679612385310749,
+          "values": -0.04682691906997377,
+          "together": 0.07886568053889892
+        },
+        "rest": {
+          "keys": 0.6829631142869232,
+          "values": 1.0782694500412564,
+          "together": -0.7612325643281797
+        }
+      },
+      "variance_over_twice_kl": 0.7283717116760094
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-13033_traj#60",
+      "matched": 7429,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 2.050883411986598,
+      "fresh": {
+        "decode_tokens": 230,
+        "ended": true,
+        "distinct_words": 93,
+        "names": 4,
+        "grounding": 1.0,
+        "entropy": 0.2437163250825132,
+        "first_entropy": 2.2417241059029445e-06,
+        "rest_entropy": 0.24467206658587953,
+        "top_prob": 0.9090801299063349,
+        "first_top_prob": 0.9999998720889202,
+        "rest_top_prob": 0.9087235818977759
+      },
+      "keys": {
+        "key_mean": 0.08428998837315442,
+        "key_p90": 0.22934279633544546,
+        "key_max": 2.2438163607929393,
+        "mean_kl": 0.24762593734304242,
+        "top1_agreement": 0.921875,
+        "first_kl": 0.004559054407630887,
+        "rest_kl": 0.2485791408055342,
+        "first_agrees": true,
+        "value_mean": 0.0,
+        "kl_over_reuse": 0.8694190182212759
+      },
+      "values": {
+        "key_mean": 0.0,
+        "key_p90": 0.0,
+        "key_max": 0.0,
+        "mean_kl": 0.2726482703048242,
+        "top1_agreement": 0.87890625,
+        "first_kl": 8.42545550283158,
+        "rest_kl": 0.2406764772360918,
+        "first_agrees": false,
+        "value_mean": 0.10362835293388402,
+        "kl_over_reuse": 0.957272869036187
+      },
+      "reuse_again": {
+        "mean_kl": 0.284817714074917,
+        "first_kl": 0.0015993580835358655,
+        "rest_kl": 0.28592837429449103,
+        "first_agrees": true,
+        "key_mean": 0.08428998837315442,
+        "value_mean": 0.10362835293388402
+      },
+      "shares": {
+        "all": {
+          "keys": 0.5103315850178096,
+          "values": 0.3760485873309181,
+          "together": 0.11361982765127226
+        },
+        "first": {
+          "keys": 1.1700800745228486,
+          "values": 3.133816833486765,
+          "together": -3.303896908009613
+        },
+        "rest": {
+          "keys": 0.5103315469800986,
+          "values": 0.37604842833215824,
+          "together": 0.11362002468774313
+        }
+      },
+      "variance_over_twice_kl": 0.7416483268011003
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-14096_traj#80",
+      "matched": 9194,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 1.9699745848143573,
+      "fresh": {
+        "decode_tokens": 318,
+        "ended": true,
+        "distinct_words": 122,
+        "names": 3,
+        "grounding": 1.0,
+        "entropy": 0.20921342432696627,
+        "first_entropy": 1.1496725024097379e-07,
+        "rest_entropy": 0.21003386867739654,
+        "top_prob": 0.9238763041594812,
+        "first_top_prob": 0.999999994414235,
+        "rest_top_prob": 0.9235777798839723
+      },
+      "keys": {
+        "key_mean": 0.1496285237261859,
+        "key_p90": 0.3576421379108116,
+        "key_max": 1.7457079828936708,
+        "mean_kl": 0.06812087034056233,
+        "top1_agreement": 0.94921875,
+        "first_kl": 0.00038531156796930597,
+        "rest_kl": 0.06838649998280778,
+        "first_agrees": true,
+        "value_mean": 0.0,
+        "kl_over_reuse": 0.8739094950068923
+      },
+      "values": {
+        "key_mean": 0.0,
+        "key_p90": 0.0,
+        "key_max": 0.0,
+        "mean_kl": 0.1085144114522475,
+        "top1_agreement": 0.9375,
+        "first_kl": 9.179853516435823,
+        "rest_kl": 0.07294053260917466,
+        "first_agrees": false,
+        "value_mean": 0.18592409549468672,
+        "kl_over_reuse": 1.3921104360396948
+      },
+      "reuse_again": {
+        "mean_kl": 0.07794957112810072,
+        "first_kl": 0.24054560350394433,
+        "rest_kl": 0.0773119396285876,
+        "first_agrees": true,
+        "key_mean": 0.1496285237261859,
+        "value_mean": 0.18592409549468672
+      },
+      "shares": {
+        "all": {
+          "keys": 0.6228854740833689,
+          "values": 0.7576773010831753,
+          "together": -0.38056277516654424
+        },
+        "first": {
+          "keys": 0.6397173210028912,
+          "values": 1.6066339891072543,
+          "together": -1.2463513101101455
+        },
+        "rest": {
+          "keys": 0.6228854732971502,
+          "values": 0.757677261428241,
+          "together": -0.38056273472539115
+        }
+      },
+      "variance_over_twice_kl": 0.8018228330683121
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-14182_traj#78",
+      "matched": 4680,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 1.9901756557598584,
+      "fresh": {
+        "decode_tokens": 167,
+        "ended": true,
+        "distinct_words": 72,
+        "names": 4,
+        "grounding": 1.0,
+        "entropy": 0.10752415097574809,
+        "first_entropy": 1.6382571516394487e-07,
+        "rest_entropy": 0.1079458136704541,
+        "top_prob": 0.9621994049680642,
+        "first_top_prob": 0.9999999918919742,
+        "rest_top_prob": 0.9620511673722842
+      },
+      "keys": {
+        "key_mean": 0.06114149499946033,
+        "key_p90": 0.15127746472198791,
+        "key_max": 1.6385659521390519,
+        "mean_kl": 0.056083241709244516,
+        "top1_agreement": 0.98046875,
+        "first_kl": 0.6789639741987052,
+        "rest_kl": 0.053640572170070164,
+        "first_agrees": true,
+        "value_mean": 0.0,
+        "kl_over_reuse": 0.4073067720159059
+      },
+      "values": {
+        "key_mean": 0.0,
+        "key_p90": 0.0,
+        "key_max": 0.0,
+        "mean_kl": 0.18453657584418753,
+        "top1_agreement": 0.953125,
+        "first_kl": 11.65214002479547,
+        "rest_kl": 0.13956558192673152,
+        "first_agrees": false,
+        "value_mean": 0.0728495728986249,
+        "kl_over_reuse": 1.3402042167183585
+      },
+      "reuse_again": {
+        "mean_kl": 0.1376928781018509,
+        "first_kl": 4.432380987158916,
+        "rest_kl": 0.12085096394868597,
+        "first_agrees": false,
+        "key_mean": 0.06114149499946033,
+        "value_mean": 0.0728495728986249
+      },
+      "shares": {
+        "all": {
+          "keys": 0.6689184578711617,
+          "values": 1.0509118269284319,
+          "together": -0.7198302847995935
+        },
+        "first": {
+          "keys": 0.8385482901086663,
+          "values": 1.369202731956403,
+          "together": -1.2077510220650693
+        },
+        "rest": {
+          "keys": 0.6689184427027446,
+          "values": 1.0509117984666385,
+          "together": -0.7198302411693831
+        }
+      },
+      "variance_over_twice_kl": 0.6141288516642986
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-14309_traj#56",
+      "matched": 5323,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 2.0593457513574074,
+      "fresh": {
+        "decode_tokens": 220,
+        "ended": true,
+        "distinct_words": 89,
+        "names": 4,
+        "grounding": 1.0,
+        "entropy": 0.20723250266854415,
+        "first_entropy": 8.713393401670232e-07,
+        "rest_entropy": 0.20804517573258025,
+        "top_prob": 0.9196732671808242,
+        "first_top_prob": 0.9999999520237647,
+        "rest_top_prob": 0.9193582605735969
+      },
+      "keys": {
+        "key_mean": 0.05273913702674518,
+        "key_p90": 0.11978957558229429,
+        "key_max": 1.908658771577766,
+        "mean_kl": 0.045987179773206294,
+        "top1_agreement": 0.96484375,
+        "first_kl": 0.00019302575974985495,
+        "rest_kl": 0.04616676469090612,
+        "first_agrees": true,
+        "value_mean": 0.0,
+        "kl_over_reuse": 0.44122414799399523
+      },
+      "values": {
+        "key_mean": 0.0,
+        "key_p90": 0.0,
+        "key_max": 0.0,
+        "mean_kl": 0.11960705436084253,
+        "top1_agreement": 0.9296875,
+        "first_kl": 12.152246519153078,
+        "rest_kl": 0.07242023293028474,
+        "first_agrees": false,
+        "value_mean": 0.06066590345688415,
+        "kl_over_reuse": 1.14757027751421
+      },
+      "reuse_again": {
+        "mean_kl": 0.10422634387144229,
+        "first_kl": 3.7341972445169014,
+        "rest_kl": 0.08999116386891111,
+        "first_agrees": false,
+        "key_mean": 0.05273913702674518,
+        "value_mean": 0.06066590345688415
+      },
+      "shares": {
+        "all": {
+          "keys": 0.31469388622900785,
+          "values": 0.7326889188938512,
+          "together": -0.047382805122859084
+        },
+        "first": {
+          "keys": 0.406536542697702,
+          "values": 1.4325179979973692,
+          "together": -0.8390545406950712
+        },
+        "rest": {
+          "keys": 0.3146938598387686,
+          "values": 0.7326887178036654,
+          "together": -0.04738257764243392
+        }
+      },
+      "variance_over_twice_kl": 1.2617411871380173
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-14365_traj#119",
+      "matched": 7302,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 2.0420668652677647,
+      "fresh": {
+        "decode_tokens": 284,
+        "ended": true,
+        "distinct_words": 103,
+        "names": 2,
+        "grounding": 1.0,
+        "entropy": 0.21498787365914934,
+        "first_entropy": 5.1613090565346485e-08,
+        "rest_entropy": 0.21583096315736913,
+        "top_prob": 0.9148782086595557,
+        "first_top_prob": 0.9999999975698606,
+        "rest_top_prob": 0.9145443977226527
+      },
+      "keys": {
+        "key_mean": 0.08292820660859873,
+        "key_p90": 0.23015703792839817,
+        "key_max": 2.107021382427351,
+        "mean_kl": 0.09876337851807701,
+        "top1_agreement": 0.9140625,
+        "first_kl": 0.03494243180926503,
+        "rest_kl": 0.09901365674046451,
+        "first_agrees": true,
+        "value_mean": 0.0,
+        "kl_over_reuse": 0.8075436404949013
+      },
+      "values": {
+        "key_mean": 0.0,
+        "key_p90": 0.0,
+        "key_max": 0.0,
+        "mean_kl": 0.19044683765221604,
+        "top1_agreement": 0.91796875,
+        "first_kl": 20.51961616038131,
+        "rest_kl": 0.11072460501406274,
+        "first_agrees": false,
+        "value_mean": 0.09898496347904118,
+        "kl_over_reuse": 1.5571979706046863
+      },
+      "reuse_again": {
+        "mean_kl": 0.12230097986723057,
+        "first_kl": 7.9908023312919205,
+        "rest_kl": 0.09144411182242786,
+        "first_agrees": false,
+        "key_mean": 0.08292820660859873,
+        "value_mean": 0.09898496347904118
+      },
+      "shares": {
+        "all": {
+          "keys": 0.6678821031933799,
+          "values": 0.8622017001769733,
+          "together": -0.5300838033703532
+        },
+        "first": {
+          "keys": 0.6101813244559654,
+          "values": 1.471126299167695,
+          "together": -1.0813076236236605
+        },
+        "rest": {
+          "keys": 0.6678821058789123,
+          "values": 0.8622016718361669,
+          "together": -0.5300837777150792
+        }
+      },
+      "variance_over_twice_kl": 0.6027033738085386
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-14508_traj#90",
+      "matched": 8991,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 1.9683350094842587,
+      "fresh": {
+        "decode_tokens": 321,
+        "ended": true,
+        "distinct_words": 122,
+        "names": 2,
+        "grounding": 1.0,
+        "entropy": 0.2754909247880266,
+        "first_entropy": 1.6084074674684493e-05,
+        "rest_entropy": 0.27657121828102016,
+        "top_prob": 0.8951152022506724,
+        "first_top_prob": 0.9999989332802984,
+        "rest_top_prob": 0.8947038935015367
+      },
+      "keys": {
+        "key_mean": 0.0883754100951503,
+        "key_p90": 0.231715144279042,
+        "key_max": 2.109289694900639,
+        "mean_kl": 0.14467541295893746,
+        "top1_agreement": 0.91796875,
+        "first_kl": 0.0043129678313298695,
+        "rest_kl": 0.1452258539202222,
+        "first_agrees": true,
+        "value_mean": 0.0,
+        "kl_over_reuse": 1.005999076190423
+      },
+      "values": {
+        "key_mean": 0.0,
+        "key_p90": 0.0,
+        "key_max": 0.0,
+        "mean_kl": 0.1926111197181783,
+        "top1_agreement": 0.90234375,
+        "first_kl": 2.0775462208080953,
+        "rest_kl": 0.18521921736096295,
+        "first_agrees": false,
+        "value_mean": 0.10531827199020209,
+        "kl_over_reuse": 1.3393195466840395
+      },
+      "reuse_again": {
+        "mean_kl": 0.143812669795685,
+        "first_kl": 8.681805564789691,
+        "rest_kl": 0.11033034471727712,
+        "first_agrees": false,
+        "key_mean": 0.0883754100951503,
+        "value_mean": 0.10531827199020209
+      },
+      "shares": {
+        "all": {
+          "keys": 0.8319227698298093,
+          "values": 0.904230455151059,
+          "together": -0.7361532249808683
+        },
+        "first": {
+          "keys": 0.3761440335623596,
+          "values": 0.7059356937122205,
+          "together": -0.08207972727458013
+        },
+        "rest": {
+          "keys": 0.8319282518663488,
+          "values": 0.9042328402099512,
+          "together": -0.7361610920763
+        }
+      },
+      "variance_over_twice_kl": 0.566305501573329
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-14995_traj#74",
+      "matched": 7054,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 2.0027252842972656,
+      "fresh": {
+        "decode_tokens": 227,
+        "ended": true,
+        "distinct_words": 89,
+        "names": 6,
+        "grounding": 1.0,
+        "entropy": 0.22403270723222535,
+        "first_entropy": 3.3811312470827233e-07,
+        "rest_entropy": 0.22491126554249632,
+        "top_prob": 0.9158218440413115,
+        "first_top_prob": 0.9999999826890774,
+        "rest_top_prob": 0.9154917336936733
+      },
+      "keys": {
+        "key_mean": 0.0914457108107308,
+        "key_p90": 0.23773017544506234,
+        "key_max": 2.0673756495613116,
+        "mean_kl": 0.12033497134938025,
+        "top1_agreement": 0.91796875,
+        "first_kl": 0.0001682676014863251,
+        "rest_kl": 0.12080621332486217,
+        "first_agrees": true,
+        "value_mean": 0.0,
+        "kl_over_reuse": 0.564728986385374
+      },
+      "values": {
+        "key_mean": 0.0,
+        "key_p90": 0.0,
+        "key_max": 0.0,
+        "mean_kl": 0.16362172503383265,
+        "top1_agreement": 0.90234375,
+        "first_kl": 0.014028273220433492,
+        "rest_kl": 0.1642083660213362,
+        "first_agrees": true,
+        "value_mean": 0.113342761638942,
+        "kl_over_reuse": 0.7678726299830427
+      },
+      "reuse_again": {
+        "mean_kl": 0.2130844604233986,
+        "first_kl": 0.001689979426181993,
+        "rest_kl": 0.21391345838809353,
+        "first_agrees": true,
+        "key_mean": 0.0914457108107308,
+        "value_mean": 0.113342761638942
+      },
+      "shares": {
+        "all": {
+          "keys": 0.5017308072473547,
+          "values": 0.45072065156340047,
+          "together": 0.047548541189244786
+        },
+        "first": {
+          "keys": 0.8409869307650151,
+          "values": 1.2620916284512798,
+          "together": -1.1030785592162948
+        },
+        "rest": {
+          "keys": 0.5017308031655608,
+          "values": 0.45072064180130966,
+          "together": 0.04754855503312949
+        }
+      },
+      "variance_over_twice_kl": 1.3861109932583502
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-7166_traj#66",
+      "matched": 4404,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 2.0493366436932483,
+      "fresh": {
+        "decode_tokens": 166,
+        "ended": true,
+        "distinct_words": 70,
+        "names": 3,
+        "grounding": 1.0,
+        "entropy": 0.1911842513644164,
+        "first_entropy": 1.4051654903578473e-10,
+        "rest_entropy": 0.19193399352607873,
+        "top_prob": 0.9233317887111406,
+        "first_top_prob": 0.9999999999950042,
+        "rest_top_prob": 0.9230311290590472
+      },
+      "keys": {
+        "key_mean": 0.08102184058974228,
+        "key_p90": 0.21830959447060344,
+        "key_max": 1.772548638172788,
+        "mean_kl": 0.15806772195789104,
+        "top1_agreement": 0.93359375,
+        "first_kl": 1.4063579269404284e-07,
+        "rest_kl": 0.15868759482582082,
+        "first_agrees": true,
+        "value_mean": 0.0,
+        "kl_over_reuse": 0.8310535950168947
+      },
+      "values": {
+        "key_mean": 0.0,
+        "key_p90": 0.0,
+        "key_max": 0.0,
+        "mean_kl": 0.2727109162193637,
+        "top1_agreement": 0.87890625,
+        "first_kl": 0.0026686621513687444,
+        "rest_kl": 0.27376990545100294,
+        "first_agrees": true,
+        "value_mean": 0.09309381845274173,
+        "kl_over_reuse": 1.4337992887936297
+      },
+      "reuse_again": {
+        "mean_kl": 0.1902015981949728,
+        "first_kl": 0.0007897507944007784,
+        "rest_kl": 0.19094438975340638,
+        "first_agrees": true,
+        "key_mean": 0.08102184058974228,
+        "value_mean": 0.09309381845274173
+      },
+      "shares": {
+        "all": {
+          "keys": 0.7952501949590443,
+          "values": 0.6820751424278102,
+          "together": -0.47732533738685445
+        },
+        "first": {
+          "keys": 0.5747902523283998,
+          "values": 1.109577690117476,
+          "together": -0.6843679424458758
+        },
+        "rest": {
+          "keys": 0.7952501949638271,
+          "values": 0.6820751424185361,
+          "together": -0.47732533738236316
+        }
+      },
+      "variance_over_twice_kl": 0.6467653856918548
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-7336_traj#26",
+      "matched": 7373,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 2.0607897670492785,
+      "fresh": {
+        "decode_tokens": 205,
+        "ended": true,
+        "distinct_words": 78,
+        "names": 4,
+        "grounding": 1.0,
+        "entropy": 0.16351105726151563,
+        "first_entropy": 1.0253827165826174e-06,
+        "rest_entropy": 0.16415227307280505,
+        "top_prob": 0.9379287778420813,
+        "first_top_prob": 0.9999999443640637,
+        "rest_top_prob": 0.9376853615027793
+      },
+      "keys": {
+        "key_mean": 0.04270211981385894,
+        "key_p90": 0.09639585042998629,
+        "key_max": 1.5042424599563757,
+        "mean_kl": 0.035075493068171544,
+        "top1_agreement": 0.97265625,
+        "first_kl": 0.00019387126066013055,
+        "rest_kl": 0.035212283741926496,
+        "first_agrees": true,
+        "value_mean": 0.0,
+        "kl_over_reuse": 0.4498834771920209
+      },
+      "values": {
+        "key_mean": 0.0,
+        "key_p90": 0.0,
+        "key_max": 0.0,
+        "mean_kl": 0.08418322863107704,
+        "top1_agreement": 0.94140625,
+        "first_kl": 0.5058902374330336,
+        "rest_kl": 0.0825294756553831,
+        "first_agrees": true,
+        "value_mean": 0.05326167797259071,
+        "kl_over_reuse": 1.0797465781647555
+      },
+      "reuse_again": {
+        "mean_kl": 0.07796572856397768,
+        "first_kl": 0.023380803702434342,
+        "rest_kl": 0.07817978709284648,
+        "first_agrees": true,
+        "key_mean": 0.04270211981385894,
+        "value_mean": 0.05326167797259071
+      },
+      "shares": {
+        "all": {
+          "keys": 0.5943253487596422,
+          "values": 0.5670115083811662,
+          "together": -0.16133685714080837
+        },
+        "first": {
+          "keys": 0.6480905639428685,
+          "values": 1.3879461587573865,
+          "together": -1.036036722700255
+        },
+        "rest": {
+          "keys": 0.5943253352636901,
+          "values": 0.5670113023130877,
+          "together": -0.16133663757677785
+        }
+      },
+      "variance_over_twice_kl": 0.7012281079250544
+    },
+    {
+      "handoff": "20241025_composio_swekit/astropy__astropy-7671_traj#76",
+      "matched": 6737,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 2.053084132693335,
+      "fresh": {
+        "decode_tokens": 201,
+        "ended": true,
+        "distinct_words": 83,
+        "names": 8,
+        "grounding": 1.0,
+        "entropy": 0.20377472260873725,
+        "first_entropy": 4.129417682635722e-08,
+        "rest_entropy": 0.20457383900604928,
+        "top_prob": 0.9231798619016975,
+        "first_top_prob": 0.9999999981180094,
+        "rest_top_prob": 0.9228786064655551
+      },
+      "keys": {
+        "key_mean": 0.12477346201750947,
+        "key_p90": 0.3559634075909528,
+        "key_max": 2.153945144877684,
+        "mean_kl": 0.13432265830753046,
+        "top1_agreement": 0.91015625,
+        "first_kl": 0.0003299656596552597,
+        "rest_kl": 0.13484811984732606,
+        "first_agrees": true,
+        "value_mean": 0.0,
+        "kl_over_reuse": 0.8014608805021419
+      },
+      "values": {
+        "key_mean": 0.0,
+        "key_p90": 0.0,
+        "key_max": 0.0,
+        "mean_kl": 0.17196630412882374,
+        "top1_agreement": 0.8984375,
+        "first_kl": 0.1929183466886747,
+        "rest_kl": 0.17188413925604004,
+        "first_agrees": true,
+        "value_mean": 0.14635223149137655,
+        "kl_over_reuse": 1.0260686265472714
+      },
+      "reuse_again": {
+        "mean_kl": 0.16759727339826347,
+        "first_kl": 0.05815377102990796,
+        "rest_kl": 0.16802646360362958,
+        "first_agrees": true,
+        "key_mean": 0.12477346201750947,
+        "value_mean": 0.14635223149137655
+      },
+      "shares": {
+        "all": {
+          "keys": 0.7958997091366588,
+          "values": 0.8130085987840935,
+          "together": -0.6089083079207522
+        },
+        "first": {
+          "keys": 0.6753781346947753,
+          "values": 0.9873080104332419,
+          "together": -0.6626861451280172
+        },
+        "rest": {
+          "keys": 0.7958997104352119,
+          "values": 0.8130085969061136,
+          "together": -0.6089083073413255
+        }
+      },
+      "variance_over_twice_kl": 0.5490879431873488
+    },
+    {
+      "handoff": "20241025_composio_swekit/django__django-10999_traj#64",
+      "matched": 3362,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 2.0420694603765517,
+      "fresh": {
+        "decode_tokens": 149,
+        "ended": true,
+        "distinct_words": 58,
+        "names": 3,
+        "grounding": 1.0,
+        "entropy": 0.21401092600819502,
+        "first_entropy": 1.3981415207761508e-09,
+        "rest_entropy": 0.21485018453607757,
+        "top_prob": 0.921430252360691,
+        "first_top_prob": 0.9999999999447309,
+        "rest_top_prob": 0.9211221357034985
+      },
+      "keys": {
+        "key_mean": 0.1137151092878542,
+        "key_p90": 0.3247434138145019,
+        "key_max": 1.6230430101060105,
+        "mean_kl": 0.21445707551601487,
+        "top1_agreement": 0.89453125,
+        "first_kl": 5.779961126287473e-05,
+        "rest_kl": 0.21529785699015114,
+        "first_agrees": true,
+        "value_mean": 0.0,
+        "kl_over_reuse": 1.084356079255786
+      },
+      "values": {
+        "key_mean": 0.0,
+        "key_p90": 0.0,
+        "key_max": 0.0,
+        "mean_kl": 0.1449506937463333,
+        "top1_agreement": 0.921875,
+        "first_kl": 0.0006747968414397718,
+        "rest_kl": 0.14551648157733288,
+        "first_agrees": true,
+        "value_mean": 0.12860444063041368,
+        "kl_over_reuse": 0.7329120085125971
+      },
+      "reuse_again": {
+        "mean_kl": 0.19777366459106382,
+        "first_kl": 0.0002727464575463524,
+        "rest_kl": 0.19854817799550897,
+        "first_agrees": true,
+        "key_mean": 0.1137151092878542,
+        "value_mean": 0.12860444063041368
+      },
+      "shares": {
+        "all": {
+          "keys": 0.7151217994201744,
+          "values": 0.8295594076207585,
+          "together": -0.5446812070409329
+        },
+        "first": {
+          "keys": 1.1109381958802675,
+          "values": 1.2656584301460485,
+          "together": -1.376596626026316
+        },
+        "rest": {
+          "keys": 0.7151217993361548,
+          "values": 0.8295594075281882,
+          "together": -0.5446812068643431
+        }
+      },
+      "variance_over_twice_kl": 0.3772547627096923
+    },
+    {
+      "handoff": "20241025_composio_swekit/django__django-11066_traj#36",
+      "matched": 3622,
+      "scored_tokens": 256,
+      "unrelated_key_mean": 2.0724962457644702,
+      "fresh": {
+        "decode_tokens": 179,
+        "ended": true,
+        "distinct_words": 78,
+        "names": 4,
+        "grounding": 1.0,
+        "entropy": 0.21900095983361495,
+        "first_entropy": 8.583620107386378e-09,
+        "rest_entropy": 0.21985978709341883,
+        "top_prob": 0.9184482466986323,
+        "first_top_prob": 0.9999999996321931,
+        "rest_top_prob": 0.9181284359028146
+      },
+      "keys": {
+        "key_mean": 0.18810234609471344,
+        "key_p90": 0.4383986248141611,
+        "key_max": 1.9561754298176497,
+        "mean_kl": 0.19668733702556085,
+        "top1_agreement": 0.92578125,
+        "first_kl": 5.592458796621983e-08,
+        "rest_kl": 0.197458659696545,
+        "first_agrees": true,
+        "value_mean": 0.0,
+        "kl_over_reuse": 1.255806741393866
+      },
+      "values": {
+        "key_mean": 0.0,
+        "key_p90": 0.0,
+        "key_max": 0.0,
+        "mean_kl": 0.16495303570904338,
+        "top1_agreement": 0.921875,
+        "first_kl": 0.00017199909458065984,
+        "rest_kl": 0.16559923585262953,
+        "first_agrees": true,
+        "value_mean": 0.22945816830295573,
+        "kl_over_reuse": 1.0531899886868636
+      },
+      "reuse_again": {
+        "mean_kl": 0.15662229747807402,
+        "first_kl": 2.0457988705917392e-06,
+        "rest_kl": 0.15723649454348265,
+        "first_agrees": true,
+        "key_mean": 0.18810234609471344,
+        "value_mean": 0.22945816830295573
+      },
+      "shares": {
+        "all": {
+          "keys": 0.9206027666809146,
+          "values": 0.7301271234191655,
+          "together": -0.6507298901000801
+        },
+        "first": {
+          "keys": 0.477338769415233,
+          "values": 1.517519582635757,
+          "together": -0.99485835205099
+        },
+        "rest": {
+          "keys": 0.9206027669181184,
+          "values": 0.7301271229978081,
+          "together": -0.6507298899159265
+        }
+      },
+      "variance_over_twice_kl": 0.5707172777215644
+    }
+  ]
+}

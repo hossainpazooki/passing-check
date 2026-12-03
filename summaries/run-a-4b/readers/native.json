@@ -1,0 +1,112 @@
+{
+  "cell": "native",
+  "handoffs": 25,
+  "pairing": {
+    "identical": true,
+    "arrays": [
+      "sender",
+      "receiver",
+      "pairs",
+      "continuation"
+    ],
+    "values_compared": 1062519,
+    "also_equal": [
+      "template_head",
+      "template_tail",
+      "stop_ids"
+    ],
+    "readers": [
+      {
+        "model": "Qwen/Qwen3-1.7B",
+        "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+      },
+      {
+        "model": "Qwen/Qwen3-4B",
+        "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+      }
+    ],
+    "manifests_sha256": [
+      "3189fdc3f8519123a523310cc74b71ed5af210ad58502dec5b312eaed6038034",
+      "7fe1f94c4caba329bf22273e3b9322d41c57d2b279033ac175e8443f73390d34"
+    ]
+  },
+  "readings": {
+    "ratio": {
+      "first": 40.82318865154019,
+      "second": 7.974517341036995,
+      "at_least": 10.0,
+      "word": "does not repeat"
+    },
+    "ordering": {
+      "first": "does not order",
+      "second": "does not order",
+      "word": "repeats"
+    },
+    "ruler": {
+      "first": [
+        "0.3 to 0.6"
+      ],
+      "second": [
+        "0.6 to 1"
+      ],
+      "word": "does not repeat"
+    },
+    "halves": {
+      "first": "split",
+      "second": "the values carry it",
+      "word": "does not repeat"
+    }
+  },
+  "reuse_median_kl": {
+    "first": 0.2350329913195065,
+    "second": 0.13261969506453203,
+    "second_over_first": 0.5642599122786439
+  },
+  "values_kl_over_reuse": {
+    "first": 0.8636755258104734,
+    "second": 1.0968726339427801
+  },
+  "paired": {
+    "reuse_mean_kl": {
+      "spearman": 0.4130769230769231,
+      "interval": {
+        "low": -0.024825446082234293,
+        "high": 0.735042735042735,
+        "defined": 2000,
+        "reps": 2000
+      },
+      "reading": "does not order",
+      "median_ratio_second_over_first": 0.6627542293418069
+    },
+    "reuse_key_mean": {
+      "spearman": 0.9861538461538462,
+      "interval": {
+        "low": 0.9312210200927358,
+        "high": 0.996901626646011,
+        "defined": 2000,
+        "reps": 2000
+      },
+      "reading": "orders",
+      "median_ratio_second_over_first": 1.2122640713487458
+    }
+  },
+  "identity": {
+    "config_sha256": "5769bf9f2b116653b38b8e94bc40e89792304ffa20a27c2156d2d7b3cc6a59a1",
+    "summaries_sha256": {
+      "first": "91e89222d47b49b7bbbe16305aec6182cff49bcad1c40828759b69d8f609c560",
+      "second": "c9476e9513cef53b889b55074bb13420711ff809f49cd379003f60e218d45070",
+      "first_scaled": "e3da2dfb4674cbe3de6bf433c401ca07c0c50a7517c0e13c5bfc4a6fcf7c8987",
+      "second_scaled": "904986e8ef59678b888c2ca384b6c15e145dc5b9cffb7ea31bb487f9ba94c5e6",
+      "first_halves": "55340e7a77f0a9ea37772b1ddb50b4af9fbda7f417943b824afe33a2019cd910",
+      "second_halves": "ed14ee02f40071c58432e7e57dfd9ca99c331a407aafdad59df42a8a611645d6"
+    },
+    "reports_sha256": {
+      "first": "ec106387e181a893d63319d8a803e2be107741bcaa49743c8d5839d77ce177af",
+      "second": "eea550a2f40fefb7fb329aaf84c2b8467541c0e9b85c215b50f2e16550da0a96",
+      "first_scaled": "f245a2c24afc5dc26b45240234abd7507f6d3dd8215d614d4b7a967670985e68",
+      "second_scaled": "eb25679ae3dc83265afe3e0d3ce65c7ae1ba79fc766dac32df73777a1725d49b",
+      "first_halves": "7e4ae526aeb1a625ac0d594afb30bb26cae7256c1d80661e6f1c6e6d3d461157",
+      "second_halves": "f53aa949085a79c6ed70c6de6fb00f58667652c1e5d571df91ec2ea4f87e186b"
+    }
+  }
+}

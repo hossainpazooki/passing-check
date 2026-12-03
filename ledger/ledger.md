@@ -1250,3 +1250,250 @@ warning, and with the rules above for the order of the units and a failed contro
 out-of-memory error stands in place of 0002's resume after one.
 
 **Status.** `[STRETCH]` Designed, not run.
+
+### 0013 — 2026-12-03 — Run A read on the second reader in native and long: the outcome of 0012
+
+prior-entries-sha256: d95addc72afccee7ef839fd7c4fbbfd48f2c8c6633df99af9b5b9e455bdbf0d1
+
+**What ran.** Every unit of 0012, in its order, on one NVIDIA H100 80GB HBM3, the registered class, at
+`0a6456c69229`, the commit that carries 0012, under torch 2.14.1+cu130 and transformers 5.17.0. All six passes
+are complete, by handoffs scored: the two-arm run in `native` 25 of 25; the two-arm run in `long` 35 of 35;
+the reduced-size pass in `native` 25 of 25; the reduced-size pass in `long` 35 of 35; keys and values in
+`native` 25 of 25; keys and values in `long` 35 of 35. No control failed, no pass was ended by an
+out-of-memory error, no unit was left by the cut-off and the run was not ended early. The first unit's first
+handoff started at 2026-12-03T03:09:49Z and the last pass ended at 2026-12-03T14:19:36Z. Each unit's first
+handoff was read alone and timed; its seconds, the projection for its pass and the hours the stages that read
+handoffs took: the two-arm run in `native` 243 seconds, 1.22 hours projected, 0.75 taken; the two-arm run in
+`long` 607 seconds, 3.53 hours projected, 2.56 taken; the reduced-size pass in `native` 367 seconds, 1.84
+hours projected, 1.15 taken; the reduced-size pass in `long` 838 seconds, 4.87 hours projected, 3.58 taken;
+keys and values in `native` 275 seconds, 1.38 hours projected, 0.66 taken; keys and values in `long` 617
+seconds, 3.58 hours projected, 2.29 taken. The projection started, skipped and ended nothing. Every reading
+here is from `run_a --summarize`, `python -m passing_check.readers` or `python -m passing_check.gold` over the
+pulled output, whose checksum list is `5bada704769e1eae902b42c689bd8acdc84e7d13a1063c97122a73e752364813`,
+computed on a second machine at the same commit, except the span figures of the keys-and-values paragraph (two
+per cell), as said there; each summary recomputed on that machine equals the card's own value for value. Read
+from the card's files as written, which that list holds: the timed-first figures with the time the first
+handoff started, the peaks of memory and the control readings per handoff (the runs' reports), and the
+allocator warnings (the run logs). The time the last pass ended and the hours taken are from the card's status
+log, which the list does not hold.
+
+**Memory.** The largest peak of allocated memory over a cell's handoffs and passes was 24.97 GiB in `native`
+and 39.74 GiB in `long`. 0012's three estimates for `long` were 37.3, 49.7 and 59.7 GiB: the peak is above the
+first and below the other two. The run logs hold allocator warnings: 1 in each pass of `native` and 93 in each
+pass of `long`. The first of the run, in full: "[W1203 03:11:34.102450818 CUDACachingAllocator.cpp:3934]
+memory allocation failed with OOM on device 0 while trying to allocate 526385152 bytes (free: 302186496,
+total: 85019590656)." By the order of the lines in the run logs, in each pass of `native` the one warning
+precedes the first handoff's progress line, and in each pass of `long` every one of the 35 handoffs drew
+between 1 and 8 warnings before its progress line, the same counts in the three passes, and was then scored.
+The line has the form of the allocator warnings in the first reader's `long` run logs: 0006 counts 25 in its
+pass and 0009 counts 25 in each of its two, and both read them under 0005 as no stop; the run logs of 0004's
+two `long` passes, of which 0004 states no count, hold 25 each. It prints neither that memory was freed nor
+that the allocation was tried again: that it was is inferred from each pass going on with no error and every
+handoff scored with its controls passing. On that inference, under 0005's reading, which 0012 adopts, none is
+an out-of-memory error. The logs print no cause.
+
+**Controls.** None failed. In every pass the fresh repeat on the first handoff read exactly zero with an
+identical decode. Then, per pass: the prefix copy on its first handoff (limit 0.005), and over all its
+handoffs the first-layer key (limit 1e-6) and its own check of the arms (within 0.1% of 1, or exact). The
+two-arm run in `native`: prefix copy 1.6e-4; first-layer key at most 4.7e-11; RANDOM over REUSE on the key
+deviation within 2.4e-9 of 1. The two-arm run in `long`: prefix copy 3.2e-4; first-layer key at most 1.1e-10;
+RANDOM over REUSE on the key deviation within 2.3e-9 of 1. The reduced-size pass in `native`: prefix copy
+1.6e-4; first-layer key at most 4.7e-11; each arm's key deviation over its scale squared times REUSE's within
+8.1e-8 of 1. The reduced-size pass in `long`: prefix copy 3.2e-4; first-layer key at most 1.1e-10; each arm's
+key deviation over its scale squared times REUSE's within 8.1e-8 of 1. Keys and values in `native`: prefix
+copy 1.6e-4; first-layer key at most 4.7e-11; KEYS read REUSE's key deviation and a value deviation of 0, and
+VALUES the reverse, exactly. Keys and values in `long`: prefix copy 3.2e-4; first-layer key at most 1.1e-10;
+KEYS read REUSE's key deviation and a value deviation of 0, and VALUES the reverse, exactly.
+
+**Readings against FRESH.** As in 0004: median [p10, p90] over handoffs of the mean key deviation (key), the
+mean KL per token (KL), top-token agreement (top), the common share (share) and the named-set overlap
+(overlap); then handoffs whose decode changed, whose named set changed, and whose decode ended within 384
+tokens.
+- `native` REUSE: key 0.089 [0.053, 0.19]; KL 0.13 [0.078, 0.20]; top 0.92 [0.90, 0.95]; share 0.38 [0.28,
+  0.49]; overlap 0.75 [0.50, 0.88]; 25/25, 23/25, 24/25.
+- `native` RANDOM: key 0.089 [0.053, 0.19]; KL 1.06 [0.44, 1.75]; top 0.72 [0.59, 0.86]; share 0.11 [0.023,
+  0.32]; overlap 0 [0, 0.43]; 25/25, 25/25, 4/25.
+- `native`: the ratio of the two median KLs above, RANDOM over REUSE, is 7.97: the factor of ten expected in
+  0002 was not met. FRESH's decode was degenerate by 0002's fallback on 0 of 25 handoffs, as on the first
+  reader, so the names readings are reported.
+- `native` ladder, at 1, 0.3, 0.1, 0.03, 0.01 of the anchor 2.03: handoffs passing 25, 25, 23, 3, 0 of 25;
+  among them, decode changed 25, 25, 23, 3, 0 and named set changed 23, 23, 21, 3, 0; median share of those
+  passing 0.38, 0.38, 0.38, 0.38, --; median overlap 0.75, 0.75, 0.75, 0.60, --.
+- `long` REUSE: key 0.13 [0.057, 0.24]; KL 0.15 [0.083, 0.22]; top 0.91 [0.88, 0.95]; share 0.33 [0.27, 0.48];
+  overlap 0.60 [0.22, 1.00]; 35/35, 31/35, 28/35.
+- `long` RANDOM: key 0.13 [0.057, 0.24]; KL 2.52 [0.76, 5.12]; top 0.48 [0.22, 0.76]; share 0.068 [0.016,
+  0.24]; overlap 0 [0, 0.55]; 35/35, 33/35, 4/35.
+- `long`: the ratio of the two median KLs above, RANDOM over REUSE, is 17.27: the factor of ten expected in
+  0002 was met. FRESH's decode was degenerate by 0002's fallback on 2 of 35 handoffs (none on the first
+  reader); 2 times 4 is at most 35, so the names readings and the gold-file reading are reported.
+- `long` ladder, at 1, 0.3, 0.1, 0.03, 0.01 of the anchor 2.04: handoffs passing 35, 35, 27, 7, 0 of 35; among
+  them, decode changed 35, 35, 27, 7, 0 and named set changed 31, 31, 23, 6, 0; median share of those passing
+  0.33, 0.33, 0.36, 0.31, --; median overlap 0.60, 0.60, 0.67, 0.50, --.
+
+**Ordering across handoffs under REUSE.** Rank correlation of the mean key deviation with the mean KL, with
+one minus the common share and with one minus the named-set overlap; 95% interval; 0002's wording. With 25 and
+35 handoffs these intervals are wide. Then the area under the curve of the key deviation as a predictor of
+"the named set changed".
+- `native`: 0.25 [-0.13, 0.59] "does not order"; -0.14 [-0.49, 0.30] "does not order"; 0.05 [-0.44, 0.50]
+  "does not order"; area under the curve undefined, 23 of 25 changed.
+- `long`: 0.29 [-0.08, 0.59] "does not order"; 0.02 [-0.35, 0.39] "does not order"; 0.23 [-0.17, 0.56] "does
+  not order"; area under the curve undefined, 31 of 35 changed.
+
+**Reduced-size pass.** As in 0004: the same readings and counts, in the same order, under RANDOM's noise at
+each reduced size, and the handoffs by where REUSE falls against that handoff's own four noise arms, which
+share one draw and among which equal arms count as ordered.
+- `native` brackets, KL: 0 in "below 0.1", 0 in "0.1 to 0.3", 5 in "0.3 to 0.6", 20 in "0.6 to 1", 0 in "at or
+  above 1", 0 in "not ordered"; one minus the share: 0 in "below 0.1", 1 in "0.1 to 0.3", 8 in "0.3 to 0.6",
+  11 in "0.6 to 1", 0 in "at or above 1", 5 in "not ordered".
+- `native` noise at 0.1: key 0.00089 [0.00053, 0.0019]; KL 0.00070 [0.00036, 0.0021]; top 1.00 [0.98, 1.00];
+  share 0.93 [0.63, 1.00]; overlap 1.00 [0.67, 1.00]; 18/25, 5/25, 25/25.
+- `native` noise at 0.3: key 0.0080 [0.0047, 0.017]; KL 0.0086 [0.0044, 0.020]; top 0.98 [0.96, 0.99]; share
+  0.59 [0.42, 0.87]; overlap 1.00 [0.67, 1.00]; 25/25, 12/25, 25/25.
+- `native` noise at 0.6: key 0.032 [0.019, 0.068]; KL 0.080 [0.047, 0.14]; top 0.93 [0.88, 0.96]; share 0.42
+  [0.28, 0.53]; overlap 0.67 [0.33, 1.00]; 25/25, 22/25, 25/25.
+- `long` brackets, KL: 0 in "below 0.1", 0 in "0.1 to 0.3", 10 in "0.3 to 0.6", 25 in "0.6 to 1", 0 in "at or
+  above 1", 0 in "not ordered"; one minus the share: 0 in "below 0.1", 2 in "0.1 to 0.3", 5 in "0.3 to 0.6",
+  15 in "0.6 to 1", 1 in "at or above 1", 12 in "not ordered".
+- `long` noise at 0.1: key 0.0013 [0.00057, 0.0024]; KL 0.00090 [0.00047, 0.0017]; top 0.99 [0.98, 1.00];
+  share 0.76 [0.53, 1.00]; overlap 1.00 [0.50, 1.00]; 30/35, 13/35, 33/35.
+- `long` noise at 0.3: key 0.012 [0.0051, 0.022]; KL 0.014 [0.0061, 0.027]; top 0.97 [0.96, 0.99]; share 0.53
+  [0.29, 0.75]; overlap 0.71 [0, 1.00]; 35/35, 24/35, 33/35.
+- `long` noise at 0.6: key 0.046 [0.020, 0.087]; KL 0.15 [0.052, 0.22]; top 0.91 [0.88, 0.95]; share 0.39
+  [0.26, 0.49]; overlap 0.60 [0.30, 0.86]; 35/35, 34/35, 33/35.
+
+**Keys and values, teacher-forced.** As in 0009, with no decode under the two arms: median [p10, p90] over
+handoffs, each against FRESH, of the key and value deviations over the matched tokens of the prompt (key,
+value) and, over the scored tokens, of the mean KL (KL), the KL at the first token (first) and after it
+(rest), top-token agreement (top) and the arm's mean KL over that of REUSE made again (over REUSE); then the
+handoffs with FRESH's first token. The summarizer gives the sum of c(REUSE, REUSE) over twice the summed KL
+over all scored tokens. At the first scored token and over the tokens after it that figure is computed apart
+from the summarizer, from the pass's per-token arrays: per handoff, over the span's scored tokens, the sum of
+c(REUSE, REUSE) over twice the summed KL; then the median and the 10th and 90th percentiles over handoffs by
+the summarizer's rule. 0009 gives the same two figures for the first reader, by the same rule. They are held
+in `summaries/run-a-4b/halves-spans.json`.
+- `native` KEYS: key 0.089 [0.053, 0.19]; value 0 [0, 0]; KL 0.12 [0.052, 0.25]; first 0.00070 [1.9e-06,
+  0.68]; rest 0.12 [0.048, 0.25]; top 0.93 [0.91, 0.97]; over REUSE 0.81 [0.45, 1.32]; 23 of 25.
+- `native` VALUES: key 0 [0, 0]; value 0.11 [0.061, 0.23]; KL 0.16 [0.085, 0.21]; first 0.051 [8.0e-09,
+  11.99]; rest 0.14 [0.079, 0.21]; top 0.92 [0.90, 0.95]; over REUSE 1.10 [0.73, 1.40]; 17 of 25.
+- `native` REUSE made again: key 0.089 [0.053, 0.19]; value 0.11 [0.061, 0.23]; KL 0.13 [0.078, 0.20]; first
+  0.015 [0.00013, 7.99]; rest 0.13 [0.078, 0.20]; 19 of 25. Shares of the variance of REUSE's shift, medians
+  taken quantity by quantity: all scored tokens: K 0.67 [0.45, 0.83], V 0.77 [0.57, 1.03], remainder -0.48
+  [-0.72, -0.047], "the values carry it"; the first scored token: K 0.82 [0.38, 1.17], V 1.26 [-0.047, 1.79],
+  remainder -0.84 [-1.61, 0.15], "each alone carries it"; the tokens after it: K 0.67 [0.45, 0.83], V 0.77
+  [0.57, 1.03], remainder -0.48 [-0.72, -0.047], "the values carry it". The sum of c(REUSE, REUSE) over twice
+  the summed KL: 0.67 [0.48, 0.97] over all scored tokens; 2.9e-05 [4.4e-07, 0.015] at the first scored token
+  and 0.70 [0.55, 0.97] over the tokens after it. The value deviation under REUSE against its mean KL: 0.27
+  [-0.11, 0.59] "does not order". FRESH, the mean over the scored tokens of its entropy: 0.21 [0.16, 0.28]
+  nats, 1.6e-07 [2.1e-09, 0.00021] at the first scored token and 0.21 [0.16, 0.28] over the tokens after it;
+  of its top-token probability: 0.92 [0.90, 0.94], 1.00 [1.00, 1.00] and 0.92 [0.89, 0.94].
+- `long` KEYS: key 0.13 [0.057, 0.24]; value 0 [0, 0]; KL 0.12 [0.050, 0.21]; first 0.14 [0.00019, 4.15]; rest
+  0.10 [0.047, 0.21]; top 0.93 [0.89, 0.96]; over REUSE 0.75 [0.40, 1.14]; 21 of 35.
+- `long` VALUES: key 0 [0, 0]; value 0.15 [0.074, 0.27]; KL 0.19 [0.090, 0.27]; first 11.23 [0.0061, 23.95];
+  rest 0.13 [0.088, 0.18]; top 0.91 [0.89, 0.94]; over REUSE 1.10 [0.72, 1.70]; 12 of 35.
+- `long` REUSE made again: key 0.13 [0.057, 0.24]; value 0.15 [0.074, 0.27]; KL 0.15 [0.083, 0.22]; first 1.40
+  [0.0029, 14.33]; rest 0.14 [0.081, 0.21]; 14 of 35. Shares of the variance of REUSE's shift, medians taken
+  quantity by quantity: all scored tokens: K 0.60 [0.44, 0.91], V 0.67 [0.52, 0.92], remainder -0.31 [-0.56,
+  -0.21], "split"; the first scored token: K 0.71 [0.16, 2.50], V 1.41 [0.58, 3.61], remainder -1.14 [-4.59,
+  -0.24], "each alone carries it"; the tokens after it: K 0.60 [0.44, 0.91], V 0.67 [0.52, 0.92], remainder
+  -0.31 [-0.56, -0.20], "split". The sum of c(REUSE, REUSE) over twice the summed KL: 0.66 [0.43, 0.95] over
+  all scored tokens; 0.00086 [1.7e-05, 0.12] at the first scored token and 0.74 [0.55, 0.98] over the tokens
+  after it. The value deviation under REUSE against its mean KL: 0.25 [-0.11, 0.55] "does not order". FRESH,
+  the mean over the scored tokens of its entropy: 0.25 [0.18, 0.34] nats, 0.00013 [3.4e-06, 0.055] at the
+  first scored token and 0.25 [0.18, 0.35] over the tokens after it; of its top-token probability: 0.91 [0.87,
+  0.93], 1.00 [0.99, 1.00] and 0.91 [0.87, 0.93].
+
+**The two readers, side by side.** The first reader's figures are the published ones 0012 names; the cells are
+its 25 and 35 handoffs, every array of the prepared cells equal value for value. Per cell, the first reader's
+figure, the second's, and 0012's word. Then, with no word: REUSE's median KL on each and the second over the
+first; with the keys fresh, the median over handoffs of the KL over REUSE's made again, on each; and between
+the readers, paired by handoff, the rank correlation of the mean KL under REUSE and of the mean key deviation,
+each with its interval, 0002's word and the median over handoffs of the second over the first. These intervals
+are wide too.
+- `native`, 25 handoffs paired, 1,062,519 values equal: the ratio of the median KLs 40.82 and 7.97, "does not
+  repeat"; the key deviation against the KL "does not order" (-0.08) and "does not order" (0.25), "repeats";
+  the fullest bracket of the noise ruler "0.3 to 0.6" (24 handoffs) and "0.6 to 1" (20), "does not repeat";
+  the keys and the values over all scored tokens "split" and "the values carry it", "does not repeat". With no
+  word: REUSE's median KL 0.24 and 0.13, the second over the first, of the unrounded medians, 0.5643; with the
+  keys fresh 0.86 and 1.10; between the readers, the KL 0.41 [-0.02, 0.74] "does not order", median ratio
+  0.66; the key deviation 0.99 [0.93, 1.00] "orders", median ratio 1.21.
+- `long`, 35 handoffs paired, 2,983,461 values equal: the ratio of the median KLs 37.40 and 17.27, "repeats";
+  the key deviation against the KL "does not order" (0.25) and "does not order" (0.29), "repeats"; the fullest
+  bracket of the noise ruler "0.3 to 0.6" (31 handoffs) and "0.6 to 1" (25), "does not repeat"; the keys and
+  the values over all scored tokens "split" and "split", "repeats". With no word: REUSE's median KL 0.30 and
+  0.15, the second over the first, of the unrounded medians, 0.4917; with the keys fresh 0.88 and 1.10;
+  between the readers, the KL 0.43 [0.08, 0.69] "orders weakly", median ratio 0.50; the key deviation 0.98
+  [0.94, 0.99] "orders", median ratio 1.19.
+
+**The gold-file reading.** 0010's reading on this reader's decodes, by `python -m passing_check.gold` under
+tokenizers 0.23.3 and transformers 5.17.0, with the arm set `two-arm-and-noise` in both cells by 0012's rule,
+both reduced-size passes having completed. Counts as in 0011: per row, the handoffs that name a gold file,
+those with a FULL match, those whose only matches are ambiguous, those that name every gold path; then, for an
+arm, the four against FRESH: kept, lost, gained, neither. The tool printed one line per cell and no decode's
+text.
+- `native`, 25 handoffs over 16 instances; a gold path has a FULL match in R on 25: the recorded response 24,
+  21, 0, 24; FRESH 21, 20, 0, 21; REUSE 20, 19, 0, 20 then 19, 2, 1, 3; RANDOM 5, 5, 0, 5 then 4, 17, 1, 3;
+  noise at 0.6 21, 20, 0, 21 then 20, 1, 1, 3; noise at 0.3 22, 22, 0, 22 then 21, 0, 1, 3; noise at 0.1 22,
+  22, 0, 22 then 21, 0, 1, 3.
+- `long`, 35 handoffs over 21 instances; a gold path has a FULL match in R on 34: the recorded response 32,
+  29, 0, 29; FRESH 29, 21, 2, 26; REUSE 21, 19, 2, 18 then 20, 9, 1, 5; RANDOM 3, 3, 0, 3 then 3, 26, 0, 6;
+  noise at 0.6 27, 21, 3, 25 then 26, 3, 1, 5; noise at 0.3 27, 21, 2, 25 then 26, 3, 1, 5; noise at 0.1 29,
+  21, 1, 26 then 29, 0, 0, 6.
+- `native`, REUSE beside noise at 0.1 where FRESH names a gold file: 21 of 25 handoffs, over 15 instances,
+  above the floor. "REUSE loses it on more handoffs than the noise does": 2 against 0. Of the 15 instances 2
+  vote, 2 for REUSE losing more and 0 for the noise; the exact two-sided sign test reads 0.50. The area under
+  the curve of REUSE's mean key deviation as a predictor of "lost" is undefined, 2 of 21 lost.
+- `long`, REUSE beside noise at 0.1 where FRESH names a gold file: 29 of 35 handoffs, over 19 instances, above
+  the floor. "REUSE loses it on more handoffs than the noise does": 9 against 0. Of the 19 instances 9 vote, 9
+  for REUSE losing more and 0 for the noise; the exact two-sided sign test reads 0.0039. The area under the
+  curve of REUSE's mean key deviation as a predictor of "lost" is 0.59 (9 of 29 lost).
+- `native`, the same counts against the edited files: the recorded response 24, 21, 0, 24; FRESH 22, 21, 0,
+  21; REUSE 20, 19, 0, 20 then 19, 3, 1, 2; RANDOM 5, 5, 0, 5 then 4, 18, 1, 2; noise at 0.6 21, 20, 0, 21
+  then 20, 2, 1, 2; noise at 0.3 22, 22, 0, 22 then 21, 1, 1, 2; noise at 0.1 23, 23, 0, 22 then 22, 0, 1, 2.
+- `long`, the same counts against the edited files: the recorded response 33, 30, 0, 27; FRESH 30, 22, 1, 23;
+  REUSE 22, 19, 1, 16 then 21, 9, 1, 4; RANDOM 3, 3, 0, 2 then 3, 27, 0, 5; noise at 0.6 29, 22, 1, 22 then
+  28, 2, 1, 4; noise at 0.3 29, 22, 1, 23 then 28, 2, 1, 4; noise at 0.1 30, 22, 1, 23 then 30, 0, 0, 5.
+
+**Against 0012's two expectations.** No wording was changed after the run. First, missed: two of its four
+parts did not hold, each in one cell (the ratio in `native`, the factor of two in `long`). The ratio at least
+ten in both cells: missed in `native` (7.97) and met in `long` (17.27). The key deviation "does not order" the
+KL in both: met ("does not order" and "does not order"). REUSE's median KL within a factor of two of the first
+reader's: missed in `long` (0.4917 of it) and met in `native` (0.5643 of it); against the first reader's
+medians as 0012 printed them, 0.24 and 0.30, the outcome is the same. With the keys fresh, at least half of
+REUSE's KL remains: met (1.10 and 1.10). Second, missed: four of its seven parts did not hold: those two, the
+fullest bracket in both cells, and the KL's interval between the readers in `native`. Its further parts: the
+fullest bracket of the ruler "0.3 to 0.6" in both cells: missed in both cells ("0.6 to 1" and "0.6 to 1");
+between the readers the key deviation "orders" in both: met ("orders" and "orders"); the KL's interval
+excludes zero in both: missed in `native` ([-0.02, 0.74]) and met in `long` ([0.08, 0.69]). Of 0012's eight
+words, four read "repeats". 0012 stated no expectation for the gold-file reading on this reader.
+
+**Done twice, or outside the letter.** The registered gold-file tool was run on `native` twice on the second
+machine: the first run computed the reading and could not write its output to its place, and the second wrote
+it. The two outputs are the same bytes (`98cef0eacfc7fb6b151131805f31bcdc4c0a3dcb49c40f74b61b682a2a41ccd8` as
+written; the published file is that output with its line ends made line feeds). The reader comparison was run
+twice there too: first on this reader's summaries made again on that machine, whose bytes are in no checksum
+list, then on the card's own, the files the pull's list names. The two runs' outputs are equal in every value
+but the digests of the summaries read: 118 of 124 fields, the other six being those digests. The published
+files are the second run's. Seven copies of the output were taken off the card while the run went on: one
+after each of the six passes, the last of them after the last pass ended and before the summaries were made,
+and one while unit 4 ran; they are so placed by their folders' times on the second machine against the card's
+status log, two clocks whose offset was not measured. That none was opened before the last pass ended is
+stated here and cannot be shown by a file. Nothing else.
+
+**What this entry does not say.** The second reader is of the first reader's family, with its tokenizer and
+chat template, not another family; `long` is beyond the trained context on both. The readings are descriptive:
+no hypothesis was registered, and "repeats" is a comparison of two readouts by 0012's rule, not a test. It
+reads no resolved task: a summary that names the gold file has not fixed it. Handoffs of an instance are not
+independent, so the counts of handoffs carry no test; the gold-file test votes by instance and is read once in
+each cell, with no correction registered for the two cells or for the two readers. A decode is capped at 384
+tokens, and neither reader was the system's own. The first reader's entries stand as they are.
+
+**Published with this entry.** Under `summaries/run-a-4b/`: this reader's six summaries, the card's own files,
+each the file the pull's checksum list names; the two gold-file summaries (`gold-files/`) and the two
+reader-comparison files (`readers/`), which are the tools' output as written on the second machine with its
+line ends made line feeds and nothing else changed; `halves-spans.json`, the two span figures per handoff;
+`SHA256SUMS` (`e8ca2471f86818661bb7dbc3fe0a082d0c8f6542a615889383eba1fef9417534`), which lists those eleven
+files; and `pull-SHA256SUMS`, the pull's checksum list named above, which also lists the raw output. The raw
+output is not in this repository.
+
+**Status.** `[BASELINE]` Ran as registered; numbers here. No hypothesis was registered, so no verdict is set.
+0004, 0006, 0007, 0009, 0011 and 0012 stand unchanged.

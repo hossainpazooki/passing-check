@@ -1,0 +1,432 @@
+{
+ "what": "the sum of c(REUSE, REUSE) over twice the summed KL, per span of the scored tokens, in the keys-and-values pass run teacher-forced; computed from the pass's per-token arrays cov_reuse_reuse and reuse_kl, apart from the summarizer",
+ "spans": {
+  "first": "the first scored token",
+  "rest": "the tokens after it",
+  "all": "all scored tokens"
+ },
+ "cells": {
+  "native": {
+   "handoffs": 25,
+   "first": {
+    "n": 25,
+    "median": 2.9344831466839494e-05,
+    "p10": 4.3672882151517976e-07,
+    "p90": 0.015001375693182491
+   },
+   "rest": {
+    "n": 25,
+    "median": 0.7024583931643579,
+    "p10": 0.5498331871561494,
+    "p90": 0.9714801255436645
+   },
+   "all": {
+    "n": 25,
+    "median": 0.6714598642471876,
+    "p10": 0.4805838405294521,
+    "p90": 0.9711917234048607
+   },
+   "all_in_the_summary": {
+    "n": 25,
+    "median": 0.6714598642471876,
+    "p10": 0.4805838405294521,
+    "p90": 0.9711917234048607
+   },
+   "report_sha256": "f53aa949085a79c6ed70c6de6fb00f58667652c1e5d571df91ec2ea4f87e186b",
+   "summary_sha256": "ed14ee02f40071c58432e7e57dfd9ca99c331a407aafdad59df42a8a611645d6",
+   "per_handoff": [
+    {
+     "handoff": "20241025_composio_swekit/astropy__astropy-14539_traj#96",
+     "first": 1.8322942384937847e-07,
+     "rest": 0.6364794578504314,
+     "all": 0.4805838405294521
+    },
+    {
+     "handoff": "20241016_composio_swekit/astropy__astropy-13033_traj#80",
+     "first": 0.01843972022491315,
+     "rest": 0.7841327411047416,
+     "all": 0.7837562900193866
+    },
+    {
+     "handoff": "20241016_composio_swekit/astropy__astropy-14096_traj#60",
+     "first": 2.9344831466839494e-05,
+     "rest": 0.5903577859387511,
+     "all": 0.5223201744744154
+    },
+    {
+     "handoff": "20241016_composio_swekit/astropy__astropy-14182_traj#68",
+     "first": 1.569067164703454e-05,
+     "rest": 0.6723811206827949,
+     "all": 0.6714598642471876
+    },
+    {
+     "handoff": "20241016_composio_swekit/astropy__astropy-14309_traj#46",
+     "first": 0.015001375693182491,
+     "rest": 0.7260551236310955,
+     "all": 0.7259273592332953
+    },
+    {
+     "handoff": "20241016_composio_swekit/astropy__astropy-14508_traj#62",
+     "first": 0.029491969594744354,
+     "rest": 0.6955206751833345,
+     "all": 0.695488672088547
+    },
+    {
+     "handoff": "20241016_composio_swekit/astropy__astropy-14995_traj#54",
+     "first": 0.009212292141779896,
+     "rest": 0.8368089876105704,
+     "all": 0.8362592793616552
+    },
+    {
+     "handoff": "20241016_composio_swekit/astropy__astropy-7166_traj#88",
+     "first": 2.772386107016605e-06,
+     "rest": 0.3974885081592716,
+     "all": 0.39730367908351094
+    },
+    {
+     "handoff": "20241016_composio_swekit/astropy__astropy-7606_traj#88",
+     "first": 0.00032886113315662213,
+     "rest": 0.7556206605318899,
+     "all": 0.7556099528459796
+    },
+    {
+     "handoff": "20241016_composio_swekit/django__django-10554_traj#66",
+     "first": 9.005524786467826e-05,
+     "rest": 0.9714801255436645,
+     "all": 0.9711917234048607
+    },
+    {
+     "handoff": "20241016_composio_swekit/django__django-10880_traj#60",
+     "first": 0.00021155725621556737,
+     "rest": 0.6462530769899634,
+     "all": 0.6462505257447125
+    },
+    {
+     "handoff": "20241016_composio_swekit/django__django-10999_traj#54",
+     "first": 0.00031339199660939505,
+     "rest": 0.6225323998667315,
+     "all": 0.6225322279893929
+    },
+    {
+     "handoff": "20241016_composio_swekit/django__django-11066_traj#50",
+     "first": 1.8799450422882624e-05,
+     "rest": 0.7284959121683596,
+     "all": 0.7283717116760094
+    },
+    {
+     "handoff": "20241025_composio_swekit/astropy__astropy-13033_traj#60",
+     "first": 0.0019493742239377564,
+     "rest": 0.7416645524949744,
+     "all": 0.7416483268011003
+    },
+    {
+     "handoff": "20241025_composio_swekit/astropy__astropy-14096_traj#80",
+     "first": 3.1070366088488827e-06,
+     "rest": 0.8116061790071228,
+     "all": 0.8018228330683121
+    },
+    {
+     "handoff": "20241025_composio_swekit/astropy__astropy-14182_traj#78",
+     "first": 4.3672882151517976e-07,
+     "rest": 0.7024583931643579,
+     "all": 0.6141288516642986
+    },
+    {
+     "handoff": "20241025_composio_swekit/astropy__astropy-14309_traj#56",
+     "first": 2.590533786298053e-06,
+     "rest": 1.467058983022756,
+     "all": 1.2617411871380173
+    },
+    {
+     "handoff": "20241025_composio_swekit/astropy__astropy-14365_traj#119",
+     "first": 1.0990863239593305e-07,
+     "rest": 0.8092404403986205,
+     "all": 0.6027033738085386
+    },
+    {
+     "handoff": "20241025_composio_swekit/astropy__astropy-14508_traj#90",
+     "first": 2.8884209211606857e-05,
+     "rest": 0.7410500069979572,
+     "all": 0.566305501573329
+    },
+    {
+     "handoff": "20241025_composio_swekit/astropy__astropy-14995_traj#74",
+     "first": 0.0005383090825364482,
+     "rest": 1.3861539204463964,
+     "all": 1.3861109932583502
+    },
+    {
+     "handoff": "20241025_composio_swekit/astropy__astropy-7166_traj#66",
+     "first": 8.650769390003082e-07,
+     "rest": 0.6467758760224833,
+     "all": 0.6467653856918548
+    },
+    {
+     "handoff": "20241025_composio_swekit/astropy__astropy-7336_traj#26",
+     "first": 0.00015026077091678436,
+     "rest": 0.7020503335664429,
+     "all": 0.7012281079250544
+    },
+    {
+     "handoff": "20241025_composio_swekit/astropy__astropy-7671_traj#76",
+     "first": 4.364816339375385e-06,
+     "rest": 0.5498331871561494,
+     "all": 0.5490879431873488
+    },
+    {
+     "handoff": "20241025_composio_swekit/django__django-10999_traj#64",
+     "first": 1.4865176531853277e-05,
+     "rest": 0.37725679492936126,
+     "all": 0.3772547627096923
+    },
+    {
+     "handoff": "20241025_composio_swekit/django__django-11066_traj#36",
+     "first": 0.005985646582431885,
+     "rest": 0.5707173065360927,
+     "all": 0.5707172777215644
+    }
+   ]
+  },
+  "long": {
+   "handoffs": 35,
+   "first": {
+    "n": 35,
+    "median": 0.0008580973000922363,
+    "p10": 1.6963052852853648e-05,
+    "p90": 0.12095163353472616
+   },
+   "rest": {
+    "n": 35,
+    "median": 0.743231772396412,
+    "p10": 0.5465919745243951,
+    "p90": 0.9845484510733749
+   },
+   "all": {
+    "n": 35,
+    "median": 0.6553202249117777,
+    "p10": 0.43495185248191154,
+    "p90": 0.9525211695955145
+   },
+   "all_in_the_summary": {
+    "n": 35,
+    "median": 0.6553202249117777,
+    "p10": 0.43495185248191154,
+    "p90": 0.9525211695955145
+   },
+   "report_sha256": "0084b88199494285e43a68e508a31b0de5555386eadb9e1227f277260462bee1",
+   "summary_sha256": "2354455a0fac9bcec6642cb7a95d35985f8775cb4c5cc2c81d2603e315d62b4c",
+   "per_handoff": [
+    {
+     "handoff": "20241016_composio_swekit/django__django-11087_traj#152",
+     "first": 0.2321617840048033,
+     "rest": 1.0969288582678833,
+     "all": 1.076932413021656
+    },
+    {
+     "handoff": "20241016_composio_swekit/astropy__astropy-12907_traj#97",
+     "first": 0.027904300350897734,
+     "rest": 0.6720260940702663,
+     "all": 0.6719368607118701
+    },
+    {
+     "handoff": "20241016_composio_swekit/astropy__astropy-13236_traj#126",
+     "first": 0.023545297858605922,
+     "rest": 0.8973778028840554,
+     "all": 0.8969439433492233
+    },
+    {
+     "handoff": "20241016_composio_swekit/astropy__astropy-13398_traj#133",
+     "first": 0.0008580973000922363,
+     "rest": 0.8336870162290053,
+     "all": 0.6174659538616374
+    },
+    {
+     "handoff": "20241016_composio_swekit/astropy__astropy-13453_traj#109",
+     "first": 0.006955283769979603,
+     "rest": 0.6258561455856424,
+     "all": 0.5191213223838691
+    },
+    {
+     "handoff": "20241016_composio_swekit/astropy__astropy-13579_traj#123",
+     "first": 0.06109600921694434,
+     "rest": 0.8405424552117116,
+     "all": 0.7184755731385578
+    },
+    {
+     "handoff": "20241016_composio_swekit/astropy__astropy-13977_traj#118",
+     "first": 9.461307379547487e-05,
+     "rest": 0.9296020112345258,
+     "all": 0.6212353683839741
+    },
+    {
+     "handoff": "20241016_composio_swekit/astropy__astropy-14365_traj#153",
+     "first": 0.00010538302394275475,
+     "rest": 0.743231772396412,
+     "all": 0.7353549689630157
+    },
+    {
+     "handoff": "20241016_composio_swekit/astropy__astropy-14369_traj#108",
+     "first": 0.006732203685619609,
+     "rest": 0.5465919745243951,
+     "all": 0.5358363316006223
+    },
+    {
+     "handoff": "20241016_composio_swekit/astropy__astropy-14539_traj#114",
+     "first": 0.12095163353472616,
+     "rest": 1.2622322526474188,
+     "all": 1.2622252249118977
+    },
+    {
+     "handoff": "20241016_composio_swekit/astropy__astropy-14598_traj#103",
+     "first": 0.009801235750157582,
+     "rest": 1.1270437855160125,
+     "all": 1.0979032527355859
+    },
+    {
+     "handoff": "20241016_composio_swekit/astropy__astropy-7336_traj#119",
+     "first": 4.540439241638722e-06,
+     "rest": 0.4448135219144644,
+     "all": 0.3977282817558846
+    },
+    {
+     "handoff": "20241016_composio_swekit/astropy__astropy-7671_traj#85",
+     "first": 8.932193857411278e-05,
+     "rest": 0.8803398714734776,
+     "all": 0.6553202249117777
+    },
+    {
+     "handoff": "20241016_composio_swekit/astropy__astropy-8707_traj#108",
+     "first": 0.0007077912510624092,
+     "rest": 0.5621827600597374,
+     "all": 0.5619928058682571
+    },
+    {
+     "handoff": "20241016_composio_swekit/astropy__astropy-8872_traj#117",
+     "first": 0.5552551878300999,
+     "rest": 0.9525552122611234,
+     "all": 0.9525211695955145
+    },
+    {
+     "handoff": "20241016_composio_swekit/django__django-10097_traj#111",
+     "first": 1.6399739742104242e-05,
+     "rest": 0.9845484510733749,
+     "all": 0.7214892956918152
+    },
+    {
+     "handoff": "20241016_composio_swekit/django__django-10914_traj#128",
+     "first": 1.8599262672738223e-06,
+     "rest": 0.795524135552118,
+     "all": 0.7344054385773561
+    },
+    {
+     "handoff": "20241016_composio_swekit/django__django-10973_traj#87",
+     "first": 0.00013451553082867906,
+     "rest": 0.7523602519363907,
+     "all": 0.7510528582683664
+    },
+    {
+     "handoff": "20241025_composio_swekit/astropy__astropy-12907_traj#104",
+     "first": 0.0018305300717244319,
+     "rest": 0.5042308554352488,
+     "all": 0.3586042938588395
+    },
+    {
+     "handoff": "20241025_composio_swekit/astropy__astropy-13236_traj#106",
+     "first": 0.0022120324593256162,
+     "rest": 0.7682339678731143,
+     "all": 0.7403738304533025
+    },
+    {
+     "handoff": "20241025_composio_swekit/astropy__astropy-13398_traj#116",
+     "first": 0.14080281629963248,
+     "rest": 0.7557053223449428,
+     "all": 0.5931734213555779
+    },
+    {
+     "handoff": "20241025_composio_swekit/astropy__astropy-13453_traj#102",
+     "first": 0.027219736525194306,
+     "rest": 0.6728760667049017,
+     "all": 0.5739534552649587
+    },
+    {
+     "handoff": "20241025_composio_swekit/astropy__astropy-13579_traj#98",
+     "first": 0.0710088832017306,
+     "rest": 0.594111690813638,
+     "all": 0.5845298048688321
+    },
+    {
+     "handoff": "20241025_composio_swekit/astropy__astropy-13977_traj#83",
+     "first": 0.0006782393564983385,
+     "rest": 0.7920842898718738,
+     "all": 0.7179906578973306
+    },
+    {
+     "handoff": "20241025_composio_swekit/astropy__astropy-14369_traj#132",
+     "first": 0.00020376621788121342,
+     "rest": 0.5966404677210868,
+     "all": 0.43495185248191154
+    },
+    {
+     "handoff": "20241025_composio_swekit/astropy__astropy-14598_traj#94",
+     "first": 0.0004327861402355179,
+     "rest": 0.9179897338329035,
+     "all": 0.7111453177819018
+    },
+    {
+     "handoff": "20241025_composio_swekit/astropy__astropy-8707_traj#152",
+     "first": 9.926927867519752e-05,
+     "rest": 0.47559882235803425,
+     "all": 0.368242159036563
+    },
+    {
+     "handoff": "20241025_composio_swekit/astropy__astropy-8872_traj#74",
+     "first": 0.00012806362582953968,
+     "rest": 0.6191881512699292,
+     "all": 0.540268365511403
+    },
+    {
+     "handoff": "20241025_composio_swekit/django__django-10097_traj#137",
+     "first": 0.0788672379572273,
+     "rest": 0.6507192948798016,
+     "all": 0.6486283959122138
+    },
+    {
+     "handoff": "20241025_composio_swekit/django__django-10554_traj#112",
+     "first": 1.6963052852853648e-05,
+     "rest": 0.9134793638056395,
+     "all": 0.570069547130639
+    },
+    {
+     "handoff": "20241025_composio_swekit/django__django-10880_traj#103",
+     "first": 0.0017016300494447037,
+     "rest": 0.7383843111133414,
+     "all": 0.7383443647816822
+    },
+    {
+     "handoff": "20241025_composio_swekit/django__django-10914_traj#104",
+     "first": 3.228805521883418e-05,
+     "rest": 0.7365032236050053,
+     "all": 0.7250897827452792
+    },
+    {
+     "handoff": "20241025_composio_swekit/django__django-10973_traj#78",
+     "first": 0.0988985974498267,
+     "rest": 0.6467448934285208,
+     "all": 0.6467428599670559
+    },
+    {
+     "handoff": "20241025_composio_swekit/django__django-11087_traj#97",
+     "first": 0.0003545513743954843,
+     "rest": 0.7374958084961551,
+     "all": 0.7325683347696115
+    },
+    {
+     "handoff": "20241025_composio_swekit/django__django-11095_traj#81",
+     "first": 0.00021484197896311298,
+     "rest": 0.6502678349191553,
+     "all": 0.6501627441079987
+    }
+   ]
+  }
+ }
+}
