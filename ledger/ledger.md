@@ -1497,3 +1497,63 @@ output is not in this repository.
 
 **Status.** `[BASELINE]` Ran as registered; numbers here. No hypothesis was registered, so no verdict is set.
 0004, 0006, 0007, 0009, 0011 and 0012 stand unchanged.
+
+### 0014 — 2026-12-23 — A read-out made after the outcomes were read: the keys and the values over REUSE on the tokens after the first
+
+prior-entries-sha256: d7d063448ab718f3a1846072ea1042eca6885f170eec95105541e5fb2b19799b
+
+**What this is.** A read-out on committed summaries, made on 2026-12-23 with every reading of 0004 to 0013
+known. It registers nothing and attaches no wording to any figure. No model ran for it and no stored decode
+was read: its figures come from the records of the runs 0009 and 0013 report. 0009 and 0013 give, for KEYS and
+VALUES, the median over handoffs of the arm's mean KL over that of REUSE made again on all scored tokens
+(0008's a and b). They give no such ratio on the tokens after the first scored one, which is the span of the
+cells with no wrapper (0008). This entry gives it, in all four cells, never pooled.
+
+**The rule.** Per handoff, from its row in the keys-and-values summary of its cell: the arm's mean KL per
+token against FRESH over the scored tokens after the first (`rest_kl`), over the same for REUSE made again.
+The scored tokens are the first 256 of the recorded response, or all of it where it is shorter, so the span
+is tokens 2 to 256; one handoff of `long` has 239 scored tokens, on both readers. Per cell and arm, the median
+with p10 and p90 over handoffs by 0002's rule (lower nearest rank), handoffs weighted equally. It is computed
+apart from the summarizer, from the summaries' per-handoff rows.
+
+**What was read.** Four summaries, each as committed. The first reader's, under
+`summaries/run-a-raw-and-halves/`, by 0009's digests: `out-native-halves` `55340e7a77f0a9ea` and
+`out-long-halves` `4bbe466b97452803`. The second reader's, under `summaries/run-a-4b/` and listed in its
+`SHA256SUMS`: `out-native-halves-teacher-forced`
+(`ed14ee02f40071c58432e7e57dfd9ca99c331a407aafdad59df42a8a611645d6`) and `out-long-halves-teacher-forced`
+(`2354455a0fac9bcec6642cb7a95d35985f8775cb4c5cc2c81d2603e315d62b4c`). The first reader's pass also decoded
+under its two arms and the second's did not (0012, 0013); the KL read here is over the recorded response's tokens
+on both.
+
+**Checked on each of the four.** Per handoff, the summary's own ratio over all scored tokens equals the arm's
+mean KL over that of REUSE made again. Per cell and arm, the median, p10 and p90 of that ratio, made again
+from the rows, equal the summary's. Per cell, the median, p10 and p90 of `rest_kl`, made again from the rows
+for each arm and for REUSE made again, equal the summary's. None failed.
+
+**The figures.** Median [p10, p90] over handoffs of the ratio on the tokens after the first scored one, for
+VALUES and for KEYS; then, already in 0009 and 0013, REUSE made again's mean KL on those tokens and the two
+ratios over all scored tokens.
+- first reader, `native`, 25 handoffs: VALUES 0.85 [0.69, 1.35]; KEYS 0.64 [0.42, 1.18]. REUSE made again
+  0.21 [0.14, 0.36]. Over all scored tokens: VALUES 0.86, KEYS 0.70.
+- first reader, `long`, 35 handoffs: VALUES 0.84 [0.61, 1.23]; KEYS 0.62 [0.35, 1.02]. REUSE made again 0.25
+  [0.17, 0.41]. Over all scored tokens: VALUES 0.88, KEYS 0.62.
+- second reader, `native`, 25 handoffs: VALUES 1.05 [0.77, 1.40]; KEYS 0.83 [0.46, 1.49]. REUSE made again
+  0.13 [0.078, 0.20]. Over all scored tokens: VALUES 1.10, KEYS 0.81.
+- second reader, `long`, 35 handoffs: VALUES 0.98 [0.74, 1.41]; KEYS 0.77 [0.51, 1.15]. REUSE made again 0.14
+  [0.081, 0.21]. Over all scored tokens: VALUES 1.10, KEYS 0.75.
+
+**What this entry does not say.** The span was chosen after every figure above it was known, so this is a
+read-out and not a registered reading. No hypothesis, test or expectation is attached. 0008's words are
+defined on the shares K and V and are not read again here; these ratios carry no wording, as a and b carry
+none. Each ratio is a median of per-handoff ratios, not a ratio of two medians, and the two arms' medians are
+taken apart. The brackets are spreads over handoffs, not intervals on the median. The two readers are of one
+family, and `long` is beyond the trained context of both (0013). The first pass of this read-out also counted,
+per cell, the handoffs whose ratio is above one and those where VALUES reads above KEYS. Those counts are left
+out of this entry; the published per-handoff file holds the ratios they are counted from.
+
+**Published with this entry.** `summaries/run-a-halves-after-first/halves-rest-over-reuse.json`
+(`e1114002492bdb88e33f234d131abc3bcb752ae1cf7c76ec4791a5a6c1965793`): the two ratios per handoff, the four
+cells' figures unrounded, and the digest of each summary read; and its `SHA256SUMS`.
+
+**Status.** `[BASELINE]` Read out as stated; numbers here. No hypothesis was registered, so no verdict is set.
+0004 to 0013 stand unchanged.
