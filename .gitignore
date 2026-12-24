@@ -9,3 +9,5 @@ results/
 data/
 traces/
 .DS_Store
+# A digest for people writing from this record, passed along outside git; never tracked. See AGENTS.md.
+/LEARNINGS.md
