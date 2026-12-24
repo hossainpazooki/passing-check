@@ -39,7 +39,8 @@ file restates none of it.
 - A hypothesis is registered before its run, and its verdict is stated against the rule as written.
 - Entries are numbered, dated and immutable. Each one hashes the entries above it, and CI refuses an
   edit to any entry already committed. A correction is a new entry.
-- A number enters the ledger only from a summarizer that recomputes it from raw output.
+- A number enters the ledger only from a summarizer that recomputes it from raw output. An entry that
+  prints a figure from anywhere else names the figure and says where it was read from.
 - Failed predictions stay on the record.
 
 ## Setup

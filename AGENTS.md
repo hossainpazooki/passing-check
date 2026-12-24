@@ -19,8 +19,9 @@ A rule that binds only one of the two says so.
   `ledger_check --against <rev>` makes the trailing entry immutable too. A verdict cell changes only
   through an entry with a `verdict:` line.
 - Never write a number into the ledger or a doc that was not recomputed from this repository's raw
-  output by a summarizer. A fact from outside the repo carries a primary source and a retrieval date,
-  or the word "unverified".
+  output by a summarizer. An entry that prints a figure from anywhere else names the figure and says
+  where it was read from. A fact from outside the repo carries a primary source and a retrieval date, or
+  the word "unverified".
 - Never edit a hypothesis after its experiment starts. Never edit a committed entry. Append.
 - Raw output (`results/`, `data/`, `traces/`) never enters git history.
 - The scope sentence is held verbatim in `README.md` and is not paraphrased anywhere else. `lint_scope`
